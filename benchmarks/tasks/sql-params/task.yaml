@@ -1,0 +1,6 @@
+title: Turn a template string into a safe query
+split: api
+level: 3
+guide: python
+prompt: |
+  Write `sql(template)` taking a Python 3.14 template string and returning `(query, params)`. Each interpolated value becomes `?` in the query and is appended to the `params` list. Exception: with the format spec `name`, as in `{table:name}`, the value is inserted directly if it is a valid Python identifier, otherwise raise `ValueError`. Any other non-empty format spec also raises `ValueError`.

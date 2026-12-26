@@ -1,0 +1,8 @@
+name: Bash
+image: bash:5.3
+file: main.sh
+run: bash main.sh
+aliases:
+- shell
+- sh
+fence: bash

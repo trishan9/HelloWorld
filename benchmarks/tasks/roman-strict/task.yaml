@@ -1,0 +1,6 @@
+title: Strict Roman numerals
+split: general
+level: 2
+guide: python
+prompt: |
+  Write `to_roman(n)` for 1 to 3999 and `from_roman(text)`. `to_roman` raises `ValueError` outside the range. `from_roman` accepts only the standard uppercase form and raises `ValueError` for anything else, such as `"IIII"`, `"IC"` or `""`.

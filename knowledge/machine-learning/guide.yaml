@@ -1,0 +1,12 @@
+name: Machine learning
+kind: topic
+image: python:3.13-slim
+setup: pip install --no-cache-dir "numpy>=2,<3" "scikit-learn>=1.6,<2" "pandas>=2,<3"
+file: main.py
+run: OMP_NUM_THREADS=1 python -W ignore main.py
+aliases:
+- ml
+- ai
+fence: python
+timeout: 60
+memory: 1g

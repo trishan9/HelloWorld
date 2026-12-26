@@ -1,0 +1,9 @@
+name: Go
+image: golang:1.25
+file: main.go
+run: GOCACHE=/tmp/cache go run main.go
+aliases:
+- golang
+timeout: 120
+memory: 2g
+fence: go

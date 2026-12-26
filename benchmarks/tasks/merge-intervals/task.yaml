@@ -1,0 +1,6 @@
+title: Merge labelled intervals
+split: general
+level: 2
+guide: python
+prompt: |
+  Write `merge(intervals)`. Each interval is `(start, end, label)` with `start <= end`. Merge intervals that overlap or touch (`end == next start`), but only if they have the same label. Return a list of tuples sorted by start, then end, then label.

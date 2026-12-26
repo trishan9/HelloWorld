@@ -1,0 +1,16 @@
+{
+  "name": "helloworld",
+  "version": "2.0.0",
+  "description": "Tested programming knowledge, error explanations and a sandbox for coding agents.",
+  "author": { "name": "HelloWorld contributors", "url": "https://github.com/trishan9/HelloWorld" },
+  "homepage": "https://github.com/trishan9/HelloWorld",
+  "repository": "https://github.com/trishan9/HelloWorld",
+  "license": "MIT",
+  "keywords": ["coding", "algorithms", "machine-learning", "mcp", "sandbox"],
+  "mcpServers": {
+    "helloworld": {
+      "command": "uv",
+      "args": ["run", "--quiet", "--directory", "${CLAUDE_PLUGIN_ROOT}", "--extra", "mcp", "helloworld", "mcp"]
+    }
+  }
+}

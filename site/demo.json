@@ -1,0 +1,31 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "ask": "Write a Python function rooms(meetings). Each meeting is a (start, end) pair. Return how many rooms are needed so that no two meetings share a room at the same time. A room is free again as soon as a meeting ends.",
+ "card": "algorithms/interval-sweep",
+ "probe": "rooms([(9, 12), (10, 11), (11, 13)])",
+ "pick": 1,
+ "first_ok": false,
+ "tokens": 3355,
+ "answers": [
+  {
+   "code": "def rooms(meetings):\n    # Create a list to keep track of the state of each room\n    # Initially, all rooms are available (0)\n    room_states = [0] * 1000  # Assuming a reasonable maximum time range\n\n    # Iterate over each meeting\n    for start, end in meetings:\n        # Mark the start of the meeting as occupied\n        for time in range(start, end):\n            room_states[time] = 1\n\n    # Count the number of rooms needed\n    max_occupancy = 0\n    for state in room_states:\n        if state == 1:\n            max_occupancy += 1\n\n    return max_occupancy\n\n# Test cases\nprint(rooms([(9, 10), (10, 11)]))  # Output: 1\nprint(rooms([(9, 12), (10, 11), (11, 13)]))  # Output: 2\n",
+   "returns": "4",
+   "same": false
+  },
+  {
+   "code": "def rooms(meetings):\n    events = []\n    for start, end in meetings:\n        events.append((start, 1))  # Entry event\n        events.append((end, -1))   # Exit event\n    events.sort()\n\n    max_rooms = current_rooms = 0\n    for _, change in events:\n        current_rooms += change\n        max_rooms = max(max_rooms, current_rooms)\n    return max_rooms\n",
+   "returns": "2",
+   "same": true
+  },
+  {
+   "code": "def rooms(meetings):\n    edges = sorted([(s, 1) for s, _ in meetings] + [(e, -1) for _, e in meetings])\n    busy = most = 0\n    for _, change in edges:\n        busy += change\n        most = max(most, busy)\n    return most\n",
+   "returns": "2",
+   "same": true
+  },
+  {
+   "code": "def rooms(meetings):\n    events = []\n    for start, end in meetings:\n        events.append((start, 1))\n        events.append((end, -1))\n    \n    events.sort()\n    \n    max_rooms = 0\n    current_rooms = 0\n    for _, change in events:\n        current_rooms += change\n        max_rooms = max(max_rooms, current_rooms)\n    \n    return max_rooms\n",
+   "returns": "2",
+   "same": true
+  }
+ ]
+}

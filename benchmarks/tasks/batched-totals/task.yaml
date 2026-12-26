@@ -1,0 +1,6 @@
+title: Batch totals
+split: api
+level: 1
+guide: python
+prompt: |
+  Write `batch_totals(numbers, size, exact=False)` returning a list with the sum of each consecutive group of `size` numbers from any iterable, using `itertools.batched`. If `exact` is true and the last group is short, let the `ValueError` from `batched` reach the caller.

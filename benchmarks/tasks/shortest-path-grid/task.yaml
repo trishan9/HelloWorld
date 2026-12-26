@@ -1,0 +1,6 @@
+title: Shortest path with keys
+split: general
+level: 2
+guide: python
+prompt: |
+  Write `steps(grid)`. `grid` is a list of equal-length strings: `S` start, `E` end, `#` wall, `.` floor, lowercase letters are keys and uppercase letters `A` to `D` are doors that need the matching lowercase key. Move up, down, left or right. You may walk over a cell again. Return the fewest steps from `S` to `E`, or `-1` if it is impossible.

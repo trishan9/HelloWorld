@@ -1,0 +1,6 @@
+title: Create deprecated aliases
+split: api
+level: 2
+guide: python
+prompt: |
+  Write `alias(fn, old_name)` returning a new function that behaves like `fn`, has `__name__` equal to `old_name`, and is marked with Python 3.13's `warnings.deprecated` using the message `"<old_name> is deprecated, use <fn name>"`. Also write `is_deprecated(obj)` returning the deprecation message, or `None`. `fn` itself must not change.

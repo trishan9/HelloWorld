@@ -1,0 +1,6 @@
+title: Most common words
+split: general
+level: 1
+guide: python
+prompt: |
+  Write `top_words(text, n)`. Words are runs of letters and apostrophes, compared in lowercase, with leading and trailing apostrophes removed; ignore words that become empty. Return the `n` most common as `(word, count)`, most frequent first and ties alphabetical.

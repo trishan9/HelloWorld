@@ -1,0 +1,6 @@
+title: Match wildcards by hand
+split: general
+level: 3
+guide: python
+prompt: |
+  Write `matches(pattern, text)` for the whole text. `*` matches any run of characters including none, `?` exactly one, `[abc]` one of a set, `[a-z]` a range and `[!...]` a negated set. `\` makes the next character literal. It must stay fast for patterns with many `*`. Do not import `re`, `fnmatch` or `glob`.

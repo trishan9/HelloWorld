@@ -1,0 +1,636 @@
+[
+ {
+  "login": "trishan9",
+  "id": 114591777,
+  "commits": 176,
+  "file": "HelloWorld.cs",
+  "code": "using System;\n\nnamespace Installation {\n    class MainClass {\n        public static void Main (string[] args) {\n            Console.WriteLine (\"Hello World !\");\n        }\n    }\n}",
+  "added": true
+ },
+ {
+  "login": "nirjal999",
+  "id": 149397877,
+  "commits": 24,
+  "file": "HelloWorld.ts",
+  "code": "console.log(\"Hello World!\");",
+  "added": true
+ },
+ {
+  "login": "Abiralstha99",
+  "id": 137886729,
+  "commits": 23,
+  "file": "HelloWorld.sql",
+  "code": "SELECT 'Hello World';\nPRINT 'Hello World';",
+  "added": true
+ },
+ {
+  "login": "SUGAM-ARORA",
+  "id": 96546088,
+  "commits": 7,
+  "file": "Floyd-Warshall.cpp",
+  "code": "#include<stdio.h>\nvoid floyd(int a[4][4], int n)\n{\n    for(int k=0;k<n;k++)\n    {\n        for(int i=0;i<n;i++)\n        {\n            for(int j=0;j<n;j++)\n            {\n                if(a[i][j]>a[i][k]+a[k][j])\n                {",
+  "added": true
+ },
+ {
+  "login": "MarufHasan24",
+  "id": 96508248,
+  "commits": 7,
+  "file": "helloworld.c",
+  "code": "#include <stdio.h>\n\nint main()\n{\n    char hw[13] = {'H','e','l','l','o',' ','w','o','r','l','d','\n    printf(\"%s\\n\",hw);//print that string\n    return 0; //return 0 to exit from code\n}",
+  "added": true
+ },
+ {
+  "login": "codernakul",
+  "id": 94111518,
+  "commits": 6,
+  "file": "hello.f90",
+  "code": "program hello\n  print *, 'Hello, World!'\nend program hello",
+  "added": true
+ },
+ {
+  "login": "Immanuel-Anthony",
+  "id": 115351326,
+  "commits": 5,
+  "file": "HelloWorld.mal",
+  "code": "('&%:9]!~}|z2Vxwvutsrqponmlkjihgfedcba`_^]\\[ZYXWVUTSRQPONMLKJIHG",
+  "added": true
+ },
+ {
+  "login": "RishaubKumar",
+  "id": 146576589,
+  "commits": 5,
+  "file": "ToDoListApplication.java",
+  "code": "package HelloWorld.JavaProjects;\n// Description: A simple task management tool to add, delete, an\n\n// Add tasks\n// Mark tasks as completed\n// View all tasks (completed and pending)\nimport java.util.ArrayList;\nimport java.util.Scanner;\n\nclass Task {\n    String description;",
+  "added": true
+ },
+ {
+  "login": "Pooja1030",
+  "id": 95880894,
+  "commits": 5,
+  "file": "kthsmallestelem.cpp",
+  "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution\n{\n     public:\n    int partition(int arr[], int l, int r) {\n        int pivot = arr[r];\n        int i = l;           // Place for swapping\n\n        for (int j = l; j < r; j++) {",
+  "added": true
+ },
+ {
+  "login": "atulsubedi",
+  "id": 109258174,
+  "commits": 4,
+  "file": "quick_sort.rs",
+  "code": "fn merge_sort(arr: &mut [i32]) {\n    let len = arr.len();\n    if len < 2 {\n        return;\n    }\n\n    let mid = len / 2;\n\n    let mut left = arr[..mid].to_vec();\n    let mut right = arr[mid..].to_vec();",
+  "added": true
+ },
+ {
+  "login": "uddipbisht",
+  "id": 160793585,
+  "commits": 4,
+  "file": "Simple Java Programs #144.java",
+  "code": "import java.util.Scanner;\n\npublic class MatrixMultiplicationExample {\n\n  public static void main(String args[]) {\n    int row1, col1, row2, col2;\n    Scanner s = new Scanner(System.in);\n\n    System.out.print(\"Enter number of rows in first matrix: \");\n    row1 = s.nextInt();",
+  "added": true
+ },
+ {
+  "login": "Xtha-Sunil",
+  "id": 116238476,
+  "commits": 3,
+  "file": "Helloworld.vb",
+  "code": "Module HelloWorld\n    Sub Main()\n        ' Output Hello, World! to the console\n        Console.WriteLine(\"Hello, World!\")\n    End Sub\nEnd Module",
+  "added": true
+ },
+ {
+  "login": "Kimayaa1",
+  "id": 91895421,
+  "commits": 3,
+  "file": "Pivot element in sorted rotated array.cpp",
+  "code": "#include <iostream>\nusing namespace std;\nint getpivot(int arr[], int n){\n    int s =0;\n    int e = n-1;\n    int mid = s + (e-s)/2;\n    while(s<e){\n        if(arr[mid] >= arr[0]){\n            s = mid+1;\n        }\n        else{",
+  "added": true
+ },
+ {
+  "login": "Arunodhai",
+  "id": 60264218,
+  "commits": 3,
+  "file": "HelloWorld.R",
+  "code": "cat('Hello World')",
+  "added": true
+ },
+ {
+  "login": "ishika1880",
+  "id": 152597760,
+  "commits": 2,
+  "file": "HelloWorld.groovy",
+  "code": "class HelloWorld {\n    static void main(String[] args) {\n        println \"Hello, World!\"\n    }\n}",
+  "added": true
+ },
+ {
+  "login": "shaswat-satyam",
+  "id": 70892928,
+  "commits": 2,
+  "file": "helloWorld",
+  "code": "//provide the package main\npackage main\n\n//import the packages\nimport(\n  \"fmt\"\n)\n\n//Program execution starts here\nfunc main(){",
+  "added": true
+ },
+ {
+  "login": "mohammdowais",
+  "id": 85205148,
+  "commits": 2,
+  "file": "HelloWorld.sql",
+  "code": "CREATE DATABASE IF NOT EXISTS hello_worlddb;\n\n-- Switch to the hello_worlddb database\nUSE hello_worlddb;\n\n-- Create the hello_world table\nCREATE TABLE IF NOT EXISTS hello_world (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    message VARCHAR(255),\n    language VARCHAR(255)\n);",
+  "added": true
+ },
+ {
+  "login": "gulatikeshav",
+  "id": 133638164,
+  "commits": 2,
+  "file": "FibonacciGenerator.java",
+  "code": "import java.util.Scanner;\n\npublic class FibonacciGenerator {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n\n        System.out.print(\"Enter the number of terms in the Fibon\n        int numTerms = sc.nextInt();\n\n        generateFibonacci(numTerms);",
+  "added": true
+ },
+ {
+  "login": "akashchaudhary-git",
+  "id": 68101395,
+  "commits": 2,
+  "file": "Program.fs",
+  "code": "﻿// For more information see https://aka.ms/fsharp-console-apps\nprintfn \"Hello World from F#\"",
+  "added": true
+ },
+ {
+  "login": "adi-ch1234",
+  "id": 183226577,
+  "commits": 2,
+  "file": "Binary_search.c",
+  "code": "/**First of all lets understand what is binary search.\n * In this algorithm the array taken as input is pre-sorted in a\n * 1- First of all we compare the search element with the elemen\n * 2-If its not , then if the search element is greater than the\n * from the (mid+1) index and ending at the upperbound of the ar\n * 3 - If its less than the middle element then we will search i\n * (mid+1).\n * 4- Thus every time we search in half the array of the previou\n * 5- Its time complexity is O(log n) which means that its a ver\n *\n * */",
+  "added": true
+ },
+ {
+  "login": "soumikbur",
+  "id": 98900052,
+  "commits": 2,
+  "file": "helloworld.mal",
+  "code": "('&%:9]!~}|zZzxrwvutsrponmlk'(+\n('&%$#\"!zyvut",
+  "added": true
+ },
+ {
+  "login": "Riya922003",
+  "id": 139098932,
+  "commits": 2,
+  "file": "CatchTheBallGame.html",
+  "code": "<!DOCTYPE html>\n<html>\n<head>\n  <meta name=\"viewport\" content=\"width=device-width, initial-sca\n  <title> Catch the Ball</title>\n  <style>\n    .container{\n        background-color:antiquewhite;\n        height:25%;\n        border:1px solid white;\n        border-radius:12px;",
+  "added": true
+ },
+ {
+  "login": "nehaaaah123",
+  "id": 130530380,
+  "commits": 2,
+  "file": "mergesortalgp.cpp",
+  "code": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n\nvoid merge(vector<int>& arr, int left, int mid, int right) {\n    int n1 = mid - left + 1;\n    int n2 = right - mid;\n    vector<int> L(n1), R(n2);\n\n    for (int i = 0; i < n1; i++)",
+  "added": true
+ },
+ {
+  "login": "divyatapandey",
+  "id": 101250441,
+  "commits": 2,
+  "file": "NQueen.cpp",
+  "code": " bool isSafe(int &row , int &col, int &n, vector<vector<int>> &c\n        //checked if any prev row had queen in this col\n        for(int i=0;i<row;i++){\n            if(check[i][col]==1){\n                return false;\n            }\n        }\n        //checking front diagonal-row decreases-col increases\n        int startrow=row;\n        int startcol=col;\n        while(startrow>=0 && startcol<n){",
+  "added": true
+ },
+ {
+  "login": "Deepak492001",
+  "id": 86964864,
+  "commits": 2,
+  "file": "BinarySearch.java",
+  "code": "public class BinarySearch {\n\n    // Binary search function\n    public static int binarySearch(int[] arr, int target) {\n        int left = 0;\n        int right = arr.length - 1;\n\n        while (left <= right) {\n            int mid = left + (right - left) / 2; // To avoid ove\n\n            // Check if the target is at mid",
+  "added": true
+ },
+ {
+  "login": "Makuo12",
+  "id": 65543136,
+  "commits": 2,
+  "file": "HelloWorld.zig",
+  "code": "const std = @import(\"std\");\n\npub fn main() void {\n    std.debug.print(\"Hello, World!\\n\", .{});\n}",
+  "added": true
+ },
+ {
+  "login": "BAKA-470",
+  "id": 99122480,
+  "commits": 2,
+  "file": "factorial.py",
+  "code": "def fact(num):\n    if num == 0 or num == 1:\n        return 1\n\n    return num * fact(num - 1)\n\nsol = fact(6)\nprint(sol)",
+  "added": true
+ },
+ {
+  "login": "247software-Ashima-Garg",
+  "id": 122784142,
+  "commits": 2,
+  "file": "Hello world in morse",
+  "code": "\"Hello World\" in Morse code is:\n\n```\n.... . .-.. .-.. --- / .-- --- .-. .-.. -..\n```\n\nBreaking it down:\n- **H**: `....`\n- **E**: `.`\n- **L**: `.-..`\n- **L**: `.-..`",
+  "added": true
+ },
+ {
+  "login": "mo-arshad",
+  "id": 111066886,
+  "commits": 2,
+  "file": "Hellowold.hs",
+  "code": "main = putStrLn \"Hello World\"",
+  "added": true
+ },
+ {
+  "login": "ARCHITABHATTAD",
+  "id": 87604491,
+  "commits": 2,
+  "file": "SelectionSort.java",
+  "code": "public class SelectionSort {\n\n    public static void main(String[] args) {\n        int[] array = {64, 34, 25, 12, 22, 11, 90};\n        System.out.println(\"Original Array:\");\n        printArray(array);\n        selectionSort(array);\n        System.out.println(\"\\nSorted Array:\");\n        printArray(array);\n    }",
+  "added": true
+ },
+ {
+  "login": "Anantashayana",
+  "id": 68594918,
+  "commits": 2,
+  "file": "HelloWorld.cobol",
+  "code": "IDENTIFICATION DIVISION.\nPROGRAM-ID. IDSAMPLE.\nENVIRONMENT DIVISION.\nPROCEDURE DIVISION.\n    DISPLAY 'HELLO WORLD'.\n    STOP RUN.",
+  "added": true
+ },
+ {
+  "login": "ak8057",
+  "id": 141746531,
+  "commits": 2,
+  "file": "hello-world.clj",
+  "code": ";Please use any online compiler to run this program\n\n(defn hello-world []\n  (println \"Hello, World!\"))\n\n(hello-world)",
+  "added": true
+ },
+ {
+  "login": "Sofiyan-coder",
+  "id": 78086939,
+  "commits": 1,
+  "file": "HelloWorld.m",
+  "code": "disp('Hello, World!')",
+  "added": true
+ },
+ {
+  "login": "codebydeep",
+  "id": 117040777,
+  "commits": 1,
+  "file": "CyclicSort.java",
+  "code": "import java.util.Arrays;\npublic class CyclicSort {\n    public static void main(String[] args) {\n     int[] arr = {3, 5, 2, 1, 4};\n        cyclicSort(arr);\n        System.out.println(Arrays.toString(arr));\n    }\n\n    static void cyclicSort(int[] num){\n            int i = 0;\n            while(i < num.length) {",
+  "added": true
+ },
+ {
+  "login": "anudhananjay",
+  "id": 183536573,
+  "commits": 1,
+  "file": "HelloWorld.py",
+  "code": "print(\"Hello World\") # this uses the print function in python to",
+  "added": false
+ },
+ {
+  "login": "aniketchawardol",
+  "id": 142898217,
+  "commits": 1,
+  "file": "index.html",
+  "code": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"./src/assets/dow\n    <meta name=\"viewport\" content=\"width=device-width, initial-s\n    <title>Simple React App</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.jsx\"></script>",
+  "added": true
+ },
+ {
+  "login": "aakash-env",
+  "id": 94851495,
+  "commits": 1,
+  "file": "helloworld",
+  "code": "fn main() {\n    println!(\"Hello World!\");\n}",
+  "added": true
+ },
+ {
+  "login": "YashBajpaiGITHUB",
+  "id": 146579018,
+  "commits": 1,
+  "file": "Qbasic",
+  "code": "PRINT \"Hello World!\"",
+  "added": true
+ },
+ {
+  "login": "Vishnugupta2711",
+  "id": 141792691,
+  "commits": 1,
+  "file": "Aggressive Cows Problem.cpp",
+  "code": "bool isposible(vector<int> &stalls, int k,int mid){\n    int cow = 1;\n    int last = stalls[0];\n    for(int i=0 ; i<stalls.size();i++){\n        if(stalls[i]-last>=mid){\n         cow++;\n         if (cow == k) {\n              return true;\n            }\n            last = stalls[i];\n        }",
+  "added": false
+ },
+ {
+  "login": "tajuddinshaik786k-web",
+  "id": 248972444,
+  "commits": 1,
+  "file": "heapsort.cpp",
+  "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nvoid heapify(int arr[], int n, int i)\n{\n    int largest = i;\n    int l = 2 * i + 1;\n    int r = 2 * i + 2;\n\n    // If left child is larger than root\n    if (l < n && arr[l] > arr[largest])",
+  "added": true
+ },
+ {
+  "login": "swarajmhatre",
+  "id": 83057854,
+  "commits": 1,
+  "file": "HelloWorld.cpp",
+  "code": "#include<iostream>\nusing namespace std;\n\nint main(){\n    cout<<\"HELLO WORLD\";\n    return 0;\n}",
+  "added": false
+ },
+ {
+  "login": "iamsubashchhetri",
+  "id": 69474140,
+  "commits": 1,
+  "file": "aSimpleDrawingAppwithCustomizable.js",
+  "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-sca\n  <title>Simple Drawing App</title>\n  <style>\n    body {\n      font-family: Arial, sans-serif;\n      text-align: center;\n    }",
+  "added": true
+ },
+ {
+  "login": "shree24exists",
+  "id": 184129942,
+  "commits": 1,
+  "file": "SimpleHTMLCalc.html",
+  "code": "<html>\n<head>\n<title> Simple Average Marks Calculator </title>\n</head>\n<body>\nEnter Your Marks (out of 100) - <br>\nSubject 1 <input type=\"number\" id=\"sub1\"><br>\nSubject 2 <input type=\"number\" id=\"sub2\"><br>\nSubject 3 <input type=\"number\" id=\"sub3\"><br>\nSubject 4 <input type=\"number\" id=\"sub4\"><br>\nSubject 5 <input type=\"number\" id=\"sub5\"><br>",
+  "added": true
+ },
+ {
+  "login": "shivigoyal4321",
+  "id": 146573739,
+  "commits": 1,
+  "file": "merge_sort.cpp",
+  "code": "#include<iostream>\nusing namespace std;\nvoid merge(int arr[], int si, int mid, int ei){\n\n    int a = (ei-si+1);  int x=0; int merged[a];  //we created a \n    int indx1 = si; int indx2 = mid+1;\n\n    while(indx1<= mid && indx2<=ei){\n        if(arr[indx1]<arr[indx2]){\n            merged[x++]=arr[indx1++];\n        }",
+  "added": true
+ },
+ {
+  "login": "dhirajchaurasiya",
+  "id": 106879418,
+  "commits": 1,
+  "file": "build.gradle",
+  "code": "plugins {\n    id \"com.android.application\"\n    id \"kotlin-android\"\n\n    id \"dev.flutter.flutter-gradle-plugin\"\n}\n\ndef localProperties = new Properties()\ndef localPropertiesFile = rootProject.file(\"local.properties\")\nif (localPropertiesFile.exists()) {\n    localPropertiesFile.withReader(\"UTF-8\") { reader ->",
+  "added": true
+ },
+ {
+  "login": "dhruvaaArya05",
+  "id": 183677090,
+  "commits": 1,
+  "file": "cricket.html",
+  "code": "<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-sca\n  <link rel=\"stylesheet\" href=\"cricket.css\">\n  <title>Cricket Game</title>\n</head>\n\n<body>",
+  "added": true
+ },
+ {
+  "login": "eeshsaxena",
+  "id": 139802361,
+  "commits": 1,
+  "file": "ShellSort.cpp",
+  "code": "#include  <iostream>\nusing namespace std;\nint shellSort(int arr[], int n)\n{\n    for (int gap = n/2; gap > 0; gap /= 2)\n    {\n        for (int i = gap; i < n; i += 1)\n        {\n            int temp = arr[i];\n            int j;\n            for (j = i; j >= gap && arr[j - gap] > temp; j -= ga",
+  "added": true
+ },
+ {
+  "login": "exilonium",
+  "id": 146477733,
+  "commits": 1
+ },
+ {
+  "login": "eternalspce",
+  "id": 177967504,
+  "commits": 1,
+  "file": "RadixSort.cpp",
+  "code": "#include <iostream>\nusing namespace std;\n\nint getMax(int arr[], int n) {\n    int max = arr[0];\n    for (int i = 1; i < n; i++)\n        if (arr[i] > max)\n            max = arr[i];\n    return max;\n}",
+  "added": true
+ },
+ {
+  "login": "MahakGautam2002",
+  "id": 87615347,
+  "commits": 1,
+  "file": "non_repeated_char.py",
+  "code": "# Find the first non-repeated character in a string:\nfrom collections import Counter\n\ndef non_repet_char(inp_string):\n    char_count=Counter(inp_string)\n    # print(char_count)\n    for char in inp_string:\n        if char_count[char]==1:\n            return char\n    return None",
+  "added": true
+ },
+ {
+  "login": "monubucky",
+  "id": 65822986,
+  "commits": 1,
+  "file": "leetcode-groupAnagrams.py",
+  "code": "class Solution(object):\n    def groupAnagrams(self, strs):\n        \"\"\"\n        :type strs: List[str]\n        :rtype: List[List[str]]\n        \"\"\"\n        ans=[]\n        dict1 = {}\n        if strs==[\"\"]:\n            return [[\"\"]]\n        elif len(strs) == 1:",
+  "added": true
+ },
+ {
+  "login": "nishchay2517",
+  "id": 114824970,
+  "commits": 1,
+  "file": "helloWorld.chef",
+  "code": "Hello, World!\n\nIngredients.\n72 g haricot beans\n101 eggs\n108 lard\n111 dill\n32 carrots\n114 grain rice\n100 white wine\n108 garlic",
+  "added": true
+ },
+ {
+  "login": "saanvi2005",
+  "id": 112651877,
+  "commits": 1,
+  "file": "emoji_translator.py",
+  "code": "import emoji\n\nemoji_dict = {\n    \"love\": emoji.emojize(\":red_heart:\"),\n    \"pizza\": emoji.emojize(\":pizza:\"),\n    \"sad\": emoji.emojize(\":disappointed_face:\"),\n    \"happy\": emoji.emojize(\":grinning_face_with_smiling_eyes:\"),\n    \"shine\": emoji.emojize(\":sparkles:\"),\n    \"danger\": emoji.emojize(\":skull:\"),\n    \"cry\": emoji.emojize(\":loudly_crying_face:\"),\n    \"fire\": emoji.emojize(\":fire:\"),",
+  "added": true
+ },
+ {
+  "login": "Sushant696",
+  "id": 102304715,
+  "commits": 1,
+  "file": "hello_world.bf",
+  "code": "// In case of confusion, just smile and wave, it’s Brainfuck, af\n\n>+++++++++[<++++++++>-]<.>+++++++[<++++>-]<+.+++++++..+++.>>>+++\n<.>>>++++++++++[<+++++++++>-]<---.<<<<.+++.------.--------.>>+.>",
+  "added": true
+ },
+ {
+  "login": "uniquesht1",
+  "id": 68007568,
+  "commits": 1,
+  "file": "HelloWorld.sh",
+  "code": "echo \"Hello World!\"",
+  "added": true
+ },
+ {
+  "login": "subin-shk",
+  "id": 162704899,
+  "commits": 1,
+  "file": "HelloWorld.vala",
+  "code": "void main () {\n    print (\"Hello, World!\\n\");\n}",
+  "added": true
+ },
+ {
+  "login": "Amit-yadav099",
+  "id": 145377991,
+  "commits": 1,
+  "file": "bestTimeToBuyAndSellStock.cpp",
+  "code": "// problem link:-https://leetcode.com/problems/best-time-to-buy-\n\n\n// You are given an array prices where prices[i] is the price of\n\n// Find the maximum profit you can achieve. You may complete at \n\n// Note: You may not engage in multiple transactions simultaneou",
+  "added": true
+ },
+ {
+  "login": "kamitabh24",
+  "id": 68918540,
+  "commits": 1,
+  "file": "Golang",
+  "code": "//provide the package main\npackage main\n\n//import the packages\nimport(\n  \"fmt\"\n)\n\n//Program execution starts here\nfunc main(){",
+  "added": true
+ },
+ {
+  "login": "Amiya-Maity",
+  "id": 86618855,
+  "commits": 1,
+  "file": "helloworld.bhai",
+  "code": "hi bhai\nbhai ye hai greeting = \"Hello, World!\"\nbhai dekhao greeting\nbye bhai",
+  "added": true
+ },
+ {
+  "login": "Ankitmohanty2",
+  "id": 117025304,
+  "commits": 1,
+  "file": "Dijkstra's algorithm.cpp",
+  "code": "#include <stdio.h>\n#include <limits.h>\n\n#define INF INT_MAX\n\nvoid dijkstra(int graph[10][10], int n, int start, int dist[])\n{\n    int visited[10] = {0};\n\n    for (int i = 0; i < n; i++) {\n        dist[i] = INF;",
+  "added": true
+ },
+ {
+  "login": "ayushakash990",
+  "id": 59696342,
+  "commits": 1,
+  "file": "Jumpgame.java",
+  "code": "public class JumpGame {\n    public boolean canJump(int[] nums) {\n        int x = 0;\n        int n = nums.length;\n\n        for (int i = 0; i < n; i++) {\n            if (i > x) {\n                return false;\n            }\n            x = i + nums[i];\n            if (x >= n - 1) {",
+  "added": true
+ },
+ {
+  "login": "bpolaswar",
+  "id": 52151437,
+  "commits": 1,
+  "file": "HelloWorld.pl",
+  "code": "#!/usr/bin/perl\nprint \"Hello World\";",
+  "added": true
+ },
+ {
+  "login": "chandan365c",
+  "id": 62336094,
+  "commits": 1,
+  "file": "HelloWorld.rexx",
+  "code": "say 'Hello World!'",
+  "added": true
+ },
+ {
+  "login": "Dipakxettri",
+  "id": 139208927,
+  "commits": 1,
+  "file": "Hello word.hs",
+  "code": "main :: IO ()\nmain = putStrLn \"Hello, World!\"",
+  "added": true
+ },
+ {
+  "login": "Deepikakolli4",
+  "id": 165411615,
+  "commits": 1,
+  "file": "DoubleLinkedList.java",
+  "code": "import java.util.Scanner;\n\nimport static java.lang.System.exit;\n\npublic class DoubleLinkedList {\n    Node root;\n\n    public static class Node {\n        int data;\n        Node prev;\n        Node next;",
+  "added": true
+ },
+ {
+  "login": "Dipesh0-0",
+  "id": 85897484,
+  "commits": 1,
+  "file": "calculator.go",
+  "code": "package main\n\nimport (\n    \"fmt\"\n)\n\nfunc main() {\n    var num1, num2 float64\n    var operator string\n\n    fmt.Print(\"Enter first number: \")",
+  "added": true
+ },
+ {
+  "login": "synt4xer",
+  "id": 38653000,
+  "commits": 1,
+  "file": "HelloWorld.jsx",
+  "code": "import React from 'react';\n\nfunction HelloWorld() {\n  return (\n    <div>\n      <h1>Hello, World!</h1>\n    </div>\n  );\n}\n\nexport default HelloWorld;",
+  "added": true
+ },
+ {
+  "login": "cryskram",
+  "id": 65950037,
+  "commits": 1,
+  "file": "hello.bas",
+  "code": "PRINT \"Hello World\"",
+  "added": true
+ },
+ {
+  "login": "Harshit-SE",
+  "id": 153320580,
+  "commits": 1,
+  "file": "quicksort.cpp",
+  "code": "#include <bits/stdc++.h>\nusing namespace std;\nint partition(vector<int> &vec, int low, int high) {\n    int pivot = vec[high];\n    int i = (low - 1);\n    for (int j = low; j <= high - 1; j++) {\n        if (vec[j] <= pivot) {\n            i++;\n            swap(vec[i], vec[j]);\n        }\n    }",
+  "added": true
+ },
+ {
+  "login": "Ishika0-0",
+  "id": 96570918,
+  "commits": 1,
+  "file": "HelloWorld!.kt",
+  "code": "fun main(args: Array<String>) {\n    println(\"Hello, World!\")\n}",
+  "added": true
+ },
+ {
+  "login": "Manoj-M-V",
+  "id": 123095324,
+  "commits": 1
+ },
+ {
+  "login": "Moumita-08",
+  "id": 95518405,
+  "commits": 1,
+  "file": "hello_world.js",
+  "code": "console.log('Hello World');",
+  "added": true
+ },
+ {
+  "login": "Musaveershaik",
+  "id": 116424301,
+  "commits": 1,
+  "file": "house_price_prediction.py",
+  "code": "# Import libraries\nimport numpy as np\nimport pandas as pd\nimport seaborn as sns\nimport matplotlib.pyplot as plt\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_squared_error, r2_score\nfrom sklearn.datasets import fetch_california_housing\nimport pickle",
+  "added": true
+ },
+ {
+  "login": "prxjwal",
+  "id": 38917534,
+  "commits": 1,
+  "file": "helloworld.p8",
+  "code": "function _draw()\n    cls()                      -- Clear the screen\n    print(\"Hello, World!\", 50, 64, 7) -- Print \"Hello, World!\" a\nend",
+  "added": true
+ },
+ {
+  "login": "MPrathamjain",
+  "id": 155090579,
+  "commits": 1,
+  "file": "Moore_voting_algo.cpp",
+  "code": "//The Boyer-Moore voting algorithm is one of the popular optimal\n\n// C++ implementation for the above approach\n#include <iostream>\nusing namespace std;\n// Function to find majority element\nint findMajority(int arr[], int n)\n{\n    int i, candidate = -1, votes = 0;\n    // Finding majority candidate\n    for (i = 0; i < n; i++) {",
+  "added": true
+ },
+ {
+  "login": "rajatrawal",
+  "id": 72153827,
+  "commits": 1,
+  "file": "simple-linear-regression.py",
+  "code": "import numpy as np\nimport pandas as pd\n\nclass MeraLR:\n\n    def __init__(self):\n        self.m = None\n        self.b = None\n\n    def fit(self,X_train,y_train):",
+  "added": true
+ },
+ {
+  "login": "shresritik",
+  "id": 66729712,
+  "commits": 1,
+  "file": "HelloWorld.b",
+  "code": "main() {\n    extrn a, b, putchar;\n    auto p;\n\n    b = 10;\n    p = &a;\nloop:\n    if (p == &b)\n        return;\n    putchar(*p);\n    p = p+1;",
+  "added": true
+ },
+ {
+  "login": "Rohan-Gautam",
+  "id": 136186521,
+  "commits": 1,
+  "file": "Convays's life game.py",
+  "code": "import pygame\nimport numpy as np\n\n# Initialize the game window size and colors\nWINDOW_SIZE = (800, 800)\nWHITE = (255, 255, 255)\nBLACK = (0, 0, 0)\nGRID_COLOR = (50, 50, 50)\n\n# Set the size of the grid and the cells\nCELL_SIZE = 10",
+  "added": true
+ },
+ {
+  "login": "notsointresting",
+  "id": 102847495,
+  "commits": 1,
+  "file": "Advance_Hello_World.py",
+  "code": "lst = ['h','e','l','l','o',' ','w','o','r','l','d']\nprint(\"\".join(lst))",
+  "added": true
+ },
+ {
+  "login": "Sehaj-kahlon",
+  "id": 114355575,
+  "commits": 1,
+  "file": "helloWorld.swift",
+  "code": "print(\"Hello, World!\")",
+  "added": true
+ }
+]

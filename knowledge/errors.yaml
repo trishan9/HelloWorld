@@ -1,0 +1,237 @@
+# Known errors and one short piece of advice for each.
+# `pattern` is a Python regular expression; named groups can be used in `advice`.
+# `example` must match the pattern. The test suite checks every rule.
+- id: python-missing-module
+  guides: [python, fastapi]
+  category: dependency_missing
+  pattern: "ModuleNotFoundError: No module named '(?P<name>[^']+)'"
+  advice: "'{name}' is not installed or is misspelled. Use the standard library, or add '{name}' to the project's dependencies."
+  example: "ModuleNotFoundError: No module named 'fastapi'"
+- id: python-import-name
+  guides: [python, fastapi]
+  category: wrong_import
+  pattern: "ImportError: cannot import name '(?P<name>[^']+)' from '(?P<module>[^']+)'"
+  advice: "'{module}' has no '{name}'. Check which module defines it, and that solution.py defines every requested name."
+  example: "ImportError: cannot import name 'batch' from 'itertools' (unknown location)"
+- id: python-undefined-name
+  guides: [python, fastapi]
+  category: undefined_name
+  pattern: "NameError: name '(?P<name>[^']+)' is not defined"
+  advice: "Define or import '{name}' before using it."
+  example: "NameError: name 'json' is not defined. Did you forget to import 'json'?"
+- id: python-none-attribute
+  guides: [python, fastapi]
+  category: none_value
+  pattern: "AttributeError: 'NoneType' object has no attribute '(?P<name>[^']+)'"
+  advice: "The value before '.{name}' is None. A function probably returned nothing (list.sort and list.append return None) or a lookup failed."
+  example: "AttributeError: 'NoneType' object has no attribute 'append'"
+- id: python-missing-attribute
+  guides: [python, fastapi]
+  category: wrong_attribute
+  pattern: "AttributeError: (?P<owner>.+?) has no attribute '(?P<name>[^']+)'"
+  advice: "'{name}' does not exist on {owner}. Do not guess: use a name that appears in the documentation."
+  example: "AttributeError: module 'heapq' has no attribute 'maxpush'"
+- id: python-unexpected-argument
+  guides: [python, fastapi]
+  category: wrong_arguments
+  pattern: "TypeError: (?P<func>\\S+) got an unexpected keyword argument '(?P<name>[^']+)'"
+  advice: "{func} does not accept '{name}'. Remove it, or add it to the function's parameters if the function is yours."
+  example: "TypeError: compress() got an unexpected keyword argument 'lvl'"
+- id: python-argument-count
+  guides: [python, fastapi]
+  category: wrong_arguments
+  pattern: "TypeError: (?P<func>\\S+) (?:takes|missing) .*argument.*"
+  advice: "Compare the call with the definition of {func}. Methods need 'self' as the first parameter."
+  example: "TypeError: add() takes 1 positional argument but 2 were given"
+- id: python-indentation
+  guides: [python, fastapi]
+  category: syntax
+  pattern: "(?:IndentationError|TabError): .*"
+  advice: "Indent every block with four spaces and never mix tabs with spaces."
+  example: "IndentationError: expected an indented block after 'if' statement on line 2"
+- id: python-syntax
+  guides: [python, fastapi]
+  category: syntax
+  pattern: "SyntaxError: .*"
+  advice: "Look at the reported line and the one before it for a missing bracket, quote or colon. Send only code, with no explanations."
+  example: "SyntaxError: '(' was never closed"
+- id: python-recursion
+  guides: [python, fastapi]
+  category: infinite_recursion
+  pattern: "RecursionError: .*"
+  advice: "The base case is missing or never reached. Check that each call gets closer to it, or use a loop."
+  example: "RecursionError: maximum recursion depth exceeded"
+- id: python-index
+  guides: [python, fastapi]
+  category: out_of_range
+  pattern: "IndexError: .*"
+  advice: "An index is past the end. Check for empty input and for loops that go one step too far."
+  example: "IndexError: list index out of range"
+- id: python-key
+  guides: [python, fastapi]
+  category: missing_key
+  pattern: "KeyError: .*"
+  advice: "The key is not in the dict. Use dict.get(key, default) or check with 'in' first."
+  example: "KeyError: 'port'"
+- id: js-esm-require
+  guides: [javascript, typescript]
+  category: module_system
+  pattern: "ReferenceError: require is not defined.*"
+  advice: "This file is an ES module. Use 'import x from \"y\"' instead of require."
+  example: "ReferenceError: require is not defined in ES module scope, you can use import instead"
+- id: js-undefined-property
+  guides: [javascript, typescript]
+  category: none_value
+  pattern: "TypeError: Cannot read properties of (?P<what>undefined|null) \\(reading '(?P<name>[^']+)'\\)"
+  advice: "The value before '.{name}' is {what}. Check where it is set, whether an 'await' is missing, or use '?.'."
+  example: "TypeError: Cannot read properties of undefined (reading 'length')"
+- id: js-not-function
+  guides: [javascript, typescript]
+  category: wrong_attribute
+  pattern: "TypeError: (?P<name>\\S+) is not a function"
+  advice: "{name} is not a function. Check the spelling, the import, and the type of the value before the dot."
+  example: "TypeError: items.map is not a function"
+- id: js-undefined-name
+  guides: [javascript, typescript]
+  category: undefined_name
+  pattern: "ReferenceError: (?P<name>\\S+) is not defined"
+  advice: "Declare or import {name} before using it."
+  example: "ReferenceError: fs is not defined"
+- id: ts-missing-property
+  guides: [typescript]
+  category: wrong_attribute
+  pattern: "error TS2339: Property '(?P<name>[^']+)' does not exist on type '(?P<type>.+?)'\\."
+  advice: "Type {type} has no '{name}'. Add it to the type, or narrow a union before reading it."
+  example: "main.ts(3,5): error TS2339: Property 'email' does not exist on type 'User'."
+- id: ts-not-assignable
+  guides: [typescript]
+  category: type_mismatch
+  pattern: "error TS2322: Type '(?P<got>.+?)' is not assignable to type '(?P<want>.+?)'\\."
+  advice: "Expected {want} but got {got}. Convert the value or correct the annotation; do not hide it with 'any'."
+  example: "main.ts(1,7): error TS2322: Type 'string' is not assignable to type 'number'."
+- id: ts-possibly-undefined
+  guides: [typescript]
+  category: none_value
+  pattern: "error TS(?:2532|18048|18047|2531): .*possibly '(?P<what>undefined|null)'\\."
+  advice: "The value may be {what}. Check it with 'if', or use '?.' or '??'."
+  example: "main.ts(4,3): error TS18048: 'user.email' is possibly 'undefined'."
+- id: go-unused
+  guides: [go]
+  category: unused
+  pattern: "declared and not used: (?P<name>\\w+)|\"(?P<pkg>[^\"]+)\" imported and not used"
+  advice: "Go rejects unused variables and imports. Remove {name}{pkg}, or assign the variable to _."
+  example: "./main.go:6:2: declared and not used: x"
+- id: go-undefined
+  guides: [go]
+  category: undefined_name
+  pattern: "undefined: (?P<name>\\S+)"
+  advice: "{name} is not declared here. Import its package or define it; only Capitalised names are exported."
+  example: "./main.go:9:2: undefined: strings"
+- id: go-nil-pointer
+  guides: [go]
+  category: none_value
+  pattern: "panic: runtime error: invalid memory address or nil pointer dereference"
+  advice: "A pointer or interface is nil. Check the error returned with it before using the value."
+  example: "panic: runtime error: invalid memory address or nil pointer dereference"
+- id: go-nil-map
+  guides: [go]
+  category: none_value
+  pattern: "panic: assignment to entry in nil map"
+  advice: "Create the map first with make(map[K]V)."
+  example: "panic: assignment to entry in nil map"
+- id: go-deadlock
+  guides: [go]
+  category: concurrency
+  pattern: "fatal error: all goroutines are asleep - deadlock!"
+  advice: "A channel has no partner. Send from another goroutine, or close the channel when sending ends."
+  example: "fatal error: all goroutines are asleep - deadlock!"
+- id: rust-moved
+  guides: [rust]
+  category: ownership
+  pattern: "error\\[E0382\\]: .*(?:moved|move).*: `(?P<name>[^`]+)`"
+  advice: "`{name}` was moved earlier. Pass a reference (&{name}) there, or clone it if both need to own it."
+  example: "error[E0382]: borrow of moved value: `s`"
+- id: rust-borrow-conflict
+  guides: [rust]
+  category: ownership
+  pattern: "error\\[E0(?:502|499|506)\\]: .*`(?P<name>[^`]+)`.*"
+  advice: "`{name}` is still borrowed. Finish using the first borrow before changing it, or copy out what you need."
+  example: "error[E0502]: cannot borrow `v` as mutable because it is also borrowed as immutable"
+- id: rust-mismatched
+  guides: [rust]
+  category: type_mismatch
+  pattern: "error\\[E0308\\]: .*"
+  advice: "Read the 'expected ..., found ...' note. Convert with .to_string(), as, or &; a trailing ';' also turns a result into ()."
+  example: "error[E0308]: mismatched types"
+- id: rust-missing-trait
+  guides: [rust]
+  category: trait_bound
+  pattern: "error\\[E0277\\]: (?P<what>.*)"
+  advice: "A trait is missing: {what}. Derive or implement it, add a bound to the generic, or convert the type."
+  example: "error[E0277]: `User` doesn't implement `std::fmt::Display`"
+- id: java-missing-symbol
+  guides: [java]
+  category: undefined_name
+  pattern: "error: cannot find symbol(?:[\\s\\S]*?symbol:\\s+(?P<symbol>.+))?"
+  advice: "Not declared: {symbol}. Check the spelling and imports such as java.util.*."
+  example: "Main.java:3: error: cannot find symbol\n        List<String> a;\n  symbol:   class List"
+- id: java-incompatible
+  guides: [java]
+  category: type_mismatch
+  pattern: "error: incompatible types: (?P<what>.*)"
+  advice: "Types do not match: {what}. Convert explicitly, or change the declared type."
+  example: "Main.java:3: error: incompatible types: String cannot be converted to int"
+- id: java-null
+  guides: [java]
+  category: none_value
+  pattern: "java\\.lang\\.NullPointerException.*"
+  advice: "Something is null. The message names it; set it first, or use Optional or a default."
+  example: "java.lang.NullPointerException: Cannot invoke \"String.length()\" because \"<local1>\" is null"
+- id: c-undeclared
+  guides: [c, cpp]
+  category: undefined_name
+  pattern: "error: [‘'](?P<name>[^’']+)[’'] (?:undeclared|was not declared in this scope).*"
+  advice: "'{name}' is unknown here. Declare it first or include the header that defines it."
+  example: "main.c:4:5: error: 'count' undeclared (first use in this function)"
+- id: c-implicit-function
+  guides: [c]
+  category: missing_include
+  pattern: "error: implicit declaration of function [‘'](?P<name>[^’']+)[’'].*"
+  advice: "Include the header for '{name}', or put your own function above where it is called."
+  example: "main.c:4:5: error: implicit declaration of function 'strlen' [-Wimplicit-function-declaration]"
+- id: c-undefined-reference
+  guides: [c, cpp]
+  category: linking
+  pattern: "undefined reference to [`'](?P<name>[^']+)'"
+  advice: "'{name}' is declared but never defined. Write its body, or link the library that has it."
+  example: "main.c:(.text+0x5): undefined reference to `helper'"
+- id: c-segfault
+  guides: [c, cpp]
+  category: memory
+  pattern: "Segmentation fault.*"
+  advice: "Memory was used wrongly: check for NULL, an index past the end, or use after free."
+  example: "Segmentation fault (core dumped)"
+- id: ruby-nil-method
+  guides: [ruby]
+  category: none_value
+  pattern: "undefined method '(?P<name>[^']+)' for nil"
+  advice: "The value before '.{name}' is nil. Check the lookup before it, or use '&.'."
+  example: "main.rb:1:in '<main>': undefined method 'size' for nil (NoMethodError)"
+- id: ruby-undefined
+  guides: [ruby]
+  category: undefined_name
+  pattern: "undefined (?:local variable or )?method '(?P<name>[^']+)'.*"
+  advice: "'{name}' is not defined for this object. Check the spelling, and that the variable is set in this scope."
+  example: "undefined local variable or method 'totl' for main (NameError)"
+- id: bash-command-not-found
+  guides: [bash]
+  category: undefined_name
+  pattern: "(?P<name>\\S+): command not found"
+  advice: "'{name}' is not a command. Check for spaces around '=' in an assignment, or a missing tool."
+  example: "main.sh: line 1: name: command not found"
+- id: bash-unbound
+  guides: [bash]
+  category: undefined_name
+  pattern: "(?P<name>\\S+): unbound variable"
+  advice: "'{name}' is unset and 'set -u' is on. Set it, or use a default like ${{{name}:-}}."
+  example: "main.sh: line 3: tmp: unbound variable"

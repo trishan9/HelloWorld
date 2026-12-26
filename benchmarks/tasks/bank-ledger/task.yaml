@@ -1,0 +1,6 @@
+title: Apply transactions atomically
+split: general
+level: 2
+guide: python
+prompt: |
+  Write `apply(balances, transfers)`. `balances` maps names to whole amounts. Each transfer is a list of `(source, target, amount)` moves that succeeds or fails as a unit: apply its moves in order, and if any move has an amount that is not positive, an unknown account, the same source and target, or would make the source negative, undo the entire transfer. Return `(new_balances, failed)` where `failed` lists the indexes of failed transfers. Do not change the input.

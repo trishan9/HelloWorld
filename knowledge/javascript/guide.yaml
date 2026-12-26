@@ -1,0 +1,9 @@
+name: JavaScript
+image: node:26-slim
+file: main.js
+run: node main.js
+aliases:
+- js
+- node
+- nodejs
+fence: javascript

@@ -1,0 +1,632 @@
+{
+ "algorithms/backtracking": {
+  "date": "2026-12-26",
+  "digest": "6455ce493de09e31",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/bfs-shortest-path": {
+  "date": "2026-12-26",
+  "digest": "6033d4be3664271f",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/binary-search": {
+  "date": "2026-12-26",
+  "digest": "6ab04baa165683ee",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/binary-search-answer": {
+  "date": "2026-12-26",
+  "digest": "e9611e64f5349dbd",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/bit-tricks": {
+  "date": "2026-12-26",
+  "digest": "87e3a0aaaf583ce0",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/choose-by-size": {
+  "date": "2026-12-26",
+  "digest": "8db47a7bf5865469",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/dijkstra": {
+  "date": "2026-12-26",
+  "digest": "9fd807eb9464e151",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/dynamic-programming": {
+  "date": "2026-12-26",
+  "digest": "4eb6fdc2e16b8f32",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/edit-distance": {
+  "date": "2026-12-26",
+  "digest": "3be0ed18a7a627cc",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/fast-slow-pointers": {
+  "date": "2026-12-26",
+  "digest": "78c8103c470739a2",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/flood-fill": {
+  "date": "2026-12-26",
+  "digest": "c5f1a97975b14878",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/greedy-scheduling": {
+  "date": "2026-12-26",
+  "digest": "0af5103b01c5203e",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/hash-map-lookup": {
+  "date": "2026-12-26",
+  "digest": "683383ee199cb1a6",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/increasing-subsequence": {
+  "date": "2026-12-26",
+  "digest": "4a46bc78a31c0203",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/interval-sweep": {
+  "date": "2026-12-26",
+  "digest": "c136e1140cb419a1",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/knapsack": {
+  "date": "2026-12-26",
+  "digest": "eb4d878e91aa63a5",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/linked-list-reverse": {
+  "date": "2026-12-26",
+  "digest": "e3e1edc209023fe2",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/monotonic-stack": {
+  "date": "2026-12-26",
+  "digest": "d3b739ae8060a743",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/prefix-sums": {
+  "date": "2026-12-26",
+  "digest": "6ece398f752abb8e",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/recursive-descent": {
+  "date": "2026-12-26",
+  "digest": "af92003f56f20345",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/sliding-window": {
+  "date": "2026-12-26",
+  "digest": "b0c3335688c28c91",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/stack-matching": {
+  "date": "2026-12-26",
+  "digest": "9e1ae3ca90c281fb",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/top-k-heap": {
+  "date": "2026-12-26",
+  "digest": "6d8bdcbae0552045",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/topological-sort": {
+  "date": "2026-12-26",
+  "digest": "52a3a3eae3f7edf1",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/tree-traversal": {
+  "date": "2026-12-26",
+  "digest": "f2e6839eba2b1ad2",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/trie": {
+  "date": "2026-12-26",
+  "digest": "1f098c051d8bd96f",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/two-pointers": {
+  "date": "2026-12-26",
+  "digest": "d582819a6b299d43",
+  "image": "python:3.14-slim"
+ },
+ "algorithms/union-find": {
+  "date": "2026-12-26",
+  "digest": "7eaa6339865dfa3f",
+  "image": "python:3.14-slim"
+ },
+ "bash/arrays": {
+  "date": "2026-12-26",
+  "digest": "79663bd796152dd2",
+  "image": "bash:5.3"
+ },
+ "bash/functions": {
+  "date": "2026-12-26",
+  "digest": "dc7cb808c4de7860",
+  "image": "bash:5.3"
+ },
+ "bash/loops": {
+  "date": "2026-12-26",
+  "digest": "9d0c1f2fef9b9207",
+  "image": "bash:5.3"
+ },
+ "bash/safe-scripts": {
+  "date": "2026-12-26",
+  "digest": "275aff4021caf16d",
+  "image": "bash:5.3"
+ },
+ "bash/tests-and-conditions": {
+  "date": "2026-12-26",
+  "digest": "5ca57ec7d07b8679",
+  "image": "bash:5.3"
+ },
+ "bash/variables-and-quoting": {
+  "date": "2026-12-26",
+  "digest": "e16b0db3a58dacfa",
+  "image": "bash:5.3"
+ },
+ "c/arrays-and-strings": {
+  "date": "2026-12-26",
+  "digest": "0f820ffce0cb0dc2",
+  "image": "gcc:15"
+ },
+ "c/memory": {
+  "date": "2026-12-26",
+  "digest": "f45ab935c13b8f14",
+  "image": "gcc:15"
+ },
+ "c/pointers": {
+  "date": "2026-12-26",
+  "digest": "31003d52ad4cd409",
+  "image": "gcc:15"
+ },
+ "c/reading-input": {
+  "date": "2026-12-26",
+  "digest": "ce8636bdb8bbed08",
+  "image": "gcc:15"
+ },
+ "c/structs": {
+  "date": "2026-12-26",
+  "digest": "9a39cfdd1b706eaf",
+  "image": "gcc:15"
+ },
+ "c/values-and-printing": {
+  "date": "2026-12-26",
+  "digest": "e6729d6efa3a9fe6",
+  "image": "gcc:15"
+ },
+ "cpp/classes": {
+  "date": "2026-12-26",
+  "digest": "f2f41bb613122e79",
+  "image": "gcc:15"
+ },
+ "cpp/containers": {
+  "date": "2026-12-26",
+  "digest": "832cd583e086ba08",
+  "image": "gcc:15"
+ },
+ "cpp/references-and-functions": {
+  "date": "2026-12-26",
+  "digest": "60110bbc150e850c",
+  "image": "gcc:15"
+ },
+ "cpp/smart-pointers": {
+  "date": "2026-12-26",
+  "digest": "0b50359f7a9ac57c",
+  "image": "gcc:15"
+ },
+ "cpp/templates-and-optional": {
+  "date": "2026-12-26",
+  "digest": "28c98419c5470f7e",
+  "image": "gcc:15"
+ },
+ "cpp/values-and-printing": {
+  "date": "2026-12-26",
+  "digest": "ba7be847fa707309",
+  "image": "gcc:15"
+ },
+ "fastapi/dependencies": {
+  "date": "2026-12-26",
+  "digest": "66af920317e19385",
+  "image": "python:3.14-slim"
+ },
+ "fastapi/errors": {
+  "date": "2026-12-26",
+  "digest": "5907ac6645d53e4e",
+  "image": "python:3.14-slim"
+ },
+ "fastapi/first-app": {
+  "date": "2026-12-26",
+  "digest": "9b573571248f86c5",
+  "image": "python:3.14-slim"
+ },
+ "fastapi/parameters": {
+  "date": "2026-12-26",
+  "digest": "662d12087ebd0281",
+  "image": "python:3.14-slim"
+ },
+ "fastapi/request-body": {
+  "date": "2026-12-26",
+  "digest": "e03e0ab71895850f",
+  "image": "python:3.14-slim"
+ },
+ "fastapi/routers": {
+  "date": "2026-12-26",
+  "digest": "f70b4c081a96ef18",
+  "image": "python:3.14-slim"
+ },
+ "go/control-flow": {
+  "date": "2026-12-26",
+  "digest": "25e66c8f3957f8a5",
+  "image": "golang:1.25"
+ },
+ "go/functions-and-errors": {
+  "date": "2026-12-26",
+  "digest": "690b5cff2b3baece",
+  "image": "golang:1.25"
+ },
+ "go/goroutines": {
+  "date": "2026-12-26",
+  "digest": "aee2f70f97d80e36",
+  "image": "golang:1.25"
+ },
+ "go/slices-and-maps": {
+  "date": "2026-12-26",
+  "digest": "39da2fed1568a164",
+  "image": "golang:1.25"
+ },
+ "go/structs-and-interfaces": {
+  "date": "2026-12-26",
+  "digest": "4e0e044d7b37349f",
+  "image": "golang:1.25"
+ },
+ "go/values-and-printing": {
+  "date": "2026-12-26",
+  "digest": "ea7b4b2b220bc23a",
+  "image": "golang:1.25"
+ },
+ "java/collections": {
+  "date": "2026-12-26",
+  "digest": "43c694577afde790",
+  "image": "eclipse-temurin:25-jdk"
+ },
+ "java/control-flow": {
+  "date": "2026-12-26",
+  "digest": "9cab3a8fa231d57a",
+  "image": "eclipse-temurin:25-jdk"
+ },
+ "java/exceptions": {
+  "date": "2026-12-26",
+  "digest": "5ca08a81488c008e",
+  "image": "eclipse-temurin:25-jdk"
+ },
+ "java/records-and-sealed": {
+  "date": "2026-12-26",
+  "digest": "df00c6c57fef5420",
+  "image": "eclipse-temurin:25-jdk"
+ },
+ "java/streams": {
+  "date": "2026-12-26",
+  "digest": "e88197b9fe09221e",
+  "image": "eclipse-temurin:25-jdk"
+ },
+ "java/values-and-text": {
+  "date": "2026-12-26",
+  "digest": "e246d97cd1c7c7e2",
+  "image": "eclipse-temurin:25-jdk"
+ },
+ "javascript/arrays-and-objects": {
+  "date": "2026-12-26",
+  "digest": "05aaea17fbf68e31",
+  "image": "node:26-slim"
+ },
+ "javascript/async-and-errors": {
+  "date": "2026-12-26",
+  "digest": "3fa5e9410be6fee5",
+  "image": "node:26-slim"
+ },
+ "javascript/classes-and-maps": {
+  "date": "2026-12-26",
+  "digest": "503314b9ae4796f4",
+  "image": "node:26-slim"
+ },
+ "javascript/control-flow": {
+  "date": "2026-12-26",
+  "digest": "07a12095f8f13e9c",
+  "image": "node:26-slim"
+ },
+ "javascript/functions": {
+  "date": "2026-12-26",
+  "digest": "6525c00f0b6de78b",
+  "image": "node:26-slim"
+ },
+ "javascript/values-and-text": {
+  "date": "2026-12-26",
+  "digest": "7274f5ef1a06097c",
+  "image": "node:26-slim"
+ },
+ "machine-learning/attention": {
+  "date": "2026-12-26",
+  "digest": "845ee6fe8f524f0f",
+  "image": "python:3.13-slim"
+ },
+ "machine-learning/choose-metric": {
+  "date": "2026-12-26",
+  "digest": "ee67ba48cbfcf6a1",
+  "image": "python:3.13-slim"
+ },
+ "machine-learning/choose-model": {
+  "date": "2026-12-26",
+  "digest": "4b224df769a4498e",
+  "image": "python:3.13-slim"
+ },
+ "machine-learning/cross-validation": {
+  "date": "2026-12-26",
+  "digest": "a99318fc8f4bbe07",
+  "image": "python:3.13-slim"
+ },
+ "machine-learning/gradient-descent": {
+  "date": "2026-12-26",
+  "digest": "a3b256889b4e1322",
+  "image": "python:3.13-slim"
+ },
+ "machine-learning/honest-split": {
+  "date": "2026-12-26",
+  "digest": "6e000b127baa50bf",
+  "image": "python:3.13-slim"
+ },
+ "machine-learning/k-means": {
+  "date": "2026-12-26",
+  "digest": "c710e12df8b27969",
+  "image": "python:3.13-slim"
+ },
+ "machine-learning/mixed-columns": {
+  "date": "2026-12-26",
+  "digest": "fe26519e32b5337f",
+  "image": "python:3.13-slim"
+ },
+ "machine-learning/nearest-neighbours": {
+  "date": "2026-12-26",
+  "digest": "e0431b9f42678bac",
+  "image": "python:3.13-slim"
+ },
+ "machine-learning/overfitting": {
+  "date": "2026-12-26",
+  "digest": "715a4234dd5044d5",
+  "image": "python:3.13-slim"
+ },
+ "machine-learning/softmax-stability": {
+  "date": "2026-12-26",
+  "digest": "ab81ecd3823fb63e",
+  "image": "python:3.13-slim"
+ },
+ "python/annotationlib": {
+  "date": "2026-12-26",
+  "digest": "43b5ac3c8afb5e72",
+  "image": "python:3.14-slim"
+ },
+ "python/asyncio-timeout": {
+  "date": "2026-12-26",
+  "digest": "896dbe2ca25ce979",
+  "image": "python:3.14-slim"
+ },
+ "python/batched": {
+  "date": "2026-12-26",
+  "digest": "20f6caf5ffd8dc8a",
+  "image": "python:3.14-slim"
+ },
+ "python/classes": {
+  "date": "2026-12-26",
+  "digest": "69550fabc03238dc",
+  "image": "python:3.14-slim"
+ },
+ "python/collections": {
+  "date": "2026-12-26",
+  "digest": "c89791038602da19",
+  "image": "python:3.14-slim"
+ },
+ "python/control-flow": {
+  "date": "2026-12-26",
+  "digest": "5b2d4f82ea298554",
+  "image": "python:3.14-slim"
+ },
+ "python/copy-replace": {
+  "date": "2026-12-26",
+  "digest": "9af52ec69bbb4dce",
+  "image": "python:3.14-slim"
+ },
+ "python/date-strptime": {
+  "date": "2026-12-26",
+  "digest": "03df0fccfb3247ae",
+  "image": "python:3.14-slim"
+ },
+ "python/deprecated": {
+  "date": "2026-12-26",
+  "digest": "9420a7e963235e13",
+  "image": "python:3.14-slim"
+ },
+ "python/errors-and-files": {
+  "date": "2026-12-26",
+  "digest": "96f74788505a67b2",
+  "image": "python:3.14-slim"
+ },
+ "python/exception-notes": {
+  "date": "2026-12-26",
+  "digest": "e0bc92e4f136a9a2",
+  "image": "python:3.14-slim"
+ },
+ "python/file-digest": {
+  "date": "2026-12-26",
+  "digest": "f9fc005f60f5ceb5",
+  "image": "python:3.14-slim"
+ },
+ "python/functions": {
+  "date": "2026-12-26",
+  "digest": "8e85e9ebcb540b09",
+  "image": "python:3.14-slim"
+ },
+ "python/glob-translate": {
+  "date": "2026-12-26",
+  "digest": "9eae85a7adf3308d",
+  "image": "python:3.14-slim"
+ },
+ "python/heapq-max": {
+  "date": "2026-12-26",
+  "digest": "5373ac4246c0f265",
+  "image": "python:3.14-slim"
+ },
+ "python/interpreter-pool": {
+  "date": "2026-12-26",
+  "digest": "ea952a8f53972796",
+  "image": "python:3.14-slim"
+ },
+ "python/map-strict": {
+  "date": "2026-12-26",
+  "digest": "450ba37573e6abb7",
+  "image": "python:3.14-slim"
+ },
+ "python/partial-placeholder": {
+  "date": "2026-12-26",
+  "digest": "b3c99ad973b8a046",
+  "image": "python:3.14-slim"
+ },
+ "python/path-walk": {
+  "date": "2026-12-26",
+  "digest": "616d2b91ab0bc2b7",
+  "image": "python:3.14-slim"
+ },
+ "python/queue-shutdown": {
+  "date": "2026-12-26",
+  "digest": "24b586c06f19a646",
+  "image": "python:3.14-slim"
+ },
+ "python/taskgroup": {
+  "date": "2026-12-26",
+  "digest": "05021d4a962c7aa1",
+  "image": "python:3.14-slim"
+ },
+ "python/template-strings": {
+  "date": "2026-12-26",
+  "digest": "76999887919312bc",
+  "image": "python:3.14-slim"
+ },
+ "python/tomllib": {
+  "date": "2026-12-26",
+  "digest": "351eb3d4ced40f63",
+  "image": "python:3.14-slim"
+ },
+ "python/type-parameters": {
+  "date": "2026-12-26",
+  "digest": "3baa8eb124ef22e1",
+  "image": "python:3.14-slim"
+ },
+ "python/uuid7": {
+  "date": "2026-12-26",
+  "digest": "7b5805695042e44e",
+  "image": "python:3.14-slim"
+ },
+ "python/values-and-text": {
+  "date": "2026-12-26",
+  "digest": "44a7353218a29558",
+  "image": "python:3.14-slim"
+ },
+ "python/zstd": {
+  "date": "2026-12-26",
+  "digest": "72e10074d67e8da1",
+  "image": "python:3.14-slim"
+ },
+ "ruby/arrays-and-hashes": {
+  "date": "2026-12-26",
+  "digest": "78f7cc81a64eebce",
+  "image": "ruby:3.4-slim"
+ },
+ "ruby/blocks-and-enumerable": {
+  "date": "2026-12-26",
+  "digest": "8886c9995d4b283c",
+  "image": "ruby:3.4-slim"
+ },
+ "ruby/classes-and-modules": {
+  "date": "2026-12-26",
+  "digest": "67da98cb6b838339",
+  "image": "ruby:3.4-slim"
+ },
+ "ruby/control-flow": {
+  "date": "2026-12-26",
+  "digest": "768b972258c2b4b4",
+  "image": "ruby:3.4-slim"
+ },
+ "ruby/errors": {
+  "date": "2026-12-26",
+  "digest": "5bf308e24afa20b2",
+  "image": "ruby:3.4-slim"
+ },
+ "ruby/values-and-text": {
+  "date": "2026-12-26",
+  "digest": "94750c48a3e3a324",
+  "image": "ruby:3.4-slim"
+ },
+ "rust/collections": {
+  "date": "2026-12-26",
+  "digest": "bd6f44e300c9559f",
+  "image": "rust:1-slim"
+ },
+ "rust/enums-and-match": {
+  "date": "2026-12-26",
+  "digest": "7cf7b2aa57f626e1",
+  "image": "rust:1-slim"
+ },
+ "rust/ownership": {
+  "date": "2026-12-26",
+  "digest": "2ff73b2ae171d768",
+  "image": "rust:1-slim"
+ },
+ "rust/results": {
+  "date": "2026-12-26",
+  "digest": "c36857b4e8035606",
+  "image": "rust:1-slim"
+ },
+ "rust/structs-and-traits": {
+  "date": "2026-12-26",
+  "digest": "26c9532a6c3e3c1e",
+  "image": "rust:1-slim"
+ },
+ "rust/values-and-printing": {
+  "date": "2026-12-26",
+  "digest": "55f263ae6d030fd9",
+  "image": "rust:1-slim"
+ },
+ "typescript/basic-types": {
+  "date": "2026-12-26",
+  "digest": "8e51f40088341719",
+  "image": "node:26-slim"
+ },
+ "typescript/generics": {
+  "date": "2026-12-26",
+  "digest": "cfdce74d63c76dc8",
+  "image": "node:26-slim"
+ },
+ "typescript/object-types": {
+  "date": "2026-12-26",
+  "digest": "0ebe5c7336c36ae7",
+  "image": "node:26-slim"
+ },
+ "typescript/unions-and-narrowing": {
+  "date": "2026-12-26",
+  "digest": "9639d20b8220547d",
+  "image": "node:26-slim"
+ },
+ "typescript/unknown-and-errors": {
+  "date": "2026-12-26",
+  "digest": "b52a54be27a8c337",
+  "image": "node:26-slim"
+ },
+ "typescript/utility-types": {
+  "date": "2026-12-26",
+  "digest": "718fabfe3e2e3ac8",
+  "image": "node:26-slim"
+ }
+}

@@ -1,0 +1,9 @@
+name: Rust
+image: rust:1-slim
+file: main.rs
+run: rustc --edition 2024 -o /tmp/main main.rs && /tmp/main
+aliases:
+- rs
+timeout: 120
+memory: 1g
+fence: rust

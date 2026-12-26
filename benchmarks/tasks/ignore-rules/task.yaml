@@ -1,0 +1,6 @@
+title: Ignore rules from globs
+split: api
+level: 3
+guide: python
+prompt: |
+  Write a class `Ignore(patterns)` with `ignored(path)` for relative POSIX paths, using `glob.translate` from Python 3.13. `*` must not cross `/`, `**` spans folders, and dotfiles match like other names. A pattern starting with `!` re-includes paths; the last matching pattern wins. A pattern ending in `/` matches everything inside that folder. Blank patterns and those starting with `#` are skipped.

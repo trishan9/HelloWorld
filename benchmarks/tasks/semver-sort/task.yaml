@@ -1,0 +1,6 @@
+title: Sort semantic versions
+split: general
+level: 3
+guide: python
+prompt: |
+  Write `sort_versions(versions)` returning semantic version strings in ascending order. Rules: compare major, minor and patch as numbers; a pre-release (`1.0.0-rc.1`) is lower than its release; compare pre-release parts left to right, numeric parts as numbers, numeric lower than text, text by ASCII, and if all shared parts are equal the shorter one is lower. Ignore build metadata after `+` when comparing, and keep the input order for ties.

@@ -1,0 +1,7 @@
+name: C
+image: gcc:15
+file: main.c
+run: gcc -std=c17 -Wall -Wextra -o /tmp/main main.c && /tmp/main
+aliases: []
+timeout: 60
+fence: c

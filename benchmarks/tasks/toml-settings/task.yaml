@@ -1,0 +1,6 @@
+title: Load settings from TOML
+split: api
+level: 2
+guide: python
+prompt: |
+  Write `load(path, defaults)` reading a TOML file with `tomllib` and returning a new dict: `defaults` with the file's values merged over it, table by table (nested dicts merge, anything else is replaced). A missing file returns a copy of the defaults. Invalid TOML raises `ValueError` whose message contains the path. Never change `defaults`, including its nested dicts.

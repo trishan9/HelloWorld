@@ -1,0 +1,67 @@
+{
+  "model": "qwen2.5-coder:3b",
+  "cards": 0,
+  "budget": 900,
+  "relevant": 7.0,
+  "skip": [
+    "algorithms/stack-matching",
+    "machine-learning/k-means",
+    "python/exception-notes",
+    "python/glob-translate",
+    "python/uuid7"
+  ],
+  "evidence": {
+    "practice_tasks": 20,
+    "repeats": 2,
+    "options": [
+      {
+        "cards": 0,
+        "relevant": 7.0,
+        "tests_passed": 0.4113,
+        "tokens": 578
+      },
+      {
+        "cards": 1,
+        "relevant": 7.0,
+        "tests_passed": 0.4142,
+        "tokens": 717
+      },
+      {
+        "cards": 2,
+        "relevant": 7.0,
+        "tests_passed": 0.4267,
+        "tokens": 730
+      },
+      {
+        "cards": 3,
+        "relevant": 7.0,
+        "tests_passed": 0.4267,
+        "tokens": 730
+      },
+      {
+        "cards": 2,
+        "relevant": 4.2,
+        "tests_passed": 0.446,
+        "tokens": 813
+      }
+    ],
+    "card_effects": {
+      "algorithms/bit-tricks": 0.429,
+      "algorithms/dynamic-programming": -0.1,
+      "algorithms/stack-matching": -0.375,
+      "algorithms/top-k-heap": 0.0,
+      "algorithms/topological-sort": 0.0,
+      "machine-learning/k-means": -0.5,
+      "python/batched": 0.333,
+      "python/copy-replace": 0.25,
+      "python/exception-notes": -0.125,
+      "python/file-digest": 0.25,
+      "python/glob-translate": -0.167,
+      "python/heapq-max": 0.0,
+      "python/path-walk": 0.008,
+      "python/taskgroup": 0.2,
+      "python/tomllib": 0.3,
+      "python/uuid7": -0.25
+    }
+  }
+}

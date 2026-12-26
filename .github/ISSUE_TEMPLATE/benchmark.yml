@@ -1,0 +1,26 @@
+name: Benchmark result
+description: You measured a model with HelloWorld, whatever the outcome
+title: "Benchmark: "
+labels: [benchmark]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: Name, size and quantization
+      placeholder: qwen2.5-coder:3b, Q4_K_M
+    validations: { required: true }
+  - type: textarea
+    id: report
+    attributes:
+      label: Report
+      description: Paste what `helloworld bench report <file>` prints
+    validations: { required: true }
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything unusual?
+      description: Settings you changed, interrupted runs, answers that surprised you
+  - type: markdown
+    attributes:
+      value: To have it listed, send the `.jsonl` file as a pull request to `benchmarks/results/`.

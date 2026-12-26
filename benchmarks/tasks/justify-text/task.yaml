@@ -1,0 +1,6 @@
+title: Fully justify text
+split: general
+level: 3
+guide: python
+prompt: |
+  Write `justify(text, width)` returning a list of lines. Put as many words on each line as fit. Pad every line except the last to exactly `width` by spreading spaces between words; extra spaces go to the leftmost gaps. The last line, and any line with a single word, is left-aligned with no trailing spaces. A word longer than `width` goes on its own line, unbroken.

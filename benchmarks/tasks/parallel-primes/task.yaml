@@ -1,0 +1,6 @@
+title: Count primes in parallel interpreters
+split: api
+level: 2
+guide: python
+prompt: |
+  Write `count_primes(ranges, workers=2)`. `ranges` is a list of `(start, stop)` pairs, like `range`. Return a list with the number of primes in each, in order, computed with Python 3.14's `InterpreterPoolExecutor`. Return `[]` for no ranges without starting a pool.

@@ -1,0 +1,6 @@
+title: Generic class with modern syntax
+split: api
+level: 2
+guide: python
+prompt: |
+  Using the type parameter syntax from Python 3.12 (no `TypeVar` or `Generic`), write a generic class `Registry` with parameters `K` and `V`, where `K` is bound to `str`. Methods: `add(key, value)` raises `KeyError` if the key exists, `get(key, default=None)`, and `names()` returning sorted keys. Also define a `type` alias `Pairs` with one parameter `V`, equal to `list[tuple[str, V]]`, and a method `pairs()` returning the items as a list of tuples sorted by key.

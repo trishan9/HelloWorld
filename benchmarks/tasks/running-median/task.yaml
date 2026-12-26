@@ -1,0 +1,6 @@
+title: Running median with a max-heap
+split: api
+level: 3
+guide: python
+prompt: |
+  Write a class `Median` with `add(x)` and `value()`. `value()` returns the median of all numbers added so far (the mean of the middle two for an even count) and raises `ValueError` when empty. Use a max-heap for the lower half through the `heapq` max-heap functions added in Python 3.14; do not negate values.

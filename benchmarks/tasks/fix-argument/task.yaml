@@ -1,0 +1,6 @@
+title: Fix a chosen positional argument
+split: api
+level: 2
+guide: python
+prompt: |
+  Write `fix(fn, index, value)` returning a `functools.partial` in which the positional argument at `index` is always `value`, using `functools.Placeholder` from Python 3.14 for the ones before it. Fixing arguments of an already fixed function must keep working, where `index` counts the arguments that are still open. Raise `ValueError` for a negative index.

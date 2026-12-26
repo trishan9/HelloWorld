@@ -1,0 +1,6 @@
+title: One deadline for several attempts
+split: api
+level: 2
+guide: python
+prompt: |
+  Write `async def first_success(attempts, seconds)`. `attempts` is a list of zero-argument async functions. Try them in order and return the first result that does not raise. All attempts share one deadline of `seconds` in total, enforced with `asyncio.timeout`. Return `None` if the deadline passes or every attempt fails.

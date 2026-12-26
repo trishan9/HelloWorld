@@ -1,0 +1,21 @@
+name: Report a problem
+description: A wrong card, an unfair benchmark task, or a bug
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it ourselves?
+      description: The command you ran and its output, or the card or task name.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system and `helloworld --version`

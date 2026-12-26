@@ -1,0 +1,10 @@
+{
+  "starts": "2027-01",
+  "maintainers": ["trishan9"],
+  "card_form": "",
+  "areas": [
+    {"name": "Godawari, Lalitpur", "lat": 27.597, "lng": 85.379, "species": ["Himalayan cherry (Paiyun)", "Chilaune"]},
+    {"name": "Bajrabarahi, Lalitpur", "lat": 27.607, "lng": 85.329, "species": ["Chilaune", "Himalayan cherry (Paiyun)"]}
+  ],
+  "trees": []
+}

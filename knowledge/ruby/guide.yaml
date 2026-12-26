@@ -1,0 +1,7 @@
+name: Ruby
+image: ruby:3.4-slim
+file: main.rb
+run: ruby main.rb
+aliases:
+- rb
+fence: ruby
