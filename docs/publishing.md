@@ -6,12 +6,14 @@ For the project owner, in this order. Each step needs an account that only the o
 |---|---|---|
 | 1. Code | GitHub | Nothing new |
 | 2. Website | GitHub Pages | One repository setting |
-| 3. Python package, which holds the adapter | [PyPI](https://pypi.org) | PyPI account |
+| 3. Python package, which holds the adapter | [PyPI](https://pypi.org/project/helloworld-ai/) | PyPI account |
 | 4. MCP server | [MCP registry](https://modelcontextprotocol.io/registry/quickstart) | Step 3 |
 | 5. Our model, wag-kodr | Hugging Face, Ollama | An account on each |
 | 6. Benchmark results | This repository, and the places below | Step 1 |
 
 The Claude Code plugin and skill need no step: they work once the code is on `main`.
+
+**Published so far:** the website, `helloworld-ai` on PyPI, `io.github.trishan9/helloworld` in the MCP registry, and wag-kodr on [Hugging Face](https://huggingface.co/trishan9/wag-kodr) and [Ollama](https://ollama.com/trishan9/wag-kodr). For a new version, repeat steps 3 and 4 with a new number, because PyPI never accepts the same one twice.
 
 ## 1. Code
 
@@ -42,11 +44,11 @@ Do this before you merge. In the repository, open **Settings**, then **Pages**, 
 ## 3. Python package
 
 1. On PyPI, open **Your account**, then **Publishing**, and add a pending publisher: project `helloworld-ai`, owner `trishan9`, repository `HelloWorld`, workflow `release.yml`, environment `pypi`. This does not reserve the name, so go on soon.
-2. Check that the version is the same in `pyproject.toml`, `src/helloworld/__init__.py`, `server.json` (twice) and `.claude-plugin/plugin.json`.
+2. Check that the version is the same in `pyproject.toml`, `src/helloworld/__init__.py`, and `server.json` (twice).
 3. On `main`, push a tag with that version:
 
 ```bash
-git switch main && git pull && git tag v2.0.0a1 && git push origin v2.0.0a1
+git switch main && git pull && git tag v2.0.0a2 && git push origin v2.0.0a2
 ```
 
 ## 4. MCP registry

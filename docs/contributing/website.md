@@ -2,6 +2,8 @@
 
 [All the ways to contribute](../../CONTRIBUTING.md)
 
+The [roadmap](https://github.com/trishan9/HelloWorld/issues/365) shows what is needed most. Open issues for this part: [website](https://github.com/trishan9/HelloWorld/issues?q=is%3Aissue+is%3Aopen+label%3Awebsite).
+
 You need only [uv](https://docs.astral.sh/uv/) and a browser. The [website](https://trishan9.github.io/HelloWorld/) is plain HTML, CSS and JavaScript, put together by one Python script. Its numbers, cards and photos come from this repository, so nothing is updated by hand.
 
 ```bash

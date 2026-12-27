@@ -1,6 +1,6 @@
 [project]
 name = "helloworld-ai"
-version = "2.0.0a1"
+version = "2.0.0a2"
 description = "Tested cheat sheets, tools and honest benchmarks for small AI models that write code."
 readme = "README.md"
 license = "MIT"

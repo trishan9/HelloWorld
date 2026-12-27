@@ -5,6 +5,7 @@ from __future__ import annotations
 import http.client
 import json
 import time
+from collections.abc import Callable
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
@@ -67,6 +68,7 @@ class Handler(BaseHTTPRequestHandler):
     tries: int
     public: bool
     monitor: Monitor
+    say: Callable[[str], None]
 
     def log_message(self, *args) -> None:
         pass
@@ -181,13 +183,13 @@ class Handler(BaseHTTPRequestHandler):
                     tokens=model.tokens,
                     seconds=round(time.monotonic() - start, 2),
                 )
-                print(f"{note}, {time.monotonic() - start:.1f}s", flush=True)
+                self.say(f"{note}, {time.monotonic() - start:.1f}s")
                 return
         response = self.ask(json.dumps({**body, "messages": messages}).encode())
         self.relay(response, names)
         seen["ok"] = response.status < 400
         self.monitor.record(**seen, how="pass", seconds=round(time.monotonic() - start, 2))
-        print(f"{note}, {time.monotonic() - start:.1f}s", flush=True)
+        self.say(f"{note}, {time.monotonic() - start:.1f}s")
 
     def finish_checked(self, body: dict, answer: dict, cards: str) -> None:
         """Send a finished answer in the format the client asked for."""
@@ -229,6 +231,7 @@ def build(
     vote: bool = False,
     monitor: Monitor | None = None,
     tries: int = MOST,
+    say: Callable[[str], None] = lambda line: print(line, flush=True),
 ) -> ThreadingHTTPServer:
     settings = {
         "adapter": adapter,
@@ -238,6 +241,7 @@ def build(
         "tries": tries,
         "public": host not in LOCAL,
         "monitor": monitor or Monitor(keep_file=False),
+        "say": staticmethod(say),
     }
     return ThreadingHTTPServer((host, port), type("Bound", (Handler,), settings))
 

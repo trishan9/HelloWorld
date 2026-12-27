@@ -1,4 +1,4 @@
-"""Talk to local models: Ollama, or any OpenAI-compatible server (llama.cpp, vLLM, LM Studio)."""
+"""Find and talk to local models: Ollama, LM Studio, or any OpenAI-compatible server."""
 
 from __future__ import annotations
 
@@ -8,7 +8,9 @@ import re
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+from urllib.parse import urlsplit
 
 
 class ModelError(RuntimeError):
@@ -41,9 +43,7 @@ def _request(url: str, payload: dict | None = None, headers: dict | None = None)
 @dataclass
 class Ollama:
     model: str
-    url: str = field(
-        default_factory=lambda: os.environ.get("HELLOWORLD_OLLAMA_URL", "http://localhost:11434")
-    )
+    url: str = field(default_factory=lambda: os.environ.get("HELLOWORLD_OLLAMA_URL", OLLAMA))
     temperature: float = 0.2
     context: int = 8192
     max_tokens: int = 1024
@@ -107,10 +107,11 @@ class OpenAICompatible:
     url: str
     temperature: float = 0.2
     max_tokens: int = 1024
+    named: bool = True  # the user gave this address, so it may see their key
 
     def chat(self, messages: list[dict], seed: int = 0, temperature: float | None = None) -> Reply:
         start = time.monotonic()
-        key = os.environ.get("HELLOWORLD_API_KEY")
+        key = api_key(self.named)
         data = _request(
             f"{self.url.rstrip('/')}/chat/completions",
             {
@@ -140,11 +141,97 @@ class OpenAICompatible:
 
 
 Model = Ollama | OpenAICompatible
+OLLAMA = "http://localhost:11434"
+# Where each app listens unless its owner changed it. The first one that has the model is used.
+PORTS = {
+    "LM Studio": "http://localhost:1234",
+    "llama.cpp": "http://localhost:8080",
+    "vLLM": "http://localhost:8000",
+}
 
 
-def connect(model: str, url: str | None = None) -> Model:
-    """An OpenAI-compatible server if a URL is given, otherwise local Ollama."""
-    return OpenAICompatible(model, url) if url else Ollama(model)
+@dataclass(frozen=True)
+class Server:
+    name: str
+    url: str  # without /v1
+    models: tuple[str, ...]
+    named: bool = False  # the user gave this address; it was not found by looking around
+
+    def has(self, model: str) -> bool:
+        """Ollama lets people leave out ":latest"."""
+        return model in self.models or f"{model}:latest" in self.models
+
+
+def root(url: str) -> str:
+    """People paste the address with or without /v1, and both should work."""
+    return url.rstrip("/").removesuffix("/v1")
+
+
+def api_key(named: bool) -> str | None:
+    """The key is only for an address the user gave. Any program could be behind a guessed one."""
+    return os.environ.get("HELLOWORLD_API_KEY") if named else None
+
+
+def _look(name: str, url: str, named: bool) -> Server | None:
+    key = api_key(named)
+    headers = {"Authorization": f"Bearer {key}"} if key else {}
+    try:
+        request = urllib.request.Request(f"{url}/v1/models", headers=headers)
+        with urllib.request.urlopen(request, timeout=2 if name in PORTS else 5) as response:
+            found = [str(m["id"]) for m in json.load(response)["data"] or []]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None  # nothing there, or something that is not a model server
+    return Server(name, url, tuple(m for m in found if "embed" not in m.lower()), named)
+
+
+def servers(url: str | None = None) -> list[Server]:
+    """The model servers that answer. A given address, or HELLOWORLD_URL, is the only one asked."""
+    url = url or os.environ.get("HELLOWORLD_URL")
+    if url:
+        places = {urlsplit(url).netloc or url: root(url)}
+    else:
+        places = {"Ollama": root(os.environ.get("HELLOWORLD_OLLAMA_URL", OLLAMA)), **PORTS}
+    with ThreadPoolExecutor(len(places)) as pool:
+        return [s for s in pool.map(_look, places, places.values(), [bool(url)] * len(places)) if s]
+
+
+def choose(model: str | None = None, url: str | None = None) -> tuple[str, Server]:
+    """The model to use, and where it runs. Guesses only when there is nothing to choose."""
+    found = servers(url)
+    if not found:
+        given = url or os.environ.get("HELLOWORLD_URL")
+        raise ModelError(
+            f"No model server is running {f'at {given}' if given else 'on this computer'}. "
+            "Start Ollama, LM Studio, llama.cpp or vLLM, or give an address with HELLOWORLD_URL."
+        )
+    model = model or os.environ.get("HELLOWORLD_MODEL")
+    if model:
+        for server in found:
+            if server.has(model):
+                return model, server
+        have = ", ".join(m for s in found for m in s.models) or "none"
+        raise ModelError(f"No model named '{model}'. Available: {have}")
+    everything = [(m, s) for s in found for m in s.models]
+    if len(everything) == 1:
+        return everything[0]
+    if not everything:
+        raise ModelError(f"{found[0].name} is running but has no models yet.")
+    raise ModelError(
+        "Which model? Add -m NAME, or set HELLOWORLD_MODEL. Available: "
+        + ", ".join(m for m, _ in everything)
+    )
+
+
+def connect(model: str | None = None, url: str | None = None) -> Model:
+    """The chosen model, on the given server or on the one where it is found."""
+    url = url or os.environ.get("HELLOWORLD_URL")
+    model = model or os.environ.get("HELLOWORLD_MODEL")
+    if url and model:  # nothing to look up; some servers do not list their models
+        return OpenAICompatible(model, url if urlsplit(url).path.strip("/") else f"{root(url)}/v1")
+    name, server = choose(model, url)
+    if server.name == "Ollama":
+        return Ollama(name, server.url)
+    return OpenAICompatible(name, f"{server.url}/v1", named=server.named)
 
 
 def extract_code(text: str) -> str:
