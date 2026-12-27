@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -167,6 +168,14 @@ def root(url: str) -> str:
     return url.rstrip("/").removesuffix("/v1")
 
 
+CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]")
+
+
+def plain(text: str) -> str:
+    """Text from a model or its code, without the characters that can control a terminal."""
+    return CONTROL.sub("", text) if sys.stdout.isatty() else text
+
+
 def api_key(named: bool) -> str | None:
     """The key is only for an address the user gave. Any program could be behind a guessed one."""
     return os.environ.get("HELLOWORLD_API_KEY") if named else None
@@ -181,7 +190,12 @@ def _look(name: str, url: str, named: bool) -> Server | None:
             found = [str(m["id"]) for m in json.load(response)["data"] or []]
     except (OSError, ValueError, KeyError, TypeError):
         return None  # nothing there, or something that is not a model server
-    return Server(name, url, tuple(m for m in found if "embed" not in m.lower()), named)
+    return Server(
+        name,
+        url,
+        tuple(m for m in found if "embed" not in m.lower() and not CONTROL.search(m)),
+        named,
+    )
 
 
 def servers(url: str | None = None) -> list[Server]:

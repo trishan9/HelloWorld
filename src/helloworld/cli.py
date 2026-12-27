@@ -15,7 +15,7 @@ from .chat import Chat, talk
 from .checks import program_output, python_tests
 from .errors import diagnose
 from .loop import Outcome, build_messages, solve
-from .models import OLLAMA, ModelError, api_key, choose, connect, root, servers
+from .models import OLLAMA, ModelError, api_key, choose, connect, plain, root, servers
 from .monitor import Monitor
 from .monitor import report as report_usage
 from .search import Index
@@ -178,7 +178,7 @@ def cmd_solve(args, library: Library) -> int:
     if args.vote:
         outcome = agree(model, messages, task, guide, check, tests, most=args.tries)
         report(outcome)
-        print(outcome.code)
+        print(plain(outcome.code))
         return 0 if outcome.passed is not False else 1
     outcome = solve(
         model,
@@ -190,7 +190,7 @@ def cmd_solve(args, library: Library) -> int:
     for number, attempt in enumerate(outcome.attempts, 1):
         note = "passed" if attempt.passed else f"failed\n{attempt.feedback}"
         print(f"Attempt {number}: {note}", file=sys.stderr)
-    print(outcome.code)
+    print(plain(outcome.code))
     return 0 if outcome.passed else 1
 
 
@@ -291,31 +291,34 @@ def cmd_chat(args, library: Library) -> int:
     return 0
 
 
-def upstream(given: str | None) -> str:
-    """The model server to stand in front of: the named one, or the first that is running."""
+def upstream(given: str | None) -> tuple[str, bool]:
+    """The model server to stand in front of, and whether the user named it."""
     if given := given or os.environ.get("HELLOWORLD_URL"):
-        return root(given)
+        return root(given), True
     found = servers()
     if not found:
         print("No model server is running yet. Expecting Ollama.", file=sys.stderr)
-        return root(os.environ.get("HELLOWORLD_OLLAMA_URL", OLLAMA))
+        return root(os.environ.get("HELLOWORLD_OLLAMA_URL", OLLAMA)), False
     others = ", ".join(f"{s.name} ({s.url})" for s in found[1:])
     print(f"Using {found[0].name} at {found[0].url}", flush=True)
     if others:
         print(f"Also running: {others}. Choose with --upstream.", flush=True)
-    return found[0].url
+    print("If it needs a key, give its address with --upstream.", flush=True)
+    return found[0].url, False
 
 
 def cmd_serve(args, library: Library) -> int:
+    url, named = upstream(args.upstream)
     serve(
         adapter_for(args, library),
-        upstream(args.upstream),
+        url,
         args.host,
         args.port,
         args.check,
         args.vote,
         not args.no_log,
         args.tries,
+        named,
     )
     return 0
 
@@ -450,9 +453,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         return args.func(args, Library())
     except KeyError as exc:
-        print(f"error: {exc.args[0]}", file=sys.stderr)
+        print(plain(f"error: {exc.args[0]}"), file=sys.stderr)
     except (CardError, ModelError, sandbox.SandboxError, ValueError, OSError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
+        print(plain(f"error: {exc}"), file=sys.stderr)
     except KeyboardInterrupt:
         return 130
     return 2

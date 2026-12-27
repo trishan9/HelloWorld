@@ -14,7 +14,7 @@ from pathlib import Path
 from . import sandbox
 from .adapter import Adapter
 from .cards import Library
-from .models import ModelError, extract_code
+from .models import ModelError, extract_code, plain
 from .monitor import Monitor
 from .serve import build
 from .vote import MOST
@@ -150,7 +150,7 @@ def talk(chat: Chat, server: str) -> None:
             return None
         try:
             if line.startswith("/"):
-                print(chat.command(line))
+                print(plain(chat.command(line)))
                 continue
             if screen:
                 print(quiet("working..."), end="", flush=True)
@@ -159,15 +159,15 @@ def talk(chat: Chat, server: str) -> None:
                 if first and screen:
                     print("\r\033[K", end="")
                 first = False
-                print(piece, end="", flush=True)
+                print(plain(piece), end="", flush=True)
             print()
             if note := chat.note():
-                print(quiet(f"[{note}]"))
+                print(quiet(f"[{plain(note)}]"))
         except KeyboardInterrupt:
             print("\nStopped.")
         except KeyError as exc:
-            print(f"error: {exc.args[0]}")
+            print(plain(f"error: {exc.args[0]}"))
         except FileExistsError as exc:
             print(f"error: {exc.filename} already exists")
         except (ModelError, sandbox.SandboxError, ValueError, OSError) as exc:
-            print(f"error: {exc}")
+            print(plain(f"error: {exc}"))

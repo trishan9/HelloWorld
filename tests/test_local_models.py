@@ -1,10 +1,11 @@
 import json
 import threading
+import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
-from helloworld import cli, models, sandbox
+from helloworld import cli, models, sandbox, serve
 from helloworld.adapter import Adapter
 from helloworld.cards import Library
 from helloworld.chat import Chat
@@ -93,8 +94,8 @@ def test_the_models_command_and_the_adapter_pick_a_server(places, capsys):
     assert cli.main(["models"]) == 0
     out = capsys.readouterr().out
     assert "tiny:latest" in out and "org/big" in out and "HELLOWORLD_MODEL" in out
-    assert cli.upstream(None) == places[0]
-    assert cli.upstream("http://localhost:1234/v1") == "http://localhost:1234"
+    assert cli.upstream(None) == (places[0], False)
+    assert cli.upstream("http://localhost:1234/v1") == ("http://localhost:1234", True)
 
 
 @pytest.fixture
@@ -154,3 +155,23 @@ def test_the_key_goes_only_to_an_address_the_user_gave(places, monkeypatch, name
     except ModelError:
         pass
     assert len(keys) >= 3 and set(keys) == {"Bearer secret" if named else None}
+
+
+@pytest.mark.parametrize("named", [False, True])
+def test_the_adapter_passes_keys_on_only_to_an_address_the_user_gave(places, named):
+    _, second, _, keys = places
+    server = serve.build(Adapter(Library()), second, say=lambda line: None, named=named)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{server.server_port}/v1/models"
+    request = urllib.request.Request(url, headers={"Authorization": "Bearer secret"})
+    urllib.request.urlopen(request, timeout=10).read()
+    server.shutdown()
+    server.server_close()
+    assert keys == ["Bearer secret" if named else None]
+
+
+def test_a_model_cannot_control_the_terminal(monkeypatch):
+    text = "a\x1b]52;c;eA==\x07b\x9b2Jc\rd\n\té"
+    assert models.plain(text) == text  # a file or pipe gets the text as it is
+    monkeypatch.setattr("sys.stdout.isatty", lambda: True, raising=False)
+    assert models.plain(text) == "a]52;c;eA==b2Jcd\n\té"

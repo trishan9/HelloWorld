@@ -69,7 +69,7 @@ The adapter sits between your app and your model server. It reads each request, 
 helloworld serve
 ```
 
-It stands in front of the first model server that is running. If you have several, choose one with `--upstream http://localhost:1234`.
+It stands in front of the first model server that is running. If you have several, or yours needs a key, choose it with `--upstream http://localhost:1234`. Keys from your app are passed on only to an address you give.
 
 Then change one setting in your app, the address of the model server, and leave the rest as it was:
 

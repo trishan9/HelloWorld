@@ -19,6 +19,7 @@ from .vote import MOST, agree, functions
 
 LOCAL = {"localhost", "127.0.0.1", "::1"}
 HOP = {"connection", "keep-alive", "transfer-encoding", "content-length", "te", "upgrade", "host"}
+SECRET = {"authorization", "proxy-authorization", "x-api-key", "api-key", "cookie"}
 MAX_BODY = 32 * 1024 * 1024
 ATTEMPTS = 4
 WARMTH = 0.2  # the temperature used in our benchmark
@@ -63,6 +64,7 @@ class Upstream:
 class Handler(BaseHTTPRequestHandler):
     adapter: Adapter
     upstream: str
+    named: bool
     check: bool
     vote: bool
     tries: int
@@ -79,6 +81,8 @@ class Handler(BaseHTTPRequestHandler):
         connection = (kind or http.client.HTTPConnection)(target.netloc, timeout=900)
         headers = {k: v for k, v in self.headers.items() if k.lower() not in HOP}
         headers.pop("Accept-Encoding", None)
+        if not self.named:  # any program could be behind an address we guessed
+            headers = {k: v for k, v in headers.items() if k.lower() not in SECRET}
         connection.request(self.command, target.path.rstrip("/") + self.path, body, headers)
         return connection.getresponse()
 
@@ -232,10 +236,12 @@ def build(
     monitor: Monitor | None = None,
     tries: int = MOST,
     say: Callable[[str], None] = lambda line: print(line, flush=True),
+    named: bool = True,
 ) -> ThreadingHTTPServer:
     settings = {
         "adapter": adapter,
         "upstream": upstream.rstrip("/"),
+        "named": named,
         "check": check,
         "vote": vote,
         "tries": tries,
@@ -255,9 +261,10 @@ def serve(
     vote: bool = False,
     log: bool = True,
     tries: int = MOST,
+    named: bool = True,
 ) -> None:
     monitor = Monitor(keep_file=log)
-    with build(adapter, upstream, host, port, check, vote, monitor, tries) as server:
+    with build(adapter, upstream, host, port, check, vote, monitor, tries, named=named) as server:
         print(f"Adapter ready. Point your app at http://{host}:{port}/v1", flush=True)
         print(f"Watch it work at http://127.0.0.1:{port}/helloworld", flush=True)
         if host not in LOCAL:
