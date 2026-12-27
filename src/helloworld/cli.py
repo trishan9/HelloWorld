@@ -190,6 +190,9 @@ def cmd_solve(args, library: Library) -> int:
 
 
 def cmd_bench(args, library: Library) -> int:
+    if args.action == "compare":
+        print(bench.compare(bench.read(Path(args.before)), bench.read(Path(args.after))))
+        return 0
     if args.action == "report":
         summaries = [bench.summarize(bench.read(Path(p))) for p in args.files]
         if args.json:
@@ -349,6 +352,9 @@ def parser() -> argparse.ArgumentParser:
             a.add_argument("--tries", type=tries, default=MOST, help="most answers per vote")
             a.add_argument("--conditions", nargs="*", default=[], choices=list(bench.CONDITIONS))
             a.add_argument("--out")
+    a = actions.add_parser("compare", help="Show what a change did, from two result files")
+    a.add_argument("before")
+    a.add_argument("after")
     a = actions.add_parser("report", help="Summarise result files")
     a.add_argument("files", nargs="+")
     a.add_argument("--json", action="store_true")

@@ -165,13 +165,16 @@ helloworld bench run -m your-model --half exam \
       <input type="hidden" name="template" value="new-card.yml">
       <input type="hidden" name="title" value="New card">
       <label for="topic">What should small models learn?</label>
+      <div class="open"><p>Nobody has written these yet:</p><button type="button">Segment tree</button><button type="button">A* search</button><button type="button">LoRA</button><button type="button">Beam search</button><button type="button">SQL</button><button type="button">Kotlin</button><button type="button">Swift</button><button type="button">C#</button></div>
       <div class="ask"><input id="topic" name="topic" required maxlength="80" placeholder="Rust lifetimes" autocomplete="off"><button class="button">Propose this card</button></div>
       <p>Opens a new issue on GitHub with your topic filled in.</p>
     </form>
     <ul class="offers">
       <li><a href="$repo/blob/main/CONTRIBUTING.md#add-a-program"><b>Add a program</b><span>Any language, any size. A good first pull request.</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a href="$repo/blob/main/CONTRIBUTING.md#add-a-knowledge-card"><b>Write a card</b><span>One idea, one example that runs, one official source.</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a href="$repo/blob/main/CONTRIBUTING.md#share-benchmark-results"><b>Share a benchmark</b><span>Run your model and send the result, good or bad.</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="$repo/blob/main/docs/contributing/knowledge.md#add-a-knowledge-card"><b>Write a card</b><span>One idea, one example that runs, one official source.</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="$repo/blob/main/docs/contributing/benchmarks.md#share-benchmark-results"><b>Share a benchmark</b><span>Run your model and send the result, good or bad.</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="$repo/blob/main/docs/contributing/model.md"><b>Improve our model</b><span>Check a training answer. A text editor is enough.</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="$repo/blob/main/docs/contributing/engine.md"><b>Work on the engine</b><span>Voting, search and the sandbox, with a map of the code.</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
     </ul>
   </div>
 </section>
