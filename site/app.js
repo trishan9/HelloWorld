@@ -206,6 +206,8 @@ for (const box of $$('.cmd')) {
 
 $('.join form').addEventListener('submit', e => { e.target.elements.title.value = `Card: ${e.target.elements.topic.value}`; });
 
+$$('.open button').forEach(b => b.addEventListener('click', () => { const box = $('#topic'); box.value = b.textContent; box.focus(); }));
+
 // Small touches: light under the pointer, a button that leans in, letters that hop.
 $$('.offers a, .does').forEach(e => e.addEventListener('pointermove', p => { const r = e.getBoundingClientRect(); e.style.setProperty('--mx', `${p.clientX - r.left}px`); e.style.setProperty('--my', `${p.clientY - r.top}px`); }));
 if (!calm && matchMedia('(hover: hover)').matches) {

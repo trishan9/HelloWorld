@@ -86,7 +86,7 @@ uv run helloworld bench run --model NEW_MODEL --tasks HumanEvalPlus.jsonl.gz --a
 Then update the tables here, in the README and on the website. Unfinished runs are left out automatically.
 
 ```bash
-uv run python benchmarks/readme.py && uv run python site/build.py
+uv run python benchmarks/readme.py && uv run python site/images.py && uv run python site/build.py
 ```
 
 **Why the table has no scores for Claude, GPT or Gemini.** Their makers publish scores measured with other prompts, settings and test versions. Next to ours they would look comparable and would not be. Anyone with access can run them with the commands above, through a server that speaks the OpenAI format, and send the result.

@@ -23,6 +23,7 @@ import readme  # noqa: E402
 HERE = Path(__file__).parent
 ROOT = HERE.parent
 OUT = ROOT / "_site"
+LAB = "https://innoxlabs.ai"
 REPO = "https://github.com/trishan9/HelloWorld"
 esc = html.escape
 
@@ -336,13 +337,17 @@ def frame(people: list[dict], stars: int, here: str) -> dict[str, str]:
         "people": str(len(people)),
         "head": (HERE / "head.html").read_text(encoding="utf-8").strip(),
         "sprite": (HERE / "sprite.svg").read_text(encoding="utf-8"),
-        "nav": f'<nav class="bar" aria-label="Main"><a class="mark" href="{home or "#top"}">{mark}'
-        f'HelloWorld</a><span class="links">{links}</span><details class="menu">'
+        "nav": f'<nav class="bar" aria-label="Main"><span class="brand">'
+        f'<a class="mark" href="{home or "#top"}">{mark}HelloWorld</a>'
+        f'<a class="by" href="{LAB}">by Innox Labs</a></span>'
+        f'<span class="links">{links}</span><details class="menu">'
         '<summary aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></summary>'
         f'<div>{links}</div></details><a class="gh" href="{REPO}" aria-label="GitHub, {stars} '
         'stars"><svg class="solid" aria-hidden="true"><use href="#i-github"/></svg>GitHub<span>'
         f'<svg aria-hidden="true"><use href="#i-star"/></svg>{stars}</span></a></nav>',
-        "footer": '<footer><p class="sign" aria-hidden="true">Hello, World</p><p class="links">'
+        "footer": '<footer><p class="sign" aria-hidden="true">Hello, World</p><p class="maker">'
+        f'HelloWorld is made by <a href="{LAB}">Innox Labs</a> and {len(people)} contributors.</p>'
+        '<p class="links">'
         f'<a href="{REPO}">GitHub</a><a href="leaderboard.html">Leaderboard</a>'
         f'<a href="{REPO}/blob/main/CONTRIBUTING.md">Contributing</a>'
         f'<a href="{REPO}/blob/main/docs/benchmark.md">Benchmark method</a>'

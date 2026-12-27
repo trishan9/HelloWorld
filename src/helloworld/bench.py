@@ -374,6 +374,40 @@ def summarize(rows: list[dict]) -> dict:
     return summary
 
 
+def compare(before: list[dict], after: list[dict]) -> str:
+    """What a change did, on the tasks that both runs finished."""
+    lines = [
+        "| Condition | Tasks | Before | After | Change (95% interval) | Tokens per task |",
+        "|---|---|---|---|---|---|",
+    ]
+    for name in CONDITIONS:
+        old, new = ([r for r in rows[1:] if r["condition"] == name] for rows in (before, after))
+        shared = {r["task"] for r in old} & {r["task"] for r in new}
+        if not shared:
+            continue
+        old, new = ([r | {"condition": c} for r in rows if r["task"] in shared]
+                    for c, rows in (("before", old), ("after", new)))  # fmt: skip
+        change, low, high = difference(old + new, "before", "after")
+        rates = [
+            statistics.mean(_by_task(old + new, c, "passed").values()) for c in ("before", "after")
+        ]
+        cost = [
+            statistics.fmean(r["prompt_tokens"] + r["completion_tokens"] for r in rows)
+            for rows in (old, new)
+        ]
+        verdict = "" if low > 0 or high < 0 else ", could be luck"
+        lines.append(
+            f"| {name} | {len(shared)} | {rates[0]:.0%} | {rates[1]:.0%} "
+            f"| {100 * change:+.1f} points ({100 * low:+.1f} to {100 * high:+.1f}){verdict} "
+            f"| {cost[0]:,.0f} → {cost[1]:,.0f} |"
+        )
+    if len(lines) == 2:
+        raise ValueError(
+            "The two files share no task and condition, so there is nothing to compare"
+        )
+    return "\n".join(lines)
+
+
 def _change(points: list[float]) -> str:
     """Percentage points with their 95% interval; bold when the interval excludes zero."""
     mid, low, high = (100 * x for x in points)

@@ -1,0 +1,33 @@
+name: Suggest an improvement
+description: An idea for the engine, our model, the benchmarks, the website or the docs
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options:
+        - Engine (voting, search, sandbox, servers)
+        - Our model, wag-kodr
+        - Benchmarks
+        - Website
+        - Docs
+        - Not sure
+    validations: { required: true }
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is the problem today?
+      description: What you were trying to do, and what got in the way
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you change?
+      description: A rough idea is fine
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to work on it?
+      options:
+        - label: Yes, I would like to try

@@ -119,3 +119,17 @@ def test_a_model_stuck_in_a_loop_is_a_bad_answer_not_a_crash(monkeypatch):
     )
     with pytest.raises(models.ModelError):
         models.Ollama("m").chat([])
+
+
+def test_compare_two_runs_uses_only_shared_tasks_and_says_when_it_may_be_luck():
+    def run(passes: dict[str, bool]) -> list[dict]:
+        row = {"condition": "vote", "prompt_tokens": 10, "completion_tokens": 90}
+        return [{"kind": "config"}, *(row | {"task": t, "passed": p} for t, p in passes.items())]
+
+    tasks = [f"t{n}" for n in range(20)]
+    none, every = run(dict.fromkeys(tasks, False)), run(dict.fromkeys([*tasks, "extra"], True))
+    better = bench.compare(none, every)
+    assert "| vote | 20 | 0% | 100% | +100.0 points" in better and "luck" not in better
+    assert "could be luck" in bench.compare(none, none)
+    with pytest.raises(ValueError):
+        bench.compare(none, run({"other": True}))

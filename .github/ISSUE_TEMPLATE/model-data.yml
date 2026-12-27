@@ -1,0 +1,17 @@
+name: Wrong training answer
+description: An exercise or answer that our model wag-kodr should not learn from
+title: "Training answer: "
+labels: [bug]
+body:
+  - type: input
+    id: number
+    attributes:
+      label: Number of the exercise
+      description: The `number` in model/data/voted.jsonl
+    validations: { required: true }
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong with it?
+      description: An input, what the answer returns, and what it should return
+    validations: { required: true }
