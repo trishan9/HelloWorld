@@ -180,13 +180,13 @@
   "image": "gcc:15"
  },
  "c/pointers": {
-  "date": "2026-12-26",
-  "digest": "31003d52ad4cd409",
+  "date": "2026-12-27",
+  "digest": "3579a0f4b38ff381",
   "image": "gcc:15"
  },
  "c/reading-input": {
-  "date": "2026-12-26",
-  "digest": "ce8636bdb8bbed08",
+  "date": "2026-12-27",
+  "digest": "5635b482ca760e51",
   "image": "gcc:15"
  },
  "c/structs": {
