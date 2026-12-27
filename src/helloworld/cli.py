@@ -4,22 +4,27 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
 from . import __version__, bench, sandbox
 from .adapter import Adapter, Settings, examples, tune
 from .cards import CardError, Library, lint
+from .chat import Chat, talk
 from .checks import program_output, python_tests
 from .errors import diagnose
 from .loop import Outcome, build_messages, solve
-from .models import ModelError, connect
+from .models import OLLAMA, ModelError, api_key, choose, connect, plain, root, servers
 from .monitor import Monitor
 from .monitor import report as report_usage
 from .search import Index
 from .serve import serve
 from .verify import add_output, record, verify
 from .vote import FIRST, MOST, agree
+
+MODEL = "the default is $HELLOWORLD_MODEL, or the only model you have"
+URL = "model server; the default is $HELLOWORLD_URL, or the first one running that has the model"
 
 
 def tries(text: str) -> int:
@@ -173,7 +178,7 @@ def cmd_solve(args, library: Library) -> int:
     if args.vote:
         outcome = agree(model, messages, task, guide, check, tests, most=args.tries)
         report(outcome)
-        print(outcome.code)
+        print(plain(outcome.code))
         return 0 if outcome.passed is not False else 1
     outcome = solve(
         model,
@@ -185,7 +190,7 @@ def cmd_solve(args, library: Library) -> int:
     for number, attempt in enumerate(outcome.attempts, 1):
         note = "passed" if attempt.passed else f"failed\n{attempt.feedback}"
         print(f"Attempt {number}: {note}", file=sys.stderr)
-    print(outcome.code)
+    print(plain(outcome.code))
     return 0 if outcome.passed else 1
 
 
@@ -214,9 +219,9 @@ def cmd_bench(args, library: Library) -> int:
         tasks = [t for t in tasks if t.id in args.only]
         if not tasks:
             raise KeyError(f"No task named {', '.join(args.only)}")
-    name = args.model.replace("/", "_").replace(":", "-")
-    out = Path(args.out or f"benchmarks/results/{name}.jsonl")
     model = connect(args.model, args.url)
+    name = model.model.replace("/", "_").replace(":", "-")
+    out = Path(args.out or f"benchmarks/results/{name}.jsonl")
     settings = Settings.load(Path(args.adapter)) if args.adapter else None
     bench.run(
         model,
@@ -240,8 +245,9 @@ def say(line: str) -> None:
 
 def cmd_tune(args, library: Library) -> int:
     tasks = bench.halves(bench.load_tasks(Path(args.tasks)))[0]
-    settings = tune(connect(args.model, args.url), tasks, library, args.repeats, args.jobs, say)
-    out = Path(args.out or f"adapters/{args.model.replace('/', '_').replace(':', '-')}.json")
+    model = connect(args.model, args.url)
+    settings = tune(model, tasks, library, args.repeats, args.jobs, say)
+    out = Path(args.out or f"adapters/{model.model.replace('/', '_').replace(':', '-')}.json")
     settings.save(out)
     for option in settings.evidence["options"]:
         print(
@@ -258,16 +264,61 @@ def cmd_stats(args, library: Library) -> int:
     return 0
 
 
+def cmd_models(args, library: Library) -> int:
+    found = servers(args.url)
+    for server in found:
+        print(f"{server.name}  {server.url}")
+        print("\n".join(f"  {name}" for name in server.models) or "  no models yet")
+    if not found:
+        choose(None, args.url)  # explains what to do
+    try:
+        print(f"\nDefault: {choose(None, args.url)[0]}")
+    except ModelError:
+        print("\nPick one for this terminal: export HELLOWORLD_MODEL=NAME")
+    return 0
+
+
+def cmd_chat(args, library: Library) -> int:
+    name, server = choose(args.model, args.url)
+    adapter = adapter_for(args, library)
+    chat = Chat(
+        adapter, server.url, name, not args.no_vote, args.tries, Monitor(), api_key(server.named)
+    )
+    try:
+        talk(chat, server.name)
+    finally:
+        chat.close()
+    return 0
+
+
+def upstream(given: str | None) -> tuple[str, bool]:
+    """The model server to stand in front of, and whether the user named it."""
+    if given := given or os.environ.get("HELLOWORLD_URL"):
+        return root(given), True
+    found = servers()
+    if not found:
+        print("No model server is running yet. Expecting Ollama.", file=sys.stderr)
+        return root(os.environ.get("HELLOWORLD_OLLAMA_URL", OLLAMA)), False
+    others = ", ".join(f"{s.name} ({s.url})" for s in found[1:])
+    print(f"Using {found[0].name} at {found[0].url}", flush=True)
+    if others:
+        print(f"Also running: {others}. Choose with --upstream.", flush=True)
+    print("If it needs a key, give its address with --upstream.", flush=True)
+    return found[0].url, False
+
+
 def cmd_serve(args, library: Library) -> int:
+    url, named = upstream(args.upstream)
     serve(
         adapter_for(args, library),
-        args.upstream,
+        url,
         args.host,
         args.port,
         args.check,
         args.vote,
         not args.no_log,
         args.tries,
+        named,
     )
     return 0
 
@@ -291,6 +342,14 @@ def parser() -> argparse.ArgumentParser:
         command.set_defaults(func=func)
         return command
 
+    p = add("chat", cmd_chat, "Talk to a local model, with better answers for code")
+    p.add_argument("-m", "--model", help=MODEL)
+    p.add_argument("--url", help=URL)
+    p.add_argument("--adapter", help="settings file made by helloworld tune")
+    p.add_argument("--no-vote", action="store_true", help="faster: one answer, not several")
+    p.add_argument("--tries", type=tries, default=MOST, help="most answers per vote (4 to 48)")
+    p = add("models", cmd_models, "List the local models it can find")
+    p.add_argument("--url", help=URL)
     add("guides", cmd_guides, "List languages and frameworks")
     p = add("learn", cmd_learn, "Print a short course to give to a model")
     p.add_argument("guide")
@@ -311,9 +370,9 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("file")
     p = add("solve", cmd_solve, "Let a local model write, run and repair code")
     p.add_argument("task", help="the task, or a file that contains it")
-    p.add_argument("-m", "--model", required=True)
+    p.add_argument("-m", "--model", help=MODEL)
     p.add_argument("-g", "--guide", default="python")
-    p.add_argument("--url", help="OpenAI-compatible base URL; the default is local Ollama")
+    p.add_argument("--url", help=URL)
     p.add_argument("--adapter", help="settings file made by helloworld tune")
     p.add_argument("--attempts", type=int, default=4)
     p.add_argument(
@@ -343,8 +402,8 @@ def parser() -> argparse.ArgumentParser:
         )
         a.add_argument("-j", "--jobs", type=int, default=1 if name == "run" else 3)
         if name == "run":
-            a.add_argument("-m", "--model", required=True)
-            a.add_argument("--url")
+            a.add_argument("-m", "--model", help=MODEL)
+            a.add_argument("--url", help=URL)
             a.add_argument("--repeats", type=int, default=3)
             a.add_argument("--adapter", help="settings file made by helloworld tune")
             a.add_argument("--half", choices=["practice", "exam"], help="use only this half")
@@ -359,14 +418,14 @@ def parser() -> argparse.ArgumentParser:
     a.add_argument("files", nargs="+")
     a.add_argument("--json", action="store_true")
     p = add("tune", cmd_tune, "Learn which cards help one model, without training it")
-    p.add_argument("-m", "--model", required=True)
-    p.add_argument("--url", help="OpenAI-compatible base URL; the default is local Ollama")
+    p.add_argument("-m", "--model", help=MODEL)
+    p.add_argument("--url", help=URL)
     p.add_argument("--tasks", default="benchmarks/tasks")
     p.add_argument("--repeats", type=int, default=2)
     p.add_argument("-j", "--jobs", type=int, default=1)
     p.add_argument("--out")
     p = add("serve", cmd_serve, "Put the adapter between any app and a local model")
-    p.add_argument("--upstream", default="http://localhost:11434", help="model server")
+    p.add_argument("--upstream", help="model server; the default is the first one running")
     p.add_argument("--adapter", help="settings file made by helloworld tune")
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=11435)
@@ -394,9 +453,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         return args.func(args, Library())
     except KeyError as exc:
-        print(f"error: {exc.args[0]}", file=sys.stderr)
+        print(plain(f"error: {exc.args[0]}", sys.stderr), file=sys.stderr)
     except (CardError, ModelError, sandbox.SandboxError, ValueError, OSError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
+        print(plain(f"error: {exc}", sys.stderr), file=sys.stderr)
     except KeyboardInterrupt:
         return 130
     return 2

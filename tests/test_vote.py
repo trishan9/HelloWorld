@@ -137,7 +137,7 @@ def test_benchmark_can_measure_two_conditions_with_a_chosen_number_of_answers(mo
     monkeypatch.setattr(bench, "read", lambda path: [])
     monkeypatch.setattr(bench, "summarize", lambda rows: {})
     monkeypatch.setattr(bench, "to_markdown", lambda summary: "")
-    line = "bench run -m tiny --tries 24 --conditions baseline vote"
+    line = "bench run -m tiny --url http://127.0.0.1:9/v1 --tries 24 --conditions baseline vote"
     cli.main(line.split())
     assert asked["args"][-2:] == (24, ("baseline", "vote"))
     with pytest.raises(SystemExit):

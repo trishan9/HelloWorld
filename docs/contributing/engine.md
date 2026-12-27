@@ -2,6 +2,8 @@
 
 [All the ways to contribute](../../CONTRIBUTING.md)
 
+The [roadmap](https://github.com/trishan9/HelloWorld/issues/365) shows what is needed most. Open issues for this part: [engine](https://github.com/trishan9/HelloWorld/issues?q=is%3Aissue+is%3Aopen+label%3Aengine).
+
 The engine is the Python package in [src/helloworld/](../../src/helloworld). It is about 3,500 lines, and its only required dependency is PyYAML. Most of it can be tested without an AI model.
 
 ## What happens to a request
@@ -31,6 +33,7 @@ With `--check` instead of `--vote`, [loop.py](../../src/helloworld/loop.py) take
 | Which model servers work | [models.py](../../src/helloworld/models.py), [serve.py](../../src/helloworld/serve.py) |
 | The monitoring page | [monitor.py](../../src/helloworld/monitor.py), [dashboard.html](../../src/helloworld/dashboard.html) |
 | The tools that AI agents can call | [mcp_server.py](../../src/helloworld/mcp_server.py) |
+| The chat in the terminal | [chat.py](../../src/helloworld/chat.py) |
 | The commands | [cli.py](../../src/helloworld/cli.py) |
 
 ## Good first tasks

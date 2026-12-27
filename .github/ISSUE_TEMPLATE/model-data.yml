@@ -1,7 +1,7 @@
 name: Wrong training answer
 description: An exercise or answer that our model wag-kodr should not learn from
 title: "Training answer: "
-labels: [bug]
+labels: [bug, model]
 body:
   - type: input
     id: number

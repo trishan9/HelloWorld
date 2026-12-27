@@ -92,19 +92,30 @@ $stage
 <section class="start" id="start" aria-labelledby="start-h">
   <div class="wide">
     <h2 id="start-h">Plug it in where you code</h2>
-    <p class="lead">You need Python 3.11, Docker and a model server such as Ollama, llama.cpp or LM Studio.</p>
+    <p class="lead">You need <a href="https://docs.astral.sh/uv/">uv</a>, Docker, and a model in Ollama, LM Studio, llama.cpp or vLLM. HelloWorld finds it by itself.</p>
   </div>
   <div class="setup">
     <div class="choose" role="tablist" aria-label="Ways to use HelloWorld" aria-orientation="vertical">
-      <button role="tab" id="way-1" aria-controls="do-1" aria-selected="true"><b>Any local model</b><span>Start here: an adapter that needs one setting</span></button>
-      <button role="tab" id="way-2" aria-controls="do-2" aria-selected="false" tabindex="-1"><b>Coding agent</b><span>MCP tools for Cursor and other clients</span></button>
-      <button role="tab" id="way-3" aria-controls="do-3" aria-selected="false" tabindex="-1"><b>Claude Code</b><span>A plugin with the skill and the tools</span></button>
-      <button role="tab" id="way-4" aria-controls="do-4" aria-selected="false" tabindex="-1"><b>Your own model</b><span>Tune the adapter, then measure it</span></button>
+      <button role="tab" id="way-1" aria-controls="do-1" aria-selected="true"><b>Terminal</b><span>Start here: chat with any local model</span></button>
+      <button role="tab" id="way-2" aria-controls="do-2" aria-selected="false" tabindex="-1"><b>Editor or chat app</b><span>One new address, and the app stays the same</span></button>
+      <button role="tab" id="way-3" aria-controls="do-3" aria-selected="false" tabindex="-1"><b>Our own model</b><span>wag-kodr, from Ollama, Hugging Face or LM Studio</span></button>
+      <button role="tab" id="way-4" aria-controls="do-4" aria-selected="false" tabindex="-1"><b>Coding agent</b><span>MCP tools for Cursor, VS Code, Codex and others</span></button>
+      <button role="tab" id="way-5" aria-controls="do-5" aria-selected="false" tabindex="-1"><b>Claude Code</b><span>A plugin with the skill and the tools</span></button>
     </div>
     <div class="does">
       <div role="tabpanel" id="do-1" aria-labelledby="way-1">
-        <p>Start the adapter, then change one address in your editor or chat app. It speaks both the OpenAI and the Ollama format. Open the second address to watch it work: requests, agreement and speed, kept on your computer only.</p>
-        <div class="cmd"><pre tabindex="0"><code>uv tool install git+$repo
+        <p>Ask for a function and say what it should return. The model writes several answers, HelloWorld runs them all, and you get the one that holds up. Type /run to try it or /save to keep it.</p>
+        <div class="cmd"><pre tabindex="0"><code>uv tool install helloworld-ai
+
+# the models on your computer
+helloworld models
+
+# talk to one
+helloworld chat -m qwen2.5-coder:3b</code></pre></div>
+      </div>
+      <div role="tabpanel" id="do-2" aria-labelledby="way-2" hidden>
+        <p>Start the adapter, then change one address in your app. It speaks both the OpenAI and the Ollama format. Open the second address to watch it work: requests, agreement and speed, kept on your computer only.</p>
+        <div class="cmd"><pre tabindex="0"><code>uv tool install helloworld-ai
 helloworld serve --check --vote
 
 # then point your app at
@@ -113,28 +124,32 @@ http://127.0.0.1:11435/v1
 # and watch it here
 http://127.0.0.1:11435/helloworld</code></pre></div>
       </div>
-      <div role="tabpanel" id="do-2" aria-labelledby="way-2" hidden>
-        <p>Six small tools: learn a language in steps, search and read cards, explain an error, run code and run tests in a sandbox with no network.</p>
+      <div role="tabpanel" id="do-3" aria-labelledby="way-3" hidden>
+        <p>A 1.5B model that learned from the answers our voting picked. It writes 30 to 40% fewer tokens than its base model, and is not more accurate. Get it from <a href="$ollama">Ollama</a> or <a href="$hub">Hugging Face</a>, or search for it in LM Studio.</p>
+        <div class="cmd"><pre tabindex="0"><code>ollama pull trishan9/wag-kodr
+
+# on its own
+ollama run trishan9/wag-kodr
+
+# with voting
+helloworld chat -m trishan9/wag-kodr</code></pre></div>
+      </div>
+      <div role="tabpanel" id="do-4" aria-labelledby="way-4" hidden>
+        <p>Six small tools: learn a language in steps, search and read cards, explain an error, run code and run tests in a sandbox with no network. VS Code and Codex use <a href="$repo/blob/main/docs/integrations.md#mcp-for-coding-agents">a slightly different file</a>.</p>
         <div class="cmd"><pre tabindex="0"><code>{
   "mcpServers": {
     "helloworld": {
       "command": "uvx",
-      "args": ["--from", "helloworld-ai[mcp] @ git+$repo",
+      "args": ["--from", "helloworld-ai[mcp]",
                "helloworld", "mcp"]
     }
   }
 }</code></pre></div>
       </div>
-      <div role="tabpanel" id="do-3" aria-labelledby="way-3" hidden>
+      <div role="tabpanel" id="do-5" aria-labelledby="way-5" hidden>
         <p>Adds the MCP tools and a skill that tells the agent when to use them.</p>
         <div class="cmd"><pre tabindex="0"><code>/plugin marketplace add trishan9/HelloWorld
 /plugin install helloworld@helloworld</code></pre></div>
-      </div>
-      <div role="tabpanel" id="do-4" aria-labelledby="way-4" hidden>
-        <p>Tuning finds which cards help your model and saves a small file. The benchmark then tests it on tasks it has not practised. The weights never change.</p>
-        <div class="cmd"><pre tabindex="0"><code>helloworld tune -m your-model
-helloworld bench run -m your-model --half exam \
-  --adapter adapters/your-model.json</code></pre></div>
       </div>
     </div>
   </div>
@@ -158,7 +173,7 @@ helloworld bench run -m your-model --half exam \
 <section class="join" id="join" aria-labelledby="join-h">
   <div class="wide">
     <h2 id="join-h">Your hello world counts</h2>
-    <p class="lead">This began as a place to make a first pull request, and $people people did. Every program is still here. Now one good card from you can help every small model that runs HelloWorld, and each month the top three contributors get <a href="leaderboard.html#forest">a tree in Nepal in their name</a>.</p>
+    <p class="lead">This began as a place to make a first pull request, and $people people did. Every program is still here. Now one good card from you can help every small model that runs HelloWorld, and each month the top three contributors get <a href="leaderboard.html#forest">a tree in Nepal in their name</a>. The <a href="$repo/issues/365">roadmap</a> shows what is needed most.</p>
   </div>
   <div class="ways">
     <form action="$repo/issues/new" method="get" target="_blank" rel="noopener">

@@ -13,6 +13,8 @@ Everyone is welcome, including first-time contributors. HelloWorld has several p
 | **Benchmarks:** measure a model, write a task | Docker; a local model to measure one | [Benchmark guide](docs/contributing/benchmarks.md) |
 | **The website and docs** | A browser and uv | [Website guide](docs/contributing/website.md) |
 
+**Not sure what to pick?** Look at the [good first issues](https://github.com/trishan9/HelloWorld/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22), or at the [roadmap](https://github.com/trishan9/HelloWorld/issues/365) for the bigger picture. You do not need to wait to be assigned: write a short comment and start.
+
 Found a mistake but have no time to fix it? [Open an issue](https://github.com/trishan9/HelloWorld/issues/new/choose). That helps too.
 
 ## Your first pull request

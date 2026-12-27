@@ -24,6 +24,9 @@ HERE = Path(__file__).parent
 ROOT = HERE.parent
 OUT = ROOT / "_site"
 LAB = "https://innoxlabs.ai"
+PYPI = "https://pypi.org/project/helloworld-ai/"
+HUB = "https://huggingface.co/trishan9/wag-kodr"
+OLLAMA = "https://ollama.com/trishan9/wag-kodr"
 REPO = "https://github.com/trishan9/HelloWorld"
 esc = html.escape
 
@@ -334,6 +337,8 @@ def frame(people: list[dict], stars: int, here: str) -> dict[str, str]:
     mark = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 7v18M8 16h10M18 7v18M23 25h4"/></svg>'  # noqa: E501
     return {
         "repo": REPO,
+        "hub": HUB,
+        "ollama": OLLAMA,
         "people": str(len(people)),
         "head": (HERE / "head.html").read_text(encoding="utf-8").strip(),
         "sprite": (HERE / "sprite.svg").read_text(encoding="utf-8"),
@@ -350,6 +355,8 @@ def frame(people: list[dict], stars: int, here: str) -> dict[str, str]:
         '<p class="links">'
         f'<a href="{REPO}">GitHub</a><a href="leaderboard.html">Leaderboard</a>'
         f'<a href="{REPO}/blob/main/CONTRIBUTING.md">Contributing</a>'
+        f'<a href="{REPO}/issues/365">Roadmap</a><a href="{PYPI}">PyPI</a>'
+        f'<a href="{HUB}">Hugging Face</a><a href="{OLLAMA}">Ollama</a>'
         f'<a href="{REPO}/blob/main/docs/benchmark.md">Benchmark method</a>'
         f'<a href="{REPO}/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>'
         "<span>Photos come from GitHub profiles</span></p></footer>",

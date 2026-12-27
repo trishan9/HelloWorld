@@ -2,6 +2,8 @@
 
 [All the ways to contribute](../../CONTRIBUTING.md)
 
+The [roadmap](https://github.com/trishan9/HelloWorld/issues/365) shows what is needed most. Open issues for this part: [model](https://github.com/trishan9/HelloWorld/issues?q=is%3Aissue+is%3Aopen+label%3Amodel).
+
 [wag-kodr](../../model) is a 1.5B coding model, trained on answers that HelloWorld's voting picked. Today it writes shorter answers than its base model and is **not** more accurate. The likely reasons are few training exercises (171), easy ones, and some wrong answers among them. You can help with all three, and the first way needs only a text editor.
 
 ## How it is made

@@ -6,12 +6,14 @@ For the project owner, in this order. Each step needs an account that only the o
 |---|---|---|
 | 1. Code | GitHub | Nothing new |
 | 2. Website | GitHub Pages | One repository setting |
-| 3. Python package, which holds the adapter | [PyPI](https://pypi.org) | PyPI account |
+| 3. Python package, which holds the adapter | [PyPI](https://pypi.org/project/helloworld-ai/) | PyPI account |
 | 4. MCP server | [MCP registry](https://modelcontextprotocol.io/registry/quickstart) | Step 3 |
 | 5. Our model, wag-kodr | Hugging Face, Ollama | An account on each |
 | 6. Benchmark results | This repository, and the places below | Step 1 |
 
 The Claude Code plugin and skill need no step: they work once the code is on `main`.
+
+**Published so far:** the website, `helloworld-ai` on PyPI, `io.github.trishan9/helloworld` in the MCP registry, and wag-kodr on [Hugging Face](https://huggingface.co/trishan9/wag-kodr) and [Ollama](https://ollama.com/trishan9/wag-kodr). For a new version, repeat steps 3 and 4 with a new number, because PyPI never accepts the same one twice.
 
 ## 1. Code
 
@@ -42,11 +44,11 @@ Do this before you merge. In the repository, open **Settings**, then **Pages**, 
 ## 3. Python package
 
 1. On PyPI, open **Your account**, then **Publishing**, and add a pending publisher: project `helloworld-ai`, owner `trishan9`, repository `HelloWorld`, workflow `release.yml`, environment `pypi`. This does not reserve the name, so go on soon.
-2. Check that the version is the same in `pyproject.toml`, `src/helloworld/__init__.py`, `server.json` (twice) and `.claude-plugin/plugin.json`.
+2. Check that the version is the same in `pyproject.toml`, `src/helloworld/__init__.py`, and `server.json` (twice).
 3. On `main`, push a tag with that version:
 
 ```bash
-git switch main && git pull && git tag v2.0.0a1 && git push origin v2.0.0a1
+git switch main && git pull && git tag v2.0.0a2 && git push origin v2.0.0a2
 ```
 
 ## 4. MCP registry
@@ -105,6 +107,42 @@ ollama cp wag-kodr YOUR_NAME/wag-kodr
 ```bash
 ollama push YOUR_NAME/wag-kodr
 ```
+
+### A page for the model on Ollama
+
+On [the model's page](https://ollama.com/trishan9/wag-kodr), paste the text of [model/OLLAMA.md](../model/OLLAMA.md) into **Readme**. For the one-line summary, use: *A 1.5B coding model that gives short answers: 30 to 40% fewer tokens than its base, with no clear change in accuracy.*
+
+### Run it in the cloud
+
+[The online demo](https://huggingface.co/spaces/trishan9/wag-kodr-demo) is free to host and to use. Hugging Face shares its GPUs between everyone, so each visitor has a few minutes a day. Its files are in [model/space](../model/space). To change it:
+
+```bash
+hf upload trishan9/wag-kodr-demo model/space . --type space
+```
+
+Programs can use the demo too, within the same daily limit:
+
+```python
+from gradio_client import Client
+
+print(Client("trishan9/wag-kodr-demo").predict("Write a Python function add(a, b).", api_name="/chat"))
+```
+
+For more visitors you need a server of your own, which costs money. Checked on 27 December 2026:
+
+| Where | What it offers |
+|---|---|
+| [YetiCloud.AI](https://yeticloud.ai) by DataHub, Kathmandu | GPUs billed in rupees, paid with eSewa or Khalti. No foreign currency needed |
+| [CoreValley AI](https://corevalley.ai), Kathmandu | Your model behind a managed address, billed in rupees |
+| [Hugging Face](https://huggingface.co/docs/inference-endpoints) | A private address for your model, billed by the minute. It can stop when nobody uses it |
+
+We have not tried these three. The model needs about 4 GB of graphics memory. On any server with an NVIDIA card, vLLM gives it an address that apps can use, with a key you choose:
+
+```bash
+vllm serve trishan9/wag-kodr --api-key YOUR_KEY
+```
+
+HelloWorld connects to it with `HELLOWORLD_URL` and `HELLOWORLD_API_KEY`. The voting itself runs code in Docker, so keep it on each person's own computer. Do not offer it to strangers on a shared server.
 
 ## 6. Benchmark results
 

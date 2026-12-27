@@ -5,6 +5,7 @@ from __future__ import annotations
 import http.client
 import json
 import time
+from collections.abc import Callable
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
@@ -18,6 +19,7 @@ from .vote import MOST, agree, functions
 
 LOCAL = {"localhost", "127.0.0.1", "::1"}
 HOP = {"connection", "keep-alive", "transfer-encoding", "content-length", "te", "upgrade", "host"}
+PLAIN = {"content-type", "accept", "user-agent"}  # headers that never hold a key
 MAX_BODY = 32 * 1024 * 1024
 ATTEMPTS = 4
 WARMTH = 0.2  # the temperature used in our benchmark
@@ -62,11 +64,13 @@ class Upstream:
 class Handler(BaseHTTPRequestHandler):
     adapter: Adapter
     upstream: str
+    named: bool
     check: bool
     vote: bool
     tries: int
     public: bool
     monitor: Monitor
+    say: Callable[[str], None]
 
     def log_message(self, *args) -> None:
         pass
@@ -77,7 +81,11 @@ class Handler(BaseHTTPRequestHandler):
         connection = (kind or http.client.HTTPConnection)(target.netloc, timeout=900)
         headers = {k: v for k, v in self.headers.items() if k.lower() not in HOP}
         headers.pop("Accept-Encoding", None)
-        connection.request(self.command, target.path.rstrip("/") + self.path, body, headers)
+        path = self.path
+        if not self.named:  # any program could be behind an address we guessed
+            headers = {k: v for k, v in headers.items() if k.lower() in PLAIN}
+            path = path.split("?")[0]
+        connection.request(self.command, target.path.rstrip("/") + path, body, headers)
         return connection.getresponse()
 
     def reply(self, status: int, data: bytes, kind: str, cards: str = "") -> None:
@@ -181,13 +189,13 @@ class Handler(BaseHTTPRequestHandler):
                     tokens=model.tokens,
                     seconds=round(time.monotonic() - start, 2),
                 )
-                print(f"{note}, {time.monotonic() - start:.1f}s", flush=True)
+                self.say(f"{note}, {time.monotonic() - start:.1f}s")
                 return
         response = self.ask(json.dumps({**body, "messages": messages}).encode())
         self.relay(response, names)
         seen["ok"] = response.status < 400
         self.monitor.record(**seen, how="pass", seconds=round(time.monotonic() - start, 2))
-        print(f"{note}, {time.monotonic() - start:.1f}s", flush=True)
+        self.say(f"{note}, {time.monotonic() - start:.1f}s")
 
     def finish_checked(self, body: dict, answer: dict, cards: str) -> None:
         """Send a finished answer in the format the client asked for."""
@@ -229,15 +237,19 @@ def build(
     vote: bool = False,
     monitor: Monitor | None = None,
     tries: int = MOST,
+    say: Callable[[str], None] = lambda line: print(line, flush=True),
+    named: bool = False,
 ) -> ThreadingHTTPServer:
     settings = {
         "adapter": adapter,
         "upstream": upstream.rstrip("/"),
+        "named": named,
         "check": check,
         "vote": vote,
         "tries": tries,
         "public": host not in LOCAL,
         "monitor": monitor or Monitor(keep_file=False),
+        "say": staticmethod(say),
     }
     return ThreadingHTTPServer((host, port), type("Bound", (Handler,), settings))
 
@@ -251,9 +263,10 @@ def serve(
     vote: bool = False,
     log: bool = True,
     tries: int = MOST,
+    named: bool = False,
 ) -> None:
     monitor = Monitor(keep_file=log)
-    with build(adapter, upstream, host, port, check, vote, monitor, tries) as server:
+    with build(adapter, upstream, host, port, check, vote, monitor, tries, named=named) as server:
         print(f"Adapter ready. Point your app at http://{host}:{port}/v1", flush=True)
         print(f"Watch it work at http://127.0.0.1:{port}/helloworld", flush=True)
         if host not in LOCAL:

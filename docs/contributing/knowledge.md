@@ -2,6 +2,8 @@
 
 [All the ways to contribute](../../CONTRIBUTING.md)
 
+The [roadmap](https://github.com/trishan9/HelloWorld/issues/365) shows what is needed most. Open issues for this part: [knowledge](https://github.com/trishan9/HelloWorld/issues?q=is%3Aissue+is%3Aopen+label%3Aknowledge).
+
 HelloWorld gives a small model a short note when a question needs one. Those notes are the files in [knowledge/](../../knowledge). You need Docker to run a card's example. You do not need an AI model.
 
 | Folder | What is in it |

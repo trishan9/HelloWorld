@@ -4,12 +4,12 @@
   "title": "HelloWorld",
   "description": "Tested programming knowledge, error explanations and a code sandbox for small models.",
   "repository": { "url": "https://github.com/trishan9/HelloWorld", "source": "github" },
-  "version": "2.0.0a1",
+  "version": "2.0.0a2",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "helloworld-ai",
-      "version": "2.0.0a1",
+      "version": "2.0.0a2",
       "runtimeHint": "uvx",
       "transport": { "type": "stdio" },
       "runtimeArguments": [

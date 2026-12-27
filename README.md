@@ -10,7 +10,10 @@ It lets the model on your own machine try several answers, runs them all, and ke
 
 <p align="center">
 <a href="https://github.com/trishan9/HelloWorld/actions/workflows/ci.yml"><img src="https://github.com/trishan9/HelloWorld/actions/workflows/ci.yml/badge.svg?branch=main" alt="Tests"></a>
-<a href="https://github.com/trishan9/HelloWorld/blob/main/pyproject.toml"><img src="https://img.shields.io/badge/Python-3.11%2B-16a35f?logo=python&logoColor=white" alt="Python 3.11 or newer"></a>
+<a href="https://pypi.org/project/helloworld-ai/"><img src="https://img.shields.io/pypi/v/helloworld-ai?include_prereleases&logo=pypi&logoColor=white&label=PyPI&color=16a35f" alt="Newest version on PyPI"></a>
+<a href="https://huggingface.co/trishan9/wag-kodr"><img src="https://img.shields.io/badge/Hugging%20Face-wag--kodr-16a35f?logo=huggingface&logoColor=white" alt="Our model on Hugging Face"></a>
+<a href="https://ollama.com/trishan9/wag-kodr"><img src="https://img.shields.io/badge/Ollama-wag--kodr-16a35f?logo=ollama&logoColor=white" alt="Our model on Ollama"></a>
+<a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.trishan9/helloworld"><img src="https://img.shields.io/badge/MCP-registry-16a35f?logo=modelcontextprotocol&logoColor=white" alt="Listed in the MCP registry"></a>
 <a href="https://github.com/trishan9/HelloWorld/blob/main/LICENSE"><img src="https://img.shields.io/badge/licence-MIT-16a35f" alt="MIT licence"></a>
 <a href="https://github.com/trishan9/HelloWorld/graphs/contributors"><img src="https://img.shields.io/github/contributors/trishan9/HelloWorld?color=16a35f" alt="Number of contributors"></a>
 <a href="https://github.com/trishan9/HelloWorld/stargazers"><img src="https://img.shields.io/github/stars/trishan9/HelloWorld?style=flat&logo=github&color=16a35f" alt="GitHub stars"></a>
@@ -21,6 +24,7 @@ It lets the model on your own machine try several answers, runs them all, and ke
 <a href="https://github.com/trishan9/HelloWorld#quick-start"><b>Quick start</b></a> ·
 <a href="https://github.com/trishan9/HelloWorld/blob/main/docs/benchmark.md"><b>Benchmarks</b></a> ·
 <a href="https://github.com/trishan9/HelloWorld/blob/main/docs/integrations.md"><b>Docs</b></a> ·
+<a href="https://github.com/trishan9/HelloWorld/issues/365"><b>Roadmap</b></a> ·
 <a href="https://github.com/trishan9/HelloWorld/blob/main/CONTRIBUTING.md"><b>Contribute</b></a>
 </p>
 
@@ -54,7 +58,7 @@ If HelloWorld is useful to you, a star helps other people find it.
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="https://trishan9.github.io/HelloWorld/#cards"><img src="https://raw.githubusercontent.com/trishan9/HelloWorld/main/docs/images/screens/cards.webp" width="100%" alt="The card browser with 28 algorithm cards"></a><br><b>It knows when to use what</b><br>126 short cards on algorithms, machine learning and 11 languages and frameworks. Every example has been run. <a href="https://trishan9.github.io/HelloWorld/#cards">Browse the cards</a></td>
-<td width="50%" valign="top"><a href="https://github.com/trishan9/HelloWorld/blob/main/docs/integrations.md"><img src="https://raw.githubusercontent.com/trishan9/HelloWorld/main/docs/images/screens/terminal.webp" width="100%" alt="The terminal explaining an ImportError and finding a matching card"></a><br><b>It works in your tools</b><br>A command line, an MCP server, an Agent Skill and a Claude Code plugin. It can also explain error messages. <a href="https://github.com/trishan9/HelloWorld/blob/main/docs/integrations.md">Connect it</a></td>
+<td width="50%" valign="top"><a href="https://github.com/trishan9/HelloWorld/blob/main/docs/integrations.md"><img src="https://raw.githubusercontent.com/trishan9/HelloWorld/main/docs/images/screens/terminal.webp" width="100%" alt="The terminal explaining an ImportError and finding a matching card"></a><br><b>It works in your tools</b><br>A chat in the terminal, an MCP server, an Agent Skill and a Claude Code plugin. It can also explain error messages. <a href="https://github.com/trishan9/HelloWorld/blob/main/docs/integrations.md">Connect it</a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="https://github.com/trishan9/HelloWorld/blob/main/docs/benchmark.md"><img src="https://raw.githubusercontent.com/trishan9/HelloWorld/main/docs/images/screens/benchmarks.webp" width="100%" alt="The MBPP+ results on the website, with 95% intervals"></a><br><b>It is measured in the open</b><br>Public benchmarks, with the uncertainty and the token cost shown. Every answer is here for you to check. <a href="https://github.com/trishan9/HelloWorld/blob/main/docs/benchmark.md">Method and limits</a></td>
@@ -64,65 +68,60 @@ If HelloWorld is useful to you, a star helps other people find it.
 
 ## Quick start
 
-You need [uv](https://docs.astral.sh/uv/), a model server such as [Ollama](https://ollama.com), and Docker for anything that runs code.
+You need [uv](https://docs.astral.sh/uv/), Docker for running code, and a model on your computer. Any model in Ollama, LM Studio, llama.cpp or vLLM works. No model yet? `ollama pull qwen2.5-coder:3b` is the best small one we have measured.
 
 **1. Install it**
 
 ```bash
-uv tool install git+https://github.com/trishan9/HelloWorld
+uv tool install helloworld-ai
 ```
 
-**2. Start it next to your model**
+**2. See which models it finds**
 
 ```bash
-helloworld serve --check --vote
+helloworld models
 ```
 
-**3. Point your editor or chat app at it**
+**3. Talk to one**
 
-```text
-http://127.0.0.1:11435/v1
+```bash
+helloworld chat --model qwen2.5-coder:3b
 ```
 
-That is all. To watch it work, open `http://127.0.0.1:11435/helloworld`. It shows requests, agreement and speed. The numbers stay on your computer, and questions and code are never stored.
+Ask for a function, with an example of what it should return. HelloWorld writes several answers, runs them, and shows the one that holds up. Type `/run` to run the code or `/save answer.py` to keep it.
+
+To make a model your default, add this line to your shell's settings file:
+
+```bash
+export HELLOWORLD_MODEL=qwen2.5-coder:3b
+```
+
+## Use it anywhere
+
+| Where you work | What to do |
+|---|---|
+| **Terminal** | `helloworld chat`, or `helloworld solve "..." --vote` for one task |
+| **Editor or chat app** | Run `helloworld serve --check --vote`, then change the app's model address to `http://127.0.0.1:11435/v1` |
+| **LM Studio, llama.cpp, vLLM** | Nothing extra: a running server is found by itself |
+| **Claude Code** | `/plugin marketplace add trishan9/HelloWorld`, then `/plugin install helloworld@helloworld` |
+| **Cursor, VS Code, Codex, Gemini CLI, LM Studio** | [Add the MCP server](https://github.com/trishan9/HelloWorld/blob/main/docs/integrations.md#mcp-for-coding-agents) |
+| **Agents with skills** | [Copy one file](https://github.com/trishan9/HelloWorld/blob/main/docs/integrations.md#agent-skills) |
+| **A model on another computer** | Set `HELLOWORLD_URL`, and `HELLOWORLD_API_KEY` if it needs one |
+
+While `serve` runs, `http://127.0.0.1:11435/helloworld` shows requests, agreement and speed. The numbers stay on your computer, and questions and code are never stored.
 
 <details>
 <summary><b>Faster answers, or more tries for a very small model</b></summary>
 
-Leave out `--vote` for faster answers. For a very small model, allow more answers, as in our MBPP test (which also had cards [turned off](https://github.com/trishan9/HelloWorld/blob/main/adapters/voting-only.json)):
+For faster answers, leave out `--vote`, or use `helloworld chat --no-vote`. For a very small model, allow more answers, as in our MBPP test (which also had cards [turned off](https://github.com/trishan9/HelloWorld/blob/main/adapters/voting-only.json)):
 
 ```bash
 helloworld serve --check --vote --tries 48
 ```
 
-[More on the adapter](https://github.com/trishan9/HelloWorld/blob/main/docs/integrations.md#the-adapter-for-local-models), including how to tune it to your model.
-
 </details>
 
-<details>
-<summary><b>In Claude Code</b></summary>
-
-```text
-/plugin marketplace add trishan9/HelloWorld
-/plugin install helloworld@helloworld
-```
-
-</details>
-
-<details>
-<summary><b>In the terminal</b></summary>
-
-```bash
-helloworld learn algorithms
-```
-
-```bash
-helloworld solve "Print the 10 most common letters in 'hello world'" --guide go --model qwen2.5-coder:3b
-```
-
-</details>
-
-Other MCP clients, Agent Skills and plain text: [Connect a model or agent](https://github.com/trishan9/HelloWorld/blob/main/docs/integrations.md).
+[Every way to connect, step by step](https://github.com/trishan9/HelloWorld/blob/main/docs/integrations.md)
 
 ## Results
 
@@ -162,7 +161,17 @@ Each cell is the model alone, then the same model with HelloWorld. MBPP uses 189
 
 ## Our own model: wag-kodr
 
-[wag-kodr](https://github.com/trishan9/HelloWorld/tree/main/model) is a 1.5B coding model that learned from the answers HelloWorld's voting picked. It writes 30 to 40% fewer tokens than its base model, with no clear change in accuracy.
+[wag-kodr](https://github.com/trishan9/HelloWorld/blob/main/model/README.md) is a 1.5B coding model that learned from the answers HelloWorld's voting picked. It writes 30 to 40% fewer tokens than its base model, with no clear change in accuracy.
+
+| Get it from | How |
+|---|---|
+| [Ollama](https://ollama.com/trishan9/wag-kodr) | `ollama run trishan9/wag-kodr` |
+| [Hugging Face](https://huggingface.co/trishan9/wag-kodr) | Full weights, a GGUF file, and the LoRA weights for Apple's MLX |
+| LM Studio | Search for `trishan9/wag-kodr` and download it (3.1 GB) |
+| In your browser | [Try the online demo](https://huggingface.co/spaces/trishan9/wag-kodr-demo). It gives one answer and does not vote |
+| With HelloWorld | `helloworld chat --model trishan9/wag-kodr` |
+
+For the most correct code, use HelloWorld with `qwen2.5-coder:3b`; voting helps our model less.
 
 | One answer, measured with EvalPlus's tool | HumanEval | HumanEval+ | MBPP | MBPP+ |
 |---|---|---|---|---|
@@ -240,6 +249,8 @@ Output:
 </details>
 
 ## Contribute
+
+**Where this is going:** a small model with HelloWorld should one day do coding work that needs a frontier model today. We are not there yet. Every card, checked answer, engine change and benchmark is a step, and changes to answers are measured before they count. The [roadmap](https://github.com/trishan9/HelloWorld/issues/365) lists what is needed most, and [these issues](https://github.com/trishan9/HelloWorld/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) are good first ones.
 
 You do not need a GPU or any AI knowledge to start. Pick the part you like, and its guide shows you the files, some first tasks and how to test your change:
 

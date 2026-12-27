@@ -2,6 +2,8 @@
 
 [All the ways to contribute](../../CONTRIBUTING.md)
 
+The [roadmap](https://github.com/trishan9/HelloWorld/issues/365) shows what is needed most. Open issues for this part: [benchmark](https://github.com/trishan9/HelloWorld/issues?q=is%3Aissue+is%3Aopen+label%3Abenchmark).
+
 Benchmarks tell us whether HelloWorld really helps. You can add a model, measure a change, or write a new task. [The benchmark page](../benchmark.md) explains the method and its limits.
 
 | Where | What it is |

@@ -4,6 +4,24 @@
 
 A 1.5B coding model, trained on what HelloWorld's voting picked. It is separate from the adapter: use the adapter with any model, or use both together.
 
+## Use it
+
+| Where | How |
+|---|---|
+| In your browser | [The online demo](https://huggingface.co/spaces/trishan9/wag-kodr-demo), free, one answer, no voting |
+| Ollama | `ollama run trishan9/wag-kodr` |
+| LM Studio | Search for `trishan9/wag-kodr` and download it (3.1 GB) |
+| llama.cpp | Download `wag-kodr-1.5b-f16.gguf` from [Hugging Face](https://huggingface.co/trishan9/wag-kodr) and open it |
+| Transformers | `AutoModelForCausalLM.from_pretrained("trishan9/wag-kodr")` |
+| Apple's MLX | `mlx_lm.generate --model trishan9/wag-kodr --prompt "..."` |
+| Only the trained part | The LoRA weights are in the `mlx-lora` folder. They work with MLX and need the base model |
+
+With voting, in the terminal:
+
+```bash
+uvx helloworld-ai chat --model trishan9/wag-kodr
+```
+
 ## How it is made
 
 1. The base model, [Qwen2.5-Coder-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct), invents small Python exercises about everyday topics.
@@ -84,6 +102,6 @@ model/train.sh
 
 The second command trains, merges, writes a GGUF file (`model/out/wag-kodr-1.5b-f16.gguf`, 3.1 GB), and adds it to your own Ollama as `wag-kodr`. LM Studio and llama.cpp can open the same file. To make it about three times smaller, use llama.cpp's `llama-quantize` with `Q4_K_M`; we have not measured that version.
 
-## Publish it
+## Publish a new version
 
-Nothing is uploaded yet. [The steps](../docs/publishing.md#5-our-model) need accounts that the project's owner holds.
+[The steps](../docs/publishing.md#5-our-model) need accounts that the project's owner holds. The published files are at [Hugging Face](https://huggingface.co/trishan9/wag-kodr) and [Ollama](https://ollama.com/trishan9/wag-kodr).
