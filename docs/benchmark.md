@@ -14,10 +14,27 @@ Every complete run, with 95% intervals in percentage points. If an interval incl
 | MBPP (189) | `gemma3:1b` | 59% | 64% | **79%** | +20 (+14 to +25) |
 | MBPP (189) | `llama3.2:1b` | 53% | 66% | **87%** | +34 (+28 to +40) |
 | MBPP (189) | `qwen2.5-coder:1.5b` | 68% | 83% | **93%** | +25 (+20 to +32) |
+| MBPP (189) | `qwen2.5-coder:3b` | 72% | 81% | **95%** | +23 (+17 to +30) |
+| MBPP (189) | `llama3.2:3b` | 66% | 71% | **90%** | +24 (+19 to +31) |
+| MBPP (189) | `qwen3.5:9b` | 77% | not measured | not measured |  |
 | MBPP+ (189) | `gemma3:1b` | 48% | 50% | **62%** | +15 (+10 to +21) |
 | MBPP+ (189) | `llama3.2:1b` | 41% | 49% | **62%** | +21 (+15 to +27) |
 | MBPP+ (189) | `qwen2.5-coder:1.5b` | 56% | 66% | **70%** | +14 (+9 to +20) |
-| HumanEval (164) | `qwen2.5-coder:3b` | 83% | 87% | **92%** | +9 (+4 to +15) |
+| MBPP+ (189) | `qwen2.5-coder:3b` | 59% | 66% | **76%** | +16 (+11 to +22) |
+| MBPP+ (189) | `llama3.2:3b` | 55% | 58% | **71%** | +16 (+11 to +21) |
+| MBPP+ (189) | `qwen3.5:9b` | 63% | not measured | not measured |  |
+| HumanEval (164) | `gemma3:1b` | 35% | 39% | **46%** | +10 (+6 to +15) |
+| HumanEval (164) | `llama3.2:1b` | 35% | 46% | **52%** | +17 (+11 to +24) |
+| HumanEval (164) | `qwen2.5-coder:1.5b` | 71% | 76% | **86%** | +15 (+10 to +21) |
+| HumanEval (164) | `qwen2.5-coder:3b` | 83% | 87% | **90%** | +7 (+2 to +12) |
+| HumanEval (164) | `llama3.2:3b` | 59% | 65% | **80%** | +22 (+15 to +29) |
+| HumanEval (164) | `qwen3.5:9b` | 88% | not measured | not measured |  |
+| HumanEval+ (164) | `gemma3:1b` | 32% | 35% | **42%** | +10 (+5 to +15) |
+| HumanEval+ (164) | `llama3.2:1b` | 31% | 40% | **46%** | +15 (+9 to +21) |
+| HumanEval+ (164) | `qwen2.5-coder:1.5b` | 68% | 73% | **79%** | +12 (+6 to +18) |
+| HumanEval+ (164) | `qwen2.5-coder:3b` | 78% | 82% | **84%** | +6 (+1 to +12) |
+| HumanEval+ (164) | `llama3.2:3b` | 55% | 60% | **73%** | +18 (+10 to +25) |
+| HumanEval+ (164) | `qwen3.5:9b` | 84% | not measured | not measured |  |
 | Our exam (20) | `qwen2.5-coder:3b` | 32% | 34% | **39%** | +6 (-2 to +16) |
 | Our exam (20) | `qwen3.5:9b` | 44% | 58% | **65%** with errors shown, no vote | +21 (+8 to +35) |
 <!-- /DETAILS -->
@@ -97,12 +114,14 @@ Before grading a public benchmark, every answer is cleaned the same way for ever
 
 Our HumanEval scores are not directly comparable with a leaderboard: we use a chat prompt, a compressed (quantized) model, temperature 0.2 and one answer per problem. Compare the conditions with each other.
 
-The HumanEval and own-exam runs used an earlier version of voting, with up to 40 inputs instead of 90 and at most 12 answers. We have not repeated them with the current one.
+The runs on our own exam used an earlier version of voting, with up to 40 inputs instead of 90 and at most 12 answers. We have not repeated them. An earlier HumanEval run of `qwen2.5-coder:3b` with that version solved 151 of 164; the current one, with up to 48 answers, solved 147. The gap could be luck, and we report the newer one because every model ran with it.
+
+`qwen3.5:9b` is there for comparison: one answer, with its thinking turned off, as for all models. Its answer reached our limit of 1,024 tokens on 9 of 189 MBPP problems and 5 of 164 HumanEval problems. If all of those had been right, it would have scored 68% on MBPP+ and 87% on HumanEval+.
 
 ## Limits
 
 - **The given-tests score favours HelloWorld by design.** It runs those tests before it answers, so it cannot lose a problem the model's first answer already passed. That is the point of the tool, but the strict hidden score is the fairer sign of whether the code is right.
-- **The largest MBPP gains are on very small models.** All three have 1 to 1.5 billion parameters. Stronger models start higher and have less to gain.
+- **One run per model and problem.** The intervals cover the choice of problems, not how much a model changes from run to run.
 
 - **Voting picks among answers; it cannot create a right one.** On our exam the 3B model solved 1 of 20 tasks alone and 1 of 20 with voting, at 16 times the tokens. If a model never gets a kind of task right, use a stronger model.
 - **Voting is for Python functions.** It needs a function name and at least one example or proposed call to compare answers.
@@ -119,10 +138,10 @@ The HumanEval and own-exam runs used an earlier version of voting, with up to 40
 
 - **The first full run solved fewer HumanEval problems with HelloWorld than without, so we changed the product.** Tuning had picked a looser rule for adding cards because it scored a few points higher on 20 practice tasks. On HumanEval that put cards in front of 110 of 164 problems, and `qwen2.5-coder:3b` solved 130 instead of 136. Tuning now starts from no cards and adds them only when the practice gain is clearly larger than chance. We then ran everything again from scratch. The rule changed after we had seen both benchmarks, so treat the second run as a check of the fix, not as fresh evidence. The first run is kept in [benchmarks/results/earlier/](../benchmarks/results/earlier).
 - **Fresh tries became the default after these results.** We expected that showing the error would help. For `qwen2.5-coder:3b` it did not: in both runs of both benchmarks, fresh tries scored a little higher, though no single gap is larger than chance could explain. `retry` was in the design from the start as a control, but choosing it afterwards makes its result look slightly better than a new test would. `qwen3.5:9b`, which we ran after this decision, leaned the other way: 65% of hidden tests with errors shown and 58% without, a gap that could also be luck. For a stronger model, try `"show_errors": true`.
-- **Voting was developed on the practice half of HumanEval.** `--half practice` gives 82 of the 164 problems. We chose the number of answers, the prompts and the stopping rule on up to 41 of them, then ran all 164 once with the final version. On the 82 problems we did not use for choosing, the 3B model went from 72 solved to 78 with voting (+7 points, interval +1 to +15). On the practice half it went from 64 to 73. The README reports all 164 together, so its gain is partly from problems we tuned on. Earlier versions had also run on every problem, so "not used for choosing" does not mean never seen.
+- **Voting was developed on the practice half of HumanEval.** `--half practice` gives 82 of the 164 problems. We chose the number of answers, the prompts and the stopping rule on up to 41 of them, then ran all 164 with the final version. On the 82 problems we did not use for choosing, all five models still gained: on HumanEval+, `gemma3:1b` went from 27 to 34 solved, `llama3.2:1b` from 28 to 39, `qwen2.5-coder:1.5b` from 55 to 66, `llama3.2:3b` from 50 to 64, and `qwen2.5-coder:3b` from 69 to 75. The README reports all 164 together, so its gains are partly from problems we tuned on. Earlier versions had also run on every problem, so "not used for choosing" does not mean never seen.
 - **The first attempt at that run crashed after a few problems.** Parallel requests shared one search index unsafely. We fixed that, deleted the partial file and started again. No setting changed.
 - **The reader that finds examples in a question got better at the same time,** from 106 to 140 readable problems, so `retry` and `full` also moved. Results from before voting are in [benchmarks/results/earlier/](../benchmarks/results/earlier).
-- `qwen3.5:9b` ran the exam once per task with the default settings, without tuning. It has not run HumanEval, and has not been measured with voting, which would take hours on our laptop.
+- `qwen3.5:9b` ran the exam once per task with the default settings, without tuning. On the public benchmarks it ran alone only. It has not been measured with voting, which would take hours on our laptop.
 
 ## Run it
 

@@ -112,7 +112,7 @@ GROUPS = {
     "humaneval": '<a href="https://github.com/openai/human-eval">A benchmark by OpenAI</a>: '
     "{tasks} problems with hidden tests. The question often shows an example or two.",
     "humanevalplus": 'The same answers, graded with many more inputs by <a href="https://github.'
-    'com/evalplus/evalplus">EvalPlus</a>. This is the hardest public test here.',
+    'com/evalplus/evalplus">EvalPlus</a>. Nobody sees these tests before grading.',
     "exam": "{tasks} tasks we wrote and kept apart from the ones used for tuning. The score is "
     "the share of hidden tests passed.",
 }
@@ -124,7 +124,9 @@ def wins(rows: list[dict]) -> str:
         (big["size"] / small["size"], small, big)
         for small in rows
         for big in rows
-        if small["after"] and small["after"] > big["before"] and big["size"] > 2 * small["size"]
+        if small["after"]
+        and small["after"] >= big["before"] + 0.1  # a clear win, not a lucky one
+        and big["size"] > 2 * small["size"]
     ]
     if not pairs:
         return ""
@@ -178,9 +180,11 @@ def table(rows: list[dict]) -> str:
             mark = ' class="best"' if round(top, 2) == best else ""
             cells.append(f"<td{mark}><b>{top:.0%}</b><span>{under}</span></td>")
         body.append(f'<tr><th scope="row">{name}<span>{what}</span></th>{"".join(cells)}</tr>')
+    alone = [m for m in models if not any(r["after"] for r in rows if r["model"] == m)]
+    solo = f"We ran {esc(' and '.join(alone))} alone only. " if alone else ""
     return (
         '<div class="versus"><h3>Every model, every benchmark</h3><p>Large numbers are with '
-        "HelloWorld. Small numbers are the same model alone. The best score in each row is "
+        f"HelloWorld. Small numbers are the same model alone. {solo}The best score in each row is "
         'marked.</p><div class="sheet" tabindex="0" role="region" aria-label="Comparison table">'
         f'<table><thead><tr><th scope="col">Benchmark</th>{heads}</tr></thead>'
         f"<tbody>{''.join(body)}</tbody></table></div></div>"

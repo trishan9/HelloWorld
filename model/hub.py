@@ -29,7 +29,7 @@ def card() -> str:
     text = (HERE / "README.md").read_text(encoding="utf-8")
     text = text.split("## Make it yourself")[0].rstrip()
     text = text.replace("# Our own model: wag-kodr", "# wag-kodr", 1)
-    text = text.replace("](../", f"]({REPO}/").replace("](results)", f"]({REPO}/model/results)")
+    text = text.replace("](../", f"]({REPO}/").replace("](results", f"]({REPO}/model/results")
     left = re.findall(r"\]\((?!https://)[^)]*\)", text)
     assert not left, f"These links would break on Hugging Face: {left}"
     make = f"[How to make it yourself]({REPO}/model/README.md#make-it-yourself)"

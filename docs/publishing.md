@@ -63,7 +63,7 @@ mcp-publisher publish
 
 ## 5. Our model
 
-What to say about it: it gives the same accuracy as its base model with 30 to 40% fewer tokens. It is not more accurate. The model page says so too.
+What to say about it: it writes 30 to 40% fewer tokens than its base model, with no clear change in accuracy. It is not more accurate. The model page says so too.
 
 ### Hugging Face
 
@@ -119,6 +119,8 @@ Checked on 27 December 2026. Most public code leaderboards for small models no l
 | [BigCodeBench](https://github.com/bigcode-project/bigcodebench), [LiveCodeBench](https://github.com/LiveCodeBench/submissions) | No, both repositories are archived |
 | [SWE-bench Verified](https://github.com/SWE-bench/experiments) | No. It needs a published paper or report and an academic or research institution |
 | [Terminal-Bench](https://huggingface.co/datasets/harborframework/terminal-bench-2.1) | Not yet. It tests agents working in a terminal, and HelloWorld writes single Python functions |
+
+For wag-kodr alone, [the EvalPlus request is written and ready to copy](../model/evalplus-request.md).
 
 EvalPlus counts one answer per problem. Never send a HelloWorld score there as if it were the model alone: name it "model + HelloWorld, up to 48 tries". MBPP questions there also include tests, and HelloWorld runs them.
 

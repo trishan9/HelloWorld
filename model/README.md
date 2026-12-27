@@ -24,16 +24,30 @@ Both models ran at 16 bits, built by the same script, with the same questions an
 | MBPP, passes the given tests | 138 of 189 | 141 of 189 | +1.6 points (-4.2 to +7.4) |
 | MBPP, passes strict hidden tests | 115 of 189 | 114 of 189 | -0.5 points (-5.8 to +4.8) |
 | HumanEval, solved | 114 of 164 | 114 of 164 | 0 points (-5.5 to +5.5) |
+| HumanEval+, the same answers with stricter tests | 110 of 164 | 106 of 164 | -2.4 points (-7.3 to +2.4) |
 | Tokens written per answer, MBPP | 135 | 81 | 40% fewer |
 | Tokens written per answer, HumanEval | 188 | 132 | 30% fewer |
 
-All three changes in accuracy could be luck. The shorter answers are real: it mostly skips the explanation around the code.
+All four changes in accuracy could be luck, the small drop on HumanEval+ too. The shorter answers are real: it mostly skips the explanation around the code.
 
-Why no gain? 171 exercises are few, they are easier than the benchmarks, and the majority is sometimes wrong, so some of the training answers are too. More exercises, checked by contributors, are the best next step. [Every answer](results) is here, and this prints the table's numbers:
+Why no gain? 171 exercises are few, they are easier than the benchmarks, and the majority is sometimes wrong, so some of the training answers are too. More exercises, checked by contributors, are the best next step. [Every answer](results) is here, and this prints the table's numbers, except HumanEval+, which we graded later from the same answers:
 
 ```bash
 python model/compare.py
 ```
+
+### With EvalPlus's own tool
+
+[EvalPlus](https://github.com/evalplus/evalplus) 0.3.1 asked every question in its own words and graded the answers. One greedy answer per problem, 16 bits, no voting:
+
+| | wag-kodr |
+|---|---|
+| HumanEval | 114 of 164 (69.5%) |
+| HumanEval+ | 102 of 164 (62.2%) |
+| MBPP | 266 of 378 (70.4%) |
+| MBPP+ | 230 of 378 (60.8%) |
+
+We ran it ourselves, so EvalPlus has not confirmed these scores. They differ from the table above because the questions are worded differently, and MBPP here is all 378 problems, not our 189. We did not run the base model this way, so do not compare these with its scores above. [The answers and grades](results/evalplus) are here.
 
 ### With HelloWorld's voting
 

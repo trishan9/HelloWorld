@@ -8,7 +8,7 @@ On MBPP, a public benchmark by Google, `llama3.2:1b` alone writes code that pass
 
 **[See the website](https://trishan9.github.io/HelloWorld/)**, with everyone who built this.
 
-- **Voting.** Four to twelve answers, or up to 48 for very small models, run on your examples and on new inputs. Wrong programs fail in different ways, so the behaviour most answers share is usually right.
+- **Voting.** Four to twelve answers, or up to 48 as in the tests below, run on your examples and on new inputs. Wrong programs fail in different ways, so the behaviour most answers share is usually right.
 - **An adapter for any local model.** Point your app at it instead of Ollama, LM Studio, llama.cpp or vLLM. It adds nothing when nothing fits.
 - **When to use what.** 28 algorithm and data structure cards and 11 machine learning cards, each starting with the signal that should make a model think of it.
 - **11 languages and frameworks,** each taught in six short steps, plus recent Python features.
@@ -19,23 +19,25 @@ On MBPP, a public benchmark by Google, `llama3.2:1b` alone writes code that pass
 ## Results
 
 <!-- RESULTS -->
-| Benchmark | `gemma3:1b` | `llama3.2:1b` | `qwen2.5-coder:1.5b` | `qwen2.5-coder:3b` |
-|---|---|---|---|---|
-| **MBPP**<br>Basic Python, tests given | 59% → **79%** | 53% → **87%** | 68% → **93%** | not run |
-| **MBPP+**<br>Same answers, strict hidden tests | 48% → **62%** | 41% → **62%** | 56% → **70%** | not run |
-| **HumanEval**<br>Python functions from a description | not run | not run | not run | 83% → **92%** |
+| Benchmark | `gemma3:1b` | `llama3.2:1b` | `qwen2.5-coder:1.5b` | `qwen2.5-coder:3b` | `llama3.2:3b` | `qwen3.5:9b` |
+|---|---|---|---|---|---|---|
+| **MBPP**<br>Basic Python, tests given | 59% → **79%** | 53% → **87%** | 68% → **93%** | 72% → **95%** | 66% → **90%** | 77% alone |
+| **MBPP+**<br>Same answers, strict hidden tests | 48% → **62%** | 41% → **62%** | 56% → **70%** | 59% → **76%** | 55% → **71%** | 63% alone |
+| **HumanEval**<br>Python functions from a description | 35% → **46%** | 35% → **52%** | 71% → **86%** | 83% → **90%** | 59% → **80%** | 88% alone |
+| **HumanEval+**<br>Same answers, strict hidden tests | 32% → **42%** | 31% → **46%** | 68% → **79%** | 78% → **84%** | 55% → **73%** | 84% alone |
 <!-- /RESULTS -->
 
 Each cell is the model alone, then the same model with HelloWorld. MBPP uses 189 problems that we never tuned on, HumanEval all 164. [Intervals, the simple-retry control and our own harder exam](docs/benchmark.md#all-results).
 
-- **The smallest models gain most.** On MBPP, three models with 1 to 1.5 billion parameters gained 20 to 34 points on the given tests, and 14 to 21 on strict hidden ones. We never tuned on these 189 problems.
+- **A small model can pass a much bigger one.** On MBPP+, `qwen2.5-coder:3b` with HelloWorld solved 76%. `qwen3.5:9b`, three times its size, solved 63% alone with one try. On HumanEval+ the two were level at 84%.
+- **Every model gained on every public benchmark.** On the strict hidden tests, five models gained 14 to 21 points on MBPP+ and 6 to 18 on HumanEval+. No interval includes zero.
 - **Why there are two MBPP scores.** Each question includes its tests. The model alone can read them; HelloWorld also runs them, as you would in a project. The strict score uses many more inputs that nothing sees before grading, so it is the harder proof.
-- **It is more than trying again.** Simple new tries, checked on the same tests, explain part of the gain. Voting beats them by 10 to 22 points on the given tests, and by 5 to 13 on the strict ones.
-- **A stronger model gains less, because it starts higher.** `qwen2.5-coder:3b` solved 151 of 164 HumanEval problems instead of 136. On the half we did not tune on, it went from 72 to 78 of 82.
+- **It is more than trying again.** Simple new tries explain part of the gain. On the strict tests, voting beats them by 5 to 13 points on MBPP+ and 2 to 13 on HumanEval+.
+- **A stronger model has less to gain.** On HumanEval+, `qwen2.5-coder:3b` went from 128 to 138 of 164. On the half we did not tune on, it went from 69 to 75 of 82.
 - **It cannot add skill the model does not have.** On our own exam, which is much harder, the 3B model solved 1 of 20 tasks with or without HelloWorld. It passed 39% of hidden tests with voting and 32% alone, a gap that could be luck.
 - **A stronger model gained more there.** With cards, new tries and its errors shown, `qwen3.5:9b` passed 65% of hidden tests instead of 44%. We have not measured voting on it yet.
 - **Cards alone are not proven yet.** They gave the 9B model 3 points, which could be luck. For the 3B model, `helloworld tune` found no clear gain and left them out.
-- **There is a cost.** On MBPP, with up to 48 answers, HelloWorld used about 17 times as many tokens: 5,441 to 8,679 per problem instead of 318 to 519. On HumanEval, with up to 12, it was about nine times. It suits models on your own machine, where tokens cost only time.
+- **There is a cost.** With up to 48 answers, HelloWorld used 11 to 30 times as many tokens, about 4,100 to 12,300 per problem. It suits models on your own machine, where tokens cost only time.
 
 [Method, limits and what went wrong on the way](docs/benchmark.md) · [Every answer the models gave](benchmarks/results)
 
