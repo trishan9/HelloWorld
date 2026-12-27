@@ -1,0 +1,9 @@
+name: Java
+image: eclipse-temurin:25-jdk
+file: Main.java
+run: java Main.java
+aliases:
+- jdk
+timeout: 60
+memory: 1g
+fence: java

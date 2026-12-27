@@ -1,0 +1,6 @@
+title: Parse one CSV line by hand
+split: general
+level: 3
+guide: python
+prompt: |
+  Write `parse_line(line)` returning the list of fields, without the `csv` module. Fields are separated by commas. A field that starts with `"` ends at the next unescaped `"`; inside it, `""` means one quote and commas are ordinary text. Keep spaces. Raise `ValueError` if a quoted field is not closed or is followed by anything but a comma or the end.

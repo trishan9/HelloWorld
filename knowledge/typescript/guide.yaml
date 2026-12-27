@@ -1,0 +1,10 @@
+name: TypeScript
+image: node:26-slim
+file: main.ts
+setup: npm install -g typescript@5 @types/node@24
+run: tsc --noEmit --strict --target es2023 --module nodenext --typeRoots /usr/local/lib/node_modules/@types --types node main.ts && node main.ts
+aliases:
+- ts
+timeout: 60
+memory: 1g
+fence: typescript

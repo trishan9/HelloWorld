@@ -1,0 +1,6 @@
+title: Add notes to exceptions
+split: api
+level: 2
+guide: python
+prompt: |
+  Write `convert(rows, fn)` returning `[fn(row) for row in rows]`. If `fn` raises, let the same exception object reach the caller with its type and message unchanged, plus one note (`add_note`) reading `row <index>: <repr of row>`. Also write `notes(exc)` returning the list of notes on an exception, empty if there are none.

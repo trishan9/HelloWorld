@@ -1,0 +1,8 @@
+name: FastAPI
+kind: framework
+image: python:3.14-slim
+file: main.py
+setup: pip install --no-cache-dir "fastapi>=0.115,<1" httpx
+run: python -W ignore main.py
+aliases: []
+fence: python

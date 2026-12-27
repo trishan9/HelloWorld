@@ -1,0 +1,6 @@
+title: Find files with Path.walk
+split: api
+level: 2
+guide: python
+prompt: |
+  Write `find(root, pattern, skip=())` using `Path.walk`. Return the sorted list of files under `root` as relative POSIX strings whose relative path matches the glob `pattern` as a whole, where `**` spans folders (use `full_match` from Python 3.13). Do not enter any folder whose name is in `skip`.

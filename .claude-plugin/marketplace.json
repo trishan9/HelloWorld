@@ -1,0 +1,12 @@
+{
+  "name": "helloworld",
+  "owner": { "name": "HelloWorld contributors" },
+  "metadata": { "description": "Tested programming knowledge for coding agents." },
+  "plugins": [
+    {
+      "name": "helloworld",
+      "source": "./",
+      "description": "Tested programming knowledge, error explanations and a sandbox for coding agents."
+    }
+  ]
+}

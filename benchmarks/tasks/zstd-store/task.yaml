@@ -1,0 +1,6 @@
+title: Compressed key-value blob
+split: api
+level: 2
+guide: python
+prompt: |
+  Using Python 3.14's standard library Zstandard module, write `pack(data)` turning a JSON-serialisable dict into compressed bytes, and `unpack(blob)` reversing it. `unpack` raises `ValueError` if the bytes are not valid Zstandard data or do not contain a JSON object.

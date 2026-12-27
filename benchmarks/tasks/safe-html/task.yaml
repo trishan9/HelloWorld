@@ -1,0 +1,6 @@
+title: Escape HTML in template strings
+split: api
+level: 2
+guide: python
+prompt: |
+  Write `html(template)` taking a Python 3.14 template string (`t"..."`) and returning a `str`. Keep the literal text as is. Escape interpolated values with `html.escape`. A list or tuple value is rendered item by item and joined. A nested template value is rendered by the same rules and not escaped again. Raise `TypeError` if the argument is not a template.

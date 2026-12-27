@@ -1,0 +1,10 @@
+name: C++
+image: gcc:15
+file: main.cpp
+run: g++ -std=c++23 -Wall -Wextra -o /tmp/main main.cpp && /tmp/main
+aliases:
+- c++
+- cxx
+timeout: 60
+memory: 1g
+fence: cpp

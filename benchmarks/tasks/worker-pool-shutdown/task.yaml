@@ -1,0 +1,6 @@
+title: Worker pool with queue shutdown
+split: api
+level: 3
+guide: python
+prompt: |
+  Write `process(items, fn, workers)` that applies `fn` to every item using exactly `workers` threads reading from one `queue.Queue`, and returns results in input order. Stop the threads with Python 3.13's `Queue.shutdown`, not sentinel values. If any call raises, stop handing out remaining items by shutting the queue down immediately, then raise that first exception to the caller after all threads finish.

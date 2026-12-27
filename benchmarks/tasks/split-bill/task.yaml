@@ -1,0 +1,6 @@
+title: Split money without losing cents
+split: general
+level: 2
+guide: python
+prompt: |
+  Write `split(total_cents, weights)` returning a list of whole cents proportional to `weights` that sums exactly to `total_cents`. Give each share its rounded-down amount, then hand out the remaining cents one each to the shares with the largest fractional part; ties go to the earlier share. Use exact arithmetic. Weights are non-negative integers; raise `ValueError` if they are empty or all zero.

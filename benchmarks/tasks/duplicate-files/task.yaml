@@ -1,0 +1,6 @@
+title: Find duplicate files by hash
+split: api
+level: 2
+guide: python
+prompt: |
+  Write `duplicates(paths)` returning groups of files with identical content, using `hashlib.file_digest` with SHA-256. Each group is a sorted list of the paths as strings and has at least two members. Sort the groups by their first path. Listing the same path twice does not make it a duplicate.

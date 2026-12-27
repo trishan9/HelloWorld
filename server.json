@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.trishan9/helloworld",
+  "title": "HelloWorld",
+  "description": "Tested programming knowledge, error explanations and a code sandbox for small models.",
+  "repository": { "url": "https://github.com/trishan9/HelloWorld", "source": "github" },
+  "version": "2.0.0a1",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "helloworld-ai",
+      "version": "2.0.0a1",
+      "runtimeHint": "uvx",
+      "transport": { "type": "stdio" },
+      "runtimeArguments": [
+        { "type": "named", "name": "--with", "value": "mcp>=2,<3" }
+      ],
+      "packageArguments": [{ "type": "positional", "value": "mcp" }]
+    }
+  ]
+}

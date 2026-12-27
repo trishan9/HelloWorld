@@ -1,0 +1,6 @@
+title: Time-ordered IDs
+split: api
+level: 2
+guide: python
+prompt: |
+  Write `new_id()` returning a new version 7 UUID as a string using Python 3.14's `uuid` module, and `created_ms(text)` returning the Unix time in milliseconds stored in such an ID. `created_ms` raises `ValueError` if the text is not a valid UUID or is not version 7.

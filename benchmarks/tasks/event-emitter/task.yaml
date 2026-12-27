@@ -1,0 +1,6 @@
+title: Event emitter
+split: general
+level: 2
+guide: python
+prompt: |
+  Write a class `Emitter`. `on(name, fn)` registers a listener and returns a function that removes just that registration (calling it twice is harmless). `once(name, fn)` registers a listener that runs at most once and also returns a remover. `emit(name, *args)` calls listeners in registration order and returns how many ran. Listeners added or removed during an `emit` do not affect that `emit`. The same function may be registered several times.

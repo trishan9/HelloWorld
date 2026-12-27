@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HelloWorld: make small models code better</title>
+<meta name="description" content="An open source adapter that helps the AI model on your own machine write better code, without training it. Built by $people people.">
+$head
+</head>
+<body>
+<a class="skip" href="#how">Skip to how it works</a>
+$sprite
+<header class="hero" id="top">
+  <canvas class="aurora" aria-hidden="true"></canvas>
+$nav
+
+  <div class="pitch">
+    <h1>Make small models code&nbsp;better</h1>
+    <p>HelloWorld sits between your app and the AI on your own machine. It runs several answers and keeps the one that holds up. No training.</p>
+    <p class="acts"><a class="button" href="#start"><span>Run it on your model</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="button quiet" href="$repo"><svg class="solid" aria-hidden="true"><use href="#i-github"/></svg><span>Star on GitHub</span></a></p>
+  </div>
+
+  <div class="ide" data-ui>
+    <div class="title">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <button type="button" class="find" data-find><svg aria-hidden="true"><use href="#i-search"/></svg><span>Search $cards cards</span><kbd>⌘K</kbd></button>
+      <span class="live"><i></i>$people people wrote this</span>
+    </div>
+    <div class="activity">
+      <a href="#top" class="on" aria-label="Programs"><svg aria-hidden="true"><use href="#i-files"/></svg></a>
+      <button type="button" data-find aria-label="Search cards"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
+      <a href="#results" aria-label="Results"><svg aria-hidden="true"><use href="#i-chart"/></svg></a>
+      <a href="#start" aria-label="Install"><svg aria-hidden="true"><use href="#i-plug"/></svg></a>
+      <a href="#people" aria-label="People"><svg aria-hidden="true"><use href="#i-people"/></svg></a>
+    </div>
+    <div class="explorer" aria-label="Programs people wrote" role="group">
+      <p><svg aria-hidden="true"><use href="#i-down"/></svg>programs</p>
+      <div class="tree"></div>
+    </div>
+    <div class="editor">
+      <div class="files" aria-hidden="true"></div>
+      <div class="page"><pre tabindex="0" aria-label="A program by a contributor"><code id="code"></code></pre><canvas class="map" aria-hidden="true"></canvas></div>
+      <div class="panel">
+        <p class="ptabs"><button type="button" aria-pressed="true" data-term="vote">Terminal</button><button type="button" aria-pressed="false" data-term="mistake">Error help</button><button type="button" aria-pressed="false" data-term="served">Adapter log</button></p>
+        <pre tabindex="0" aria-label="Recorded terminal output"><code id="term"></code></pre>
+      </div>
+    </div>
+    <div class="status">
+      <span><svg aria-hidden="true"><use href="#i-branch"/></svg>main</span>
+      <span id="lang">Python</span>
+      <span id="lines"></span>
+      <button type="button" id="hold"><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause</span></button>
+      <span class="ok"><svg aria-hidden="true"><use href="#i-check"/></svg>$verified examples verified</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="crew" id="people" aria-labelledby="people-h">
+  <h2 id="people-h">Built by $people people</h2>
+  <p class="lead">Most of them made their first open source contribution here. Point at someone to see what they wrote.</p>
+  <ul class="faces">
+$wall
+  </ul>
+  <div class="peek" aria-hidden="true"><p><b></b><span></span></p><pre><code></code></pre></div>
+  <p class="acts"><a class="button quiet" href="leaderboard.html"><span>See the leaderboard</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+</section>
+
+<section class="how" id="how" aria-labelledby="how-h">
+  <div class="wide">
+    <h2 id="how-h">Many tries, one good answer</h2>
+    <p class="lead">Small models often know the answer but don&rsquo;t give it first. HelloWorld lets them try again, then checks by running the code. This is a recorded run of $demo_model.</p>
+  </div>
+  <div class="walk">
+    <ol class="beats">
+$beats
+    </ol>
+    <div class="stage" data-ui data-step="0" aria-hidden="true">
+$stage
+    </div>
+  </div>
+</section>
+
+<section class="results" id="results" aria-labelledby="results-h">
+  <div class="wide">
+    <h2 id="results-h">$claim</h2>
+    <p class="lead">$claim_note</p>
+  </div>
+  $chart
+</section>
+
+<section class="start" id="start" aria-labelledby="start-h">
+  <div class="wide">
+    <h2 id="start-h">Plug it in where you code</h2>
+    <p class="lead">You need Python 3.11, Docker and a model server such as Ollama, llama.cpp or LM Studio.</p>
+  </div>
+  <div class="setup">
+    <div class="choose" role="tablist" aria-label="Ways to use HelloWorld" aria-orientation="vertical">
+      <button role="tab" id="way-1" aria-controls="do-1" aria-selected="true"><b>Any local model</b><span>Start here: an adapter that needs one setting</span></button>
+      <button role="tab" id="way-2" aria-controls="do-2" aria-selected="false" tabindex="-1"><b>Coding agent</b><span>MCP tools for Cursor and other clients</span></button>
+      <button role="tab" id="way-3" aria-controls="do-3" aria-selected="false" tabindex="-1"><b>Claude Code</b><span>A plugin with the skill and the tools</span></button>
+      <button role="tab" id="way-4" aria-controls="do-4" aria-selected="false" tabindex="-1"><b>Your own model</b><span>Tune the adapter, then measure it</span></button>
+    </div>
+    <div class="does">
+      <div role="tabpanel" id="do-1" aria-labelledby="way-1">
+        <p>Start the adapter, then change one address in your editor or chat app. It speaks both the OpenAI and the Ollama format. Open the second address to watch it work: requests, agreement and speed, kept on your computer only.</p>
+        <div class="cmd"><pre tabindex="0"><code>uv tool install git+$repo
+helloworld serve --check --vote
+
+# then point your app at
+http://127.0.0.1:11435/v1
+
+# and watch it here
+http://127.0.0.1:11435/helloworld</code></pre></div>
+      </div>
+      <div role="tabpanel" id="do-2" aria-labelledby="way-2" hidden>
+        <p>Six small tools: learn a language in steps, search and read cards, explain an error, run code and run tests in a sandbox with no network.</p>
+        <div class="cmd"><pre tabindex="0"><code>{
+  "mcpServers": {
+    "helloworld": {
+      "command": "uvx",
+      "args": ["--from", "helloworld-ai[mcp] @ git+$repo",
+               "helloworld", "mcp"]
+    }
+  }
+}</code></pre></div>
+      </div>
+      <div role="tabpanel" id="do-3" aria-labelledby="way-3" hidden>
+        <p>Adds the MCP tools and a skill that tells the agent when to use them.</p>
+        <div class="cmd"><pre tabindex="0"><code>/plugin marketplace add trishan9/HelloWorld
+/plugin install helloworld@helloworld</code></pre></div>
+      </div>
+      <div role="tabpanel" id="do-4" aria-labelledby="way-4" hidden>
+        <p>Tuning finds which cards help your model and saves a small file. The benchmark then tests it on tasks it has not practised. The weights never change.</p>
+        <div class="cmd"><pre tabindex="0"><code>helloworld tune -m your-model
+helloworld bench run -m your-model --half exam \
+  --adapter adapters/your-model.json</code></pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="library" id="cards" aria-labelledby="cards-h">
+  <div class="wide">
+    <h2 id="cards-h">$cards cards, every example run</h2>
+    <p class="lead">Each card says when to use a technique and shows it working. Algorithms, machine learning, eleven languages and frameworks.</p>
+  </div>
+  <div class="browser" data-ui>
+    <div class="side">
+      <label class="q"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Try “shortest path”" aria-label="Search cards" autocomplete="off" spellcheck="false"><kbd>⌘K</kbd></label>
+      <div class="topics" role="group" aria-label="Topics">$tabs</div>
+      <p class="count" aria-live="polite"></p>
+    </div>
+    <div class="list">$shelves</div>
+  </div>
+</section>
+
+<section class="join" id="join" aria-labelledby="join-h">
+  <div class="wide">
+    <h2 id="join-h">Your hello world counts</h2>
+    <p class="lead">This began as a place to make a first pull request, and $people people did. Every program is still here. Now one good card from you can help every small model that runs HelloWorld, and each month the top three contributors get <a href="leaderboard.html#forest">a tree in Nepal in their name</a>.</p>
+  </div>
+  <div class="ways">
+    <form action="$repo/issues/new" method="get" target="_blank" rel="noopener">
+      <input type="hidden" name="template" value="new-card.yml">
+      <input type="hidden" name="title" value="New card">
+      <label for="topic">What should small models learn?</label>
+      <div class="ask"><input id="topic" name="topic" required maxlength="80" placeholder="Rust lifetimes" autocomplete="off"><button class="button">Propose this card</button></div>
+      <p>Opens a new issue on GitHub with your topic filled in.</p>
+    </form>
+    <ul class="offers">
+      <li><a href="$repo/blob/main/CONTRIBUTING.md#add-a-program"><b>Add a program</b><span>Any language, any size. A good first pull request.</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="$repo/blob/main/CONTRIBUTING.md#add-a-knowledge-card"><b>Write a card</b><span>One idea, one example that runs, one official source.</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="$repo/blob/main/CONTRIBUTING.md#share-benchmark-results"><b>Share a benchmark</b><span>Run your model and send the result, good or bad.</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+$footer
+<script type="application/json" id="programs">$programs</script>
+<script type="application/json" id="terms">$terms</script>
+<script src="shared.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

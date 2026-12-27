@@ -1,0 +1,5 @@
+{
+  "vote": "$ helloworld solve \"$(cat question.txt)\" --guide python --vote\nCards: algorithms/interval-sweep\nKept answer 1 of 4: 100% agreement on 42 inputs\ndef rooms(meetings):",
+  "mistake": "$ helloworld run rust main.rs 2> error.txt\n$ helloworld diagnose error.txt -g rust\nownership: error[E0382]: borrow of moved value: `name`\n`name` was moved earlier. Pass a reference (&name) there, or clone it if both need to own it.",
+  "served": "$ helloworld serve --check\nAdapter ready. Point your app at http://127.0.0.1:11435/v1\ncards: algorithms/sliding-window, examples passed on try 1, 8.7s\ncards: none, 3.6s\ncards: python/taskgroup, 10.3s"
+}

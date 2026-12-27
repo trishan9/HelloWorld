@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaderboard: HelloWorld</title>
+<meta name="description" content="Everyone who builds HelloWorld, ranked by merged pull requests and reviews. Each month, three of them get a tree in Nepal in their name.">
+$head
+<link rel="stylesheet" href="leaderboard.css">
+</head>
+<body>
+<a class="skip" href="#board">Skip to the leaderboard</a>
+$sprite
+<header class="hero podium" id="top">
+  <canvas class="aurora" aria-hidden="true"></canvas>
+$nav
+  <div class="pitch">
+    <h1>The people behind HelloWorld</h1>
+    <p>Ranked by merged pull requests and reviews. Each month from $starts, the top three get a tree in Nepal in their name.</p>
+  </div>
+  <ol class="places" aria-label="Top three"></ol>
+</header>
+
+<main>
+<section class="board" id="board" aria-labelledby="board-h">
+  <div class="wide">
+    <h2 id="board-h">Everyone&rsquo;s work counts</h2>
+    <p class="lead">A merged pull request is worth 10 points and reviewing someone else&rsquo;s is worth 5. A card, a fix and a benchmark result all count the same.</p>
+  </div>
+  <div class="table">
+    <div class="when" role="group" aria-label="Period">$periods</div>
+    <p class="head" aria-hidden="true"><span></span><span>Contributor</span><span>Merged</span><span>Reviews</span><span>Points</span></p>
+    <ol class="ranks">$ranks</ol>
+    <div class="quiet-month" hidden><h3>This month is wide open</h3><p>Nothing has been merged yet. One pull request puts you on top.</p><a class="button" href="$repo/blob/main/CONTRIBUTING.md#your-first-pull-request"><span>Make the first one</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    <button type="button" class="button quiet more">Show everyone</button>
+    <p class="kept">$maintainers Updated $updated.</p>
+  </div>
+</section>
+
+<section class="monthly" id="monthly" aria-labelledby="monthly-h">
+  <div class="wide">
+    <h2 id="monthly-h">Three winners, every month</h2>
+    <p class="lead">When a month ends, the three people with the most points win. Ties go to whoever has more merged pull requests.</p>
+  </div>
+  <ul class="prizes">
+    <li><h3>A tree in your name</h3><p>We plant it by hand in Nepal and add it to the forest below, with its place and its age.</p></li>
+    <li><h3>A digital perk</h3><p>Something to learn from, like an AI engineering course or a book. It is always digital, so it reaches you anywhere. We tell the winners privately what it is.</p></li>
+    <li><h3>Your tree card</h3><p>A card with your name, your tree and where it stands, sent to the email address you give us.</p></li>
+  </ul>
+</section>
+
+<section class="grove" id="forest" aria-labelledby="forest-h">
+  <div class="wide">
+    <h2 id="forest-h">See the tree your name grows</h2>
+    <p class="lead">Every name grows a different tree. This is a preview of the card: real trees are planted for each month&rsquo;s top three.</p>
+  </div>
+  <div class="grow">
+    <form class="seed"><label for="who">Your GitHub name</label><div class="ask"><input id="who" name="who" maxlength="39" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="octocat"><button class="button">Grow it</button></div>
+      <fieldset><legend>Kind of tree</legend>$species</fieldset>
+      <button type="button" class="button quiet save">Download this card</button>
+      <div class="mail" hidden><p>Is this your tree? We can email you the card.</p><div class="ask"><input type="email" name="email" aria-label="Email address" placeholder="you@example.com" autocomplete="email"><button type="submit" class="button" value="mail">Email me</button></div></div>
+    </form>
+    <div class="cardbox"><div class="treecard" role="img" aria-label="Preview of a tree card"></div></div>
+  </div>
+</section>
+
+<section class="forest" aria-labelledby="land-h">
+  <div class="land">
+    <div class="sky" aria-hidden="true"></div>
+    <div class="plots"></div>
+    <div class="told"><h2 id="land-h">$forest_title</h2><p>$forest_text</p></div>
+  </div>
+  <div class="where">
+    <div><h3>Where the trees go</h3><p>We are looking at these areas south of Kathmandu. Each planting needs a yes from the local forest office or community forest group first, so the exact spot is added once a tree is in the ground.</p></div>
+    <ul>$areas</ul>
+  </div>
+</section>
+</main>
+$footer
+<script type="application/json" id="data">$data</script>
+<script src="shared.js" defer></script>
+<script src="tree.js" defer></script>
+<script src="leaderboard.js" defer></script>
+</body>
+</html>

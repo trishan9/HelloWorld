@@ -1,0 +1,6 @@
+title: Evaluate arithmetic text
+split: general
+level: 3
+guide: python
+prompt: |
+  Write `evaluate(text)` for numbers, `+ - * / ^`, parentheses, spaces and unary minus. `^` is power, binds tighter than unary minus (`-2^2` is `-4`) and is right-associative. Return a float. Raise `ValueError` for malformed input and for division by zero. Do not use `eval`, `exec` or `ast`.

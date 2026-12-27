@@ -1,0 +1,6 @@
+title: Expand nested repeats
+split: general
+level: 2
+guide: python
+prompt: |
+  Write `decode(text)`. `3[ab]` means `ababab`, and groups can nest. Counts can have several digits and may be `0`. A `[` must directly follow a count, and a count must be directly followed by `[`. Raise `ValueError` for malformed input.

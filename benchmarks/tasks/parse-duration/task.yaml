@@ -1,0 +1,6 @@
+title: Parse and format durations
+split: general
+level: 2
+guide: python
+prompt: |
+  Write `parse(text)` returning seconds as an int, and `show(seconds)`. Units are `w d h m s`. `parse` accepts units in descending order, each at most once, with optional spaces between parts, such as `"1h30m"` or `"2d 5s"`. Raise `ValueError` for anything else, including an empty string or a bare number. `show` gives the shortest exact form with single spaces, such as `"1h 30m"`, and `"0s"` for zero.

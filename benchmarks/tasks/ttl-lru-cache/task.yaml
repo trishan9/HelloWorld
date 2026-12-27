@@ -1,0 +1,6 @@
+title: LRU cache with expiry
+split: general
+level: 3
+guide: python
+prompt: |
+  Write a class `Cache(capacity, ttl, clock)`. `clock()` returns the current time in seconds. `put(key, value)` stores a value and restarts its expiry. `get(key)` returns the value, or `None` if it is missing or `ttl` seconds or more have passed since its last `put`. When a new key would exceed `capacity`, first drop expired entries; if still full, drop the least recently used (`get` hits and `put` both count as use). `len(cache)` counts only unexpired entries.

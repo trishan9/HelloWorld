@@ -1,0 +1,6 @@
+title: Order tasks by dependencies
+split: general
+level: 3
+guide: python
+prompt: |
+  Write `build_order(deps)`. `deps` maps each task to a list of tasks it needs first; a needed task may not appear as a key. Return every task in an order where needs come first. When several tasks are ready, take the alphabetically smallest. If there is a cycle, raise `ValueError` whose message contains `"cycle"`.

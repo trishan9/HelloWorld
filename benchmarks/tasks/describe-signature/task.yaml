@@ -1,0 +1,6 @@
+title: Read annotations that may not resolve
+split: api
+level: 2
+guide: python
+prompt: |
+  Write `field_types(cls)` returning a dict from each annotated field of a class to its annotation as source text, and `unresolved(cls)` returning a sorted list of the fields whose whole annotation is a name that cannot be resolved. Neither may raise when a name is undefined. Use Python 3.14's `annotationlib`.

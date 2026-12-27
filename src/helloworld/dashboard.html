@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HelloWorld monitor</title>
+<style>
+:root { --night: #05140d; --deep: #0a2418; --raise: #11392a; --mint: #3df08a; --lime: #c8ff5c; --aqua: #45c8e6; --coral: #ff8674; --snow: #ecfff4; --mist: #a9cdbb; --out: cubic-bezier(.16, 1, .3, 1); }
+* { box-sizing: border-box; margin: 0; } body { background: radial-gradient(70rem 32rem at 80% -8rem, #0f6b45, transparent), var(--night); color: var(--snow); font: 1rem/1.5 ui-sans-serif, system-ui, sans-serif; padding: clamp(1.25rem, 3vw, 2.5rem); min-height: 100vh; }
+main { max-width: 78rem; margin: auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; } header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: .5rem; }
+h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.05; letter-spacing: -.035em; } h2 { font-size: 1.125rem; letter-spacing: -.01em; margin-bottom: 1rem; } .live { display: flex; align-items: center; gap: .6rem; color: var(--mist); } .live i { width: .6rem; height: .6rem; border-radius: 50%; background: var(--mint); animation: beat 2s infinite; } .live.off i { background: var(--coral); animation: none; } @keyframes beat { 50% { opacity: .35; } }
+.box { background: rgb(10 36 24 / .88); border-radius: 16px; padding: 1.35rem; grid-column: span 4; min-width: 0; } .tile { grid-column: span 3; } .tile p { color: var(--mist); } .tile b { display: block; font-size: clamp(1.75rem, 3.4vw, 2.75rem); line-height: 1.1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .wide { grid-column: span 8; } .all { grid-column: 1 / -1; }
+.key { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; color: var(--mist); margin-bottom: 1rem; font-size: .9375rem; } .key span::before { content: ''; display: inline-block; width: .7rem; height: .7rem; border-radius: 3px; background: var(--c); margin-right: .45rem; }
+.days { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; height: 12rem; align-items: end; } .day { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: end; gap: 2px; border-radius: 6px; } .day:hover, .day:focus-visible { background: rgb(61 240 138 / .08); outline: 0; } .day i { height: calc(var(--h) * 1%); background: var(--c); border-radius: 3px; transition: height .6s var(--out); } .day em { position: absolute; bottom: calc(100% + 4px); left: 50%; translate: -50%; background: var(--raise); padding: .35rem .6rem; border-radius: 8px; font-style: normal; font-size: .875rem; white-space: nowrap; opacity: 0; transition: opacity .15s; pointer-events: none; z-index: 2; } .day:hover em, .day:focus-visible em { opacity: 1; } .day:first-child em { left: 0; translate: 0; } .day:last-child em { left: auto; right: 0; translate: 0; } .ends { display: flex; justify-content: space-between; color: var(--mist); font-size: .875rem; margin-top: .5rem; }
+.bars { display: grid; gap: .8rem; } .bars div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1rem; } .bars span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .bars i { grid-column: 1 / -1; height: .5rem; border-radius: 4px; background: linear-gradient(90deg, var(--mint) calc(var(--w) * 1%), var(--raise) 0); }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } th { text-align: left; color: var(--mist); font-weight: 400; } th, td { padding: .5rem 1rem .5rem 0; white-space: nowrap; } tbody tr { border-top: 1px solid var(--raise); } .bad { color: var(--coral); } .empty { color: var(--mist); max-width: 34rem; } code { background: var(--raise); padding: .1em .4em; border-radius: 5px; } footer { grid-column: 1 / -1; color: var(--mist); overflow-wrap: anywhere; } .live { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 860px) { .tile { grid-column: span 6; } .box:not(.tile) { grid-column: 1 / -1; } } @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.day:nth-last-child(-n+4) em { left: auto; right: 0; translate: 0; transform: none; } .day:nth-child(-n+4) em { left: 0; right: auto; translate: 0; transform: none; }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>HelloWorld monitor</h1><p class="live"><i></i><span>Connecting</span></p></header>
+  <section class="box tile"><b id="requests">0</b><p>requests</p></section>
+  <section class="box tile"><b id="agreement">-</b><p>average agreement</p></section>
+  <section class="box tile"><b id="passed">-</b><p>passed your examples</p></section>
+  <section class="box tile"><b id="seconds">-</b><p>typical answer</p></section>
+  <section class="box wide"><h2>Last 14 days</h2><p class="key"><span style="--c:#3df08a">Voting</span><span style="--c:#45c8e6">Checked</span><span style="--c:#5c8f78">Passed through</span><span style="--c:#ff8674">Failed</span></p><div class="days"></div><p class="ends"><span></span><span>Today</span></p></section>
+  <section class="box"><h2>Models</h2><div class="bars" id="models"></div></section>
+  <section class="box"><h2>Most used cards</h2><div class="bars" id="cards"></div></section>
+  <section class="box wide"><h2>Latest requests</h2><div class="scroll"><table><thead><tr><th>Time</th><th>Model</th><th>How</th><th>Answers</th><th>Agree</th><th>Took</th></tr></thead><tbody></tbody></table></div></section>
+  <footer></footer>
+</main>
+<script>
+const $ = s => document.querySelector(s), make = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const HOW = [['vote', '#3df08a', 'voting'], ['check', '#45c8e6', 'checked'], ['pass', '#5c8f78', 'passed through'], ['error', '#ff8674', 'failed']], pct = x => x == null ? '-' : `${Math.round(x * 100)}%`, secs = x => x == null ? '-' : `${x.toFixed(1)}s`;
+const bars = (box, rows, none) => { const top = Math.max(1, ...rows.map(r => r[1])); box.replaceChildren(...(rows.length ? rows.map(([name, n]) => { const d = make('div'), i = make('i'); i.style.setProperty('--w', n / top * 100); d.append(make('span', name), make('b', n.toLocaleString()), i); return d; }) : [make('p', none, 'empty')])); };
+let last = '';
+async function tick() {
+  try {
+    const s = await (await fetch('/helloworld/stats.json')).json(), text = JSON.stringify(s);
+    $('.live').classList.remove('off'); $('.live span').textContent = `Running, in front of ${s.upstream}`;
+    if (text === last) return; last = text;
+    $('#requests').textContent = s.requests.toLocaleString(); $('#agreement').textContent = pct(s.agreement); $('#passed').textContent = s.passed[1] ? pct(s.passed[0] / s.passed[1]) : '-'; $('#seconds').textContent = secs(s.seconds.half);
+    const total = d => HOW.reduce((n, [k]) => n + (d[k] || 0), 0), top = Math.max(1, ...s.days.map(total));
+    $('.days').replaceChildren(...s.days.map(d => { const e = make('div', null, 'day'); e.tabIndex = 0; const says = HOW.filter(([k]) => d[k]).map(([k, , w]) => `${d[k]} ${w}`).join(', ') || 'no requests'; e.append(make('em', `${d.day}: ${says}`)); e.setAttribute('aria-label', `${d.day}: ${says}`); for (const [k, c] of [...HOW].reverse()) if (d[k]) { const i = make('i'); i.style.setProperty('--h', d[k] / top * 92); i.style.setProperty('--c', c); e.append(i); } return e; }));
+    $('.ends span').textContent = s.days[0].day;
+    bars($('#models'), s.models, 'No requests yet.'); bars($('#cards'), s.cards, 'No card has been needed yet.');
+    $('tbody').replaceChildren(...s.recent.map(r => { const tr = make('tr'); const how = HOW.find(h => h[0] === r.how); tr.append(make('td', new Date(r.at).toLocaleTimeString()), make('td', r.model || '-'), make('td', how ? how[2] : r.how, r.ok ? '' : 'bad'), make('td', r.answers ?? '-'), make('td', pct(r.agreement)), make('td', secs(r.seconds))); return tr; }));
+    if (!s.requests) { const tr = make('tr'), td = make('td', 'Nothing yet. Point your app at this address with /v1 added, and requests appear here.', 'empty'); td.colSpan = 6; td.style.whiteSpace = 'normal'; tr.append(td); $('tbody').append(tr); }
+    $('footer').textContent = `${s.stored ? `Numbers are kept in ${s.stored}, on this computer only.` : 'Numbers are kept until the adapter stops.'} Questions and code are never stored.`;
+  } catch { $('.live').classList.add('off'); $('.live span').textContent = 'The adapter has stopped'; last = ''; }
+}
+tick(); setInterval(tick, 3000);
+</script>
+</body>
+</html>

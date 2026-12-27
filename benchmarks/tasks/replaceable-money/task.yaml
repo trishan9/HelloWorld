@@ -1,0 +1,6 @@
+title: Support copy.replace
+split: api
+level: 2
+guide: python
+prompt: |
+  Write a class `Money(amount, currency)` with those two attributes that works with Python 3.13's `copy.replace(money, amount=...)`. Attributes must be read-only (assigning raises `AttributeError`). `copy.replace` must validate like the constructor: a negative amount raises `ValueError`, and an unknown field raises `TypeError`. It must return the same class as the original, including for subclasses.

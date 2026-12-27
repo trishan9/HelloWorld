@@ -1,0 +1,8 @@
+name: Python
+image: python:3.14-slim
+file: main.py
+run: python main.py
+aliases:
+- py
+- python3
+fence: python

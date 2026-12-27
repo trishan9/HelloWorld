@@ -1,0 +1,85 @@
+# Questions a developer might ask, and the card that should be found first.
+# `card: null` means nothing should be added to the prompt. Used to set search.RELEVANT.
+- {guide: python, card: algorithms/hash-map-lookup, ask: "Find two numbers in a list whose sum equals a target, faster than a nested loop pair search"}
+- {guide: python, card: algorithms/sliding-window, ask: "Find the longest substring without repeating characters"}
+- {guide: python, card: algorithms/prefix-sums, ask: "Count how many contiguous subarrays have a sum of k"}
+- {guide: python, card: algorithms/topological-sort, ask: "Given course prerequisites, return an order to take all courses or detect a cycle"}
+- {guide: python, card: algorithms/dijkstra, ask: "Cheapest flight route between cities in a weighted graph"}
+- {guide: python, card: algorithms/union-find, ask: "Find the redundant connection in a network of connected components"}
+- {guide: python, card: algorithms/edit-distance, ask: "Compute the Levenshtein edit distance between two strings"}
+- {guide: python, card: algorithms/knapsack, ask: "Pick items with weight and value to maximise value within a budget limit"}
+- {guide: python, card: algorithms/monotonic-stack, ask: "For each day find the next greater temperature"}
+- {guide: python, card: algorithms/interval-sweep, ask: "How many meeting rooms are needed for these overlapping intervals"}
+- {guide: python, card: algorithms/backtracking, ask: "Generate all permutations of a list"}
+- {guide: python, card: algorithms/trie, ask: "Autocomplete: list dictionary words starting with a prefix"}
+- {guide: python, card: algorithms/tree-traversal, ask: "Return the level order traversal of a binary tree"}
+- {guide: python, card: algorithms/bfs-shortest-path, ask: "Fewest steps to leave a maze grid"}
+- {guide: python, card: algorithms/flood-fill, ask: "Count the islands in a grid"}
+- {guide: python, card: algorithms/increasing-subsequence, ask: "Length of the longest increasing subsequence"}
+- {guide: python, card: algorithms/stack-matching, ask: "Check whether parentheses and brackets are balanced"}
+- {guide: python, card: algorithms/fast-slow-pointers, ask: "Detect a cycle in a linked list"}
+- {guide: python, card: machine-learning/k-means, ask: "Write k-means clustering from scratch"}
+- {guide: python, card: machine-learning/attention, ask: "Implement causal self attention for a transformer"}
+- {guide: python, card: machine-learning/choose-metric, ask: "Precision and recall for an imbalanced fraud classifier"}
+- {guide: python, card: machine-learning/honest-split, ask: "Split into train and test sets without leakage from scaling"}
+- {guide: python, card: machine-learning/softmax-stability, ask: "Compute softmax and cross entropy loss from logits"}
+- {guide: python, card: python/asyncio-timeout, ask: "Cancel an async call after a timeout deadline"}
+- {guide: python, card: python/tomllib, ask: "Read a TOML config file"}
+- {guide: python, card: python/uuid7, ask: "Create sortable uuid ids that contain a timestamp"}
+- {guide: python, card: python/zstd, ask: "Compress bytes with zstandard"}
+- {guide: python, card: python/file-digest, ask: "Compute the sha256 checksum hash of a file"}
+- {guide: go, card: go/goroutines, ask: "Run workers concurrently with goroutines and a channel"}
+- {guide: rust, card: rust/results, ask: "Return an error with the question mark operator and Result"}
+- {guide: fastapi, card: fastapi/dependencies, ask: "Use Depends for auth dependency injection"}
+- {guide: python, card: null, ask: "Add two numbers"}
+- {guide: python, card: null, ask: "Convert Celsius to Fahrenheit"}
+- {guide: python, card: null, ask: "Remove all vowels from a sentence"}
+- {guide: python, card: null, ask: "Return the area of a triangle given its base"}
+- {guide: python, card: null, ask: "Check if a year is a leap year"}
+- {guide: python, card: null, ask: "Capitalise each word in a name"}
+- {guide: python, card: null, ask: "Find the largest number in a list"}
+- {guide: python, card: null, ask: "Count how many times a letter occurs in a word"}
+- {guide: python, card: null, ask: "Write a haiku about the sea"}
+- {guide: python, card: null, ask: "Return True if every element of a list is even"}
+- {guide: python, card: null, ask: "Compute the factorial of n"}
+- {guide: python, card: null, ask: "Swap the first and last item of a list"}
+# Longer requests, the way people write them. More words mean more accidental matches.
+- guide: python
+  card: algorithms/recursive-descent
+  ask: "Write a small parser for search filters such as name = 'x' and (age > 3 or vip). It should return a nested tuple, respect precedence so that and binds tighter than or, support parentheses, and raise ValueError when the expression is malformed or has leftover tokens."
+- guide: python
+  card: algorithms/topological-sort
+  ask: "We load plugins at startup. Every plugin has a name and a list of plugins it depends on. Return the names in an order that is safe to start them, choosing alphabetical order when several are possible, and raise an error that names the plugins when the dependencies contain a cycle."
+- guide: python
+  card: algorithms/bfs-shortest-path
+  ask: "A robot stands in a warehouse that is given as a grid of strings where # is a shelf. Return the fewest steps it needs to reach the packing station, moving up, down, left or right, or -1 when there is no path."
+- guide: python
+  card: algorithms/interval-sweep
+  ask: "Given a list of bookings, each with a start and an end time, return the largest number of bookings that overlap at the same moment. A booking that ends at 10 does not overlap with one that starts at 10. The list may be empty and is not sorted."
+- guide: python
+  card: python/path-walk
+  ask: "Go through a project directory with pathlib, walk all folders except hidden ones, and return the relative paths of the files whose size is greater than a limit, sorted by name."
+- guide: python
+  card: algorithms/top-k-heap
+  ask: "Log lines arrive one at a time and there may be millions of them. Keep only the k largest response times seen so far without storing everything, and return them from the largest to the smallest when asked."
+- guide: python
+  card: algorithms/edit-distance
+  ask: "For a spelling helper, write a function that takes a word and a list of known words and returns the known word with the smallest edit distance. If two words are equally close return the one that comes first in the list."
+- guide: python
+  card: null
+  ask: "Write a class for a shopping basket. It has a method to add a product with a price and a quantity, a method to remove a product, and a property that returns the total. Adding the same product again increases the quantity. A negative quantity should raise ValueError with a clear message."
+- guide: python
+  card: null
+  ask: "Take a string that contains a person's full name and return the initials in upper case, separated by dots. Middle names should be included. Extra spaces at the start, at the end or between names must be ignored, and an empty string should give an empty string."
+- guide: python
+  card: null
+  ask: "Given the number of seconds since a race started, return a text such as 1h 02m 09s. Leave out the hours when they are zero, always show two digits for minutes and seconds after a larger unit, and raise ValueError if the number is negative."
+- guide: python
+  card: null
+  ask: "Write a function that receives a list of student marks and a pass mark and returns a dictionary with the number of students who passed, the number who failed, and the average mark rounded to one decimal place. Return zeros when the list is empty."
+- guide: python
+  card: null
+  ask: "Create a function that prints a multiplication table as text. The size is an argument, columns should be aligned to the right, every row ends with a newline, and the first row and column hold the numbers themselves. The size must be at least one."
+- guide: python
+  card: null
+  ask: "Simulate a traffic light. The class starts at red, next moves it to green, then yellow, then red again. Keep the number of changes, let the user reset it, and make the text form of the object show the current colour and how many times it changed."

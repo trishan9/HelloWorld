@@ -1,0 +1,10 @@
+name: Algorithms
+kind: topic
+image: python:3.14-slim
+file: main.py
+run: python main.py
+aliases:
+- dsa
+- data structures
+- leetcode
+fence: python

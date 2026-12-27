@@ -1,0 +1,6 @@
+title: Sliding-window rate limiter
+split: general
+level: 2
+guide: python
+prompt: |
+  Write a class `Limiter(limit, window)` with `allow(user, now)`. It returns `True` if the user has had fewer than `limit` allowed calls in the last `window` seconds, meaning calls at time `t` with `now - t < window`. Rejected calls do not count. `now` never decreases. `retry_after(user, now)` returns how many seconds until a call would be allowed, or `0`.

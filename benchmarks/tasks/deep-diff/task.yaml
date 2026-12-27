@@ -1,0 +1,6 @@
+title: Compare nested data
+split: general
+level: 3
+guide: python
+prompt: |
+  Write `diff(old, new)` for data made of dicts, lists and plain values. Return a list of `(op, path, old_value, new_value)`. `op` is `"add"`, `"remove"` or `"change"`; the missing side is `None`. `path` is a tuple of keys and list indexes. Compare dicts by key and lists by index. Values of different types, or unequal plain values, are a `"change"` (so `1` and `True` differ, as do `1` and `1.0`). Order results by `repr` of the path elements as a tuple: sort by `tuple(map(repr, path))`.

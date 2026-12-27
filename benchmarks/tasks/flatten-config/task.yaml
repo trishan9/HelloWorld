@@ -1,0 +1,6 @@
+title: Flatten and rebuild config
+split: general
+level: 2
+guide: python
+prompt: |
+  Write `flatten(data)` turning nested dicts into one dict with dotted keys, and `unflatten(flat)` reversing it. Escape a `.` inside a key as `\.` and a `\` as `\\`. Keep an empty dict as a value so nothing is lost. All keys are strings. `unflatten` raises `ValueError` if a key is both a value and a parent, such as `{"a": 1, "a.b": 2}`, in either order.

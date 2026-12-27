@@ -1,0 +1,23 @@
+# Gentle on purpose: the model should learn which answer to give, not a new style.
+# 150 steps: in a run of 450, the loss on held-back exercises was lowest there (0.089), then rose.
+data: data
+adapter_path: out/lora
+fine_tune_type: lora
+mask_prompt: true
+batch_size: 2
+grad_accumulation_steps: 4
+num_layers: 16
+iters: 150
+learning_rate: 2.0e-5
+max_seq_length: 1024
+steps_per_report: 50
+steps_per_eval: 150
+save_every: 150
+val_batches: 20
+grad_checkpoint: true
+seed: 7
+lora_parameters:
+  rank: 16
+  scale: 2.0
+  dropout: 0.05
+  keys: ["self_attn.q_proj", "self_attn.v_proj", "mlp.down_proj", "mlp.up_proj"]

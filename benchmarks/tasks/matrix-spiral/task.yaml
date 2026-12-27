@@ -1,0 +1,6 @@
+title: Read a grid in a spiral
+split: general
+level: 1
+guide: python
+prompt: |
+  Write `spiral(grid)` returning the items of a rectangular list of lists in clockwise spiral order from the top left. Handle empty grids and do not change the input.

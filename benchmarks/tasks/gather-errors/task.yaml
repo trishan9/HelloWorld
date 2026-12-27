@@ -1,0 +1,6 @@
+title: Collect failures from a task group
+split: api
+level: 3
+guide: python
+prompt: |
+  Write `async def run_all(*coros)` using `asyncio.TaskGroup`. If all succeed return `("ok", results)` with results in argument order. If any fail, return `("failed", names)` where `names` is the sorted list of exception class names in the group. The remaining tasks must be cancelled, which the task group does for you.

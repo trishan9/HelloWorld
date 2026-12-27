@@ -1,0 +1,20 @@
+name: Suggest a card or guide
+description: Something small AI models get wrong, or a language or framework to add
+labels: [knowledge, good first issue]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Language or framework, and topic
+      placeholder: Go, context cancellation
+    validations:
+      required: true
+  - type: textarea
+    id: mistake
+    attributes:
+      label: What do models get wrong?
+      description: A short example helps. Mention the model if you know it.
+  - type: input
+    id: source
+    attributes:
+      label: Link to official documentation
