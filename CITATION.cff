@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use HelloWorld or wag-kodr in your work, please cite it like this."
+title: "HelloWorld: make small AI models better at code"
+type: software
+authors:
+  - name: "Innox Labs and the HelloWorld contributors"
+    website: "https://innoxlabs.ai"
+repository-code: "https://github.com/trishan9/HelloWorld"
+url: "https://helloworld.innoxlabs.ai/"
+license: MIT
+keywords:
+  - code generation
+  - small language models
+  - self-consistency
+  - local models

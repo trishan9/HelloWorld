@@ -22,7 +22,7 @@ from email.message import EmailMessage
 from pathlib import Path
 
 HERE = Path(__file__).parent
-SITE = "https://trishan9.github.io/HelloWorld/leaderboard.html"
+SITE = "https://helloworld.innoxlabs.ai/leaderboard.html"
 KINDS = {"cherry": "Himalayan cherry", "chilaune": "Chilaune", "gurans": "Rhododendron"}
 
 

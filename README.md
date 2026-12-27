@@ -20,7 +20,8 @@ It lets the model on your own machine try several answers, runs them all, and ke
 </p>
 
 <p align="center">
-<a href="https://trishan9.github.io/HelloWorld/"><b>Website</b></a> ·
+<a href="https://helloworld.innoxlabs.ai/"><b>Website</b></a> ·
+<a href="https://helloworld.innoxlabs.ai/#demo"><b>Demo video</b></a> ·
 <a href="https://github.com/trishan9/HelloWorld#quick-start"><b>Quick start</b></a> ·
 <a href="https://github.com/trishan9/HelloWorld/blob/main/docs/benchmark.md"><b>Benchmarks</b></a> ·
 <a href="https://github.com/trishan9/HelloWorld/blob/main/docs/integrations.md"><b>Docs</b></a> ·
@@ -28,7 +29,7 @@ It lets the model on your own machine try several answers, runs them all, and ke
 <a href="https://github.com/trishan9/HelloWorld/blob/main/CONTRIBUTING.md"><b>Contribute</b></a>
 </p>
 
-<p align="center"><a href="https://trishan9.github.io/HelloWorld/"><img src="https://raw.githubusercontent.com/trishan9/HelloWorld/main/docs/images/screens/hero.webp" width="960" alt="The HelloWorld website, with a code editor showing programs that contributors wrote"></a></p>
+<p align="center"><a href="https://helloworld.innoxlabs.ai/#demo"><img src="https://raw.githubusercontent.com/trishan9/HelloWorld/main/docs/images/screens/demo.webp" width="960" alt="Watch the HelloWorld demo video, 1 minute 31 seconds, with sound and captions"></a></p>
 
 <table align="center">
 <tr>
@@ -57,12 +58,12 @@ If HelloWorld is useful to you, a star helps other people find it.
 <td width="50%" valign="top"><a href="https://github.com/trishan9/HelloWorld/blob/main/docs/integrations.md#see-how-it-is-doing"><img src="https://raw.githubusercontent.com/trishan9/HelloWorld/main/docs/images/screens/monitor.webp" width="100%" alt="The monitor page after 12 real requests: 96% average agreement"></a><br><b>You can watch it work</b><br>A page on your own computer shows requests, agreement, speed and the cards used. Your questions and code are never stored. <a href="https://github.com/trishan9/HelloWorld/blob/main/docs/integrations.md#see-how-it-is-doing">Monitoring</a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://trishan9.github.io/HelloWorld/#cards"><img src="https://raw.githubusercontent.com/trishan9/HelloWorld/main/docs/images/screens/cards.webp" width="100%" alt="The card browser with 28 algorithm cards"></a><br><b>It knows when to use what</b><br>126 short cards on algorithms, machine learning and 11 languages and frameworks. Every example has been run. <a href="https://trishan9.github.io/HelloWorld/#cards">Browse the cards</a></td>
+<td width="50%" valign="top"><a href="https://helloworld.innoxlabs.ai/#cards"><img src="https://raw.githubusercontent.com/trishan9/HelloWorld/main/docs/images/screens/cards.webp" width="100%" alt="The card browser with 28 algorithm cards"></a><br><b>It knows when to use what</b><br>126 short cards on algorithms, machine learning and 11 languages and frameworks. Every example has been run. <a href="https://helloworld.innoxlabs.ai/#cards">Browse the cards</a></td>
 <td width="50%" valign="top"><a href="https://github.com/trishan9/HelloWorld/blob/main/docs/integrations.md"><img src="https://raw.githubusercontent.com/trishan9/HelloWorld/main/docs/images/screens/terminal.webp" width="100%" alt="The terminal explaining an ImportError and finding a matching card"></a><br><b>It works in your tools</b><br>A chat in the terminal, an MCP server, an Agent Skill and a Claude Code plugin. It can also explain error messages. <a href="https://github.com/trishan9/HelloWorld/blob/main/docs/integrations.md">Connect it</a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="https://github.com/trishan9/HelloWorld/blob/main/docs/benchmark.md"><img src="https://raw.githubusercontent.com/trishan9/HelloWorld/main/docs/images/screens/benchmarks.webp" width="100%" alt="The MBPP+ results on the website, with 95% intervals"></a><br><b>It is measured in the open</b><br>Public benchmarks, with the uncertainty and the token cost shown. Every answer is here for you to check. <a href="https://github.com/trishan9/HelloWorld/blob/main/docs/benchmark.md">Method and limits</a></td>
-<td width="50%" valign="top"><a href="https://trishan9.github.io/HelloWorld/leaderboard.html"><img src="https://raw.githubusercontent.com/trishan9/HelloWorld/main/docs/images/screens/leaderboard.webp" width="100%" alt="The leaderboard with the top three contributors"></a><br><b>It thanks its people</b><br>Each month from January 2027, the top three contributors get a tree in Nepal in their name. <a href="https://trishan9.github.io/HelloWorld/leaderboard.html">Leaderboard</a></td>
+<td width="50%" valign="top"><a href="https://helloworld.innoxlabs.ai/leaderboard.html"><img src="https://raw.githubusercontent.com/trishan9/HelloWorld/main/docs/images/screens/leaderboard.webp" width="100%" alt="The leaderboard with the top three contributors"></a><br><b>It thanks its people</b><br>Each month from January 2027, the top three contributors get a tree in Nepal in their name. <a href="https://helloworld.innoxlabs.ai/leaderboard.html">Leaderboard</a></td>
 </tr>
 </table>
 
@@ -267,11 +268,17 @@ You do not need a GPU or any AI knowledge to start. Pick the part you like, and 
 </tr>
 </table>
 
-Start with [CONTRIBUTING.md](https://github.com/trishan9/HelloWorld/blob/main/CONTRIBUTING.md). When your pull request is merged, your photo joins the website. Not sure where to begin? [Ask in Discussions](https://github.com/trishan9/HelloWorld/discussions).
+Start with [CONTRIBUTING.md](https://github.com/trishan9/HelloWorld/blob/main/CONTRIBUTING.md). When your pull request is merged, your photo joins the website, and pointing at it opens your program. Not sure where to begin? [Ask in Discussions](https://github.com/trishan9/HelloWorld/discussions).
+
+<p align="center"><a href="https://helloworld.innoxlabs.ai/"><img src="https://raw.githubusercontent.com/trishan9/HelloWorld/main/docs/images/screens/hero.webp" width="960" alt="The HelloWorld website, with a code editor showing programs that contributors wrote"></a></p>
 
 <p align="center"><a href="https://github.com/trishan9/HelloWorld/graphs/contributors"><img src="https://contributors-img.web.app/image?repo=trishan9/HelloWorld" alt="Everyone who has contributed to HelloWorld"></a></p>
 
 <p align="center"><sub>HelloWorld began in 2023 as a collection of "Hello, World!" programs by first-time contributors. They are all still here, in <a href="https://github.com/trishan9/HelloWorld/tree/main/programs">programs/</a>.</sub></p>
+
+## Star history
+
+<p align="center"><a href="https://www.star-history.com/#trishan9/HelloWorld&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=trishan9%2Fhelloworld&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=trishan9%2Fhelloworld&type=Date" width="720" alt="HelloWorld's GitHub stars over time"></picture></a></p>
 
 ## Licence
 

@@ -25,7 +25,7 @@ You can do this in the browser, with nothing installed:
 2. Name it `<Language>/<your-program>`, for example `Lua/hello.lua`, and write a small program that you like.
 3. Choose **Commit changes**, then **Propose changes**, then **Create pull request**.
 
-That is all. Once it is merged and GitHub counts you as a contributor, your photo appears on the [website](https://trishan9.github.io/HelloWorld/), and pointing at it opens your program in the editor there.
+That is all. Once it is merged and GitHub counts you as a contributor, your photo appears on the [website](https://helloworld.innoxlabs.ai/), and pointing at it opens your program in the editor there.
 
 ## How the project fits together
 
@@ -95,7 +95,7 @@ Stuck? Open the pull request as a draft and ask there, or ask in [Discussions](h
 
 ## Points, perks and trees
 
-Every merged pull request is worth 10 points on the [leaderboard](https://trishan9.github.io/HelloWorld/leaderboard.html), and every review of someone else's merged pull request is worth 5. A card, a fix and a benchmark result all count the same.
+Every merged pull request is worth 10 points on the [leaderboard](https://helloworld.innoxlabs.ai/leaderboard.html), and every review of someone else's merged pull request is worth 5. A card, a fix and a benchmark result all count the same.
 
 From January 2027, the top three of each month get a tree planted in Nepal in their name, a card of it by email, and a digital perk. [How it works](community/README.md).
 

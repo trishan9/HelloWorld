@@ -1,6 +1,6 @@
 # Leaderboard, perks and trees
 
-The [leaderboard](https://trishan9.github.io/HelloWorld/leaderboard.html) counts two things, for each month (UTC):
+The [leaderboard](https://helloworld.innoxlabs.ai/leaderboard.html) counts two things, for each month (UTC):
 
 | Contribution | Points |
 |---|---|
