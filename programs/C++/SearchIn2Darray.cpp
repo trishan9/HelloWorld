@@ -1,3 +1,8 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+// Each row is sorted, and starts after the previous row ends.
 class Solution {
 public:
     bool searchMatrix(vector<vector<int>>& matrix, int target) {
@@ -24,3 +29,11 @@ public:
         return false;
     }
 };
+
+int main() {
+    vector<vector<int>> matrix = {{1, 4, 7}, {9, 12, 15}, {20, 22, 30}};
+    Solution solution;
+    cout << boolalpha;
+    cout << solution.searchMatrix(matrix, 12) << endl;  // true
+    cout << solution.searchMatrix(matrix, 13) << endl;  // false
+}
