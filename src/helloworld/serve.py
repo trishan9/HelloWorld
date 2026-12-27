@@ -238,7 +238,7 @@ def build(
     monitor: Monitor | None = None,
     tries: int = MOST,
     say: Callable[[str], None] = lambda line: print(line, flush=True),
-    named: bool = True,
+    named: bool = False,
 ) -> ThreadingHTTPServer:
     settings = {
         "adapter": adapter,
@@ -263,7 +263,7 @@ def serve(
     vote: bool = False,
     log: bool = True,
     tries: int = MOST,
-    named: bool = True,
+    named: bool = False,
 ) -> None:
     monitor = Monitor(keep_file=log)
     with build(adapter, upstream, host, port, check, vote, monitor, tries, named=named) as server:

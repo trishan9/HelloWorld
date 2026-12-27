@@ -109,7 +109,7 @@ class OpenAICompatible:
     url: str
     temperature: float = 0.2
     max_tokens: int = 1024
-    named: bool = True  # the user gave this address, so it may see their key
+    named: bool = False  # only an address the user gave may see their key
 
     def chat(self, messages: list[dict], seed: int = 0, temperature: float | None = None) -> Reply:
         start = time.monotonic()
@@ -242,7 +242,8 @@ def connect(model: str | None = None, url: str | None = None) -> Model:
     url = url or os.environ.get("HELLOWORLD_URL")
     model = model or os.environ.get("HELLOWORLD_MODEL")
     if url and model:  # nothing to look up; some servers do not list their models
-        return OpenAICompatible(model, url if urlsplit(url).path.strip("/") else f"{root(url)}/v1")
+        address = url if urlsplit(url).path.strip("/") else f"{root(url)}/v1"
+        return OpenAICompatible(model, address, named=True)
     name, server = choose(model, url)
     if server.name == "Ollama":
         return Ollama(name, server.url)

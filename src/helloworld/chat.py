@@ -51,6 +51,7 @@ class Chat:
             monitor=monitor,
             tries=tries,
             say=self.notes.put,
+            named=key is not None,  # a key comes only with an address the user gave
         )
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
 
