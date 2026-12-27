@@ -8,6 +8,7 @@ A 1.5B coding model, trained on what HelloWorld's voting picked. It is separate 
 
 | Where | How |
 |---|---|
+| In your browser | [The online demo](https://huggingface.co/spaces/trishan9/wag-kodr-demo), free, one answer, no voting |
 | Ollama | `ollama run trishan9/wag-kodr` |
 | LM Studio | Search for `trishan9/wag-kodr` and download it (3.1 GB) |
 | llama.cpp | Download `wag-kodr-1.5b-f16.gguf` from [Hugging Face](https://huggingface.co/trishan9/wag-kodr) and open it |

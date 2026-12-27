@@ -108,6 +108,42 @@ ollama cp wag-kodr YOUR_NAME/wag-kodr
 ollama push YOUR_NAME/wag-kodr
 ```
 
+### A page for the model on Ollama
+
+On [the model's page](https://ollama.com/trishan9/wag-kodr), paste the text of [model/OLLAMA.md](../model/OLLAMA.md) into **Readme**. For the one-line summary, use: *A 1.5B coding model that gives short answers: 30 to 40% fewer tokens than its base, with no clear change in accuracy.*
+
+### Run it in the cloud
+
+[The online demo](https://huggingface.co/spaces/trishan9/wag-kodr-demo) is free to host and to use. Hugging Face shares its GPUs between everyone, so each visitor has a few minutes a day. Its files are in [model/space](../model/space). To change it:
+
+```bash
+hf upload trishan9/wag-kodr-demo model/space . --type space
+```
+
+Programs can use the demo too, within the same daily limit:
+
+```python
+from gradio_client import Client
+
+print(Client("trishan9/wag-kodr-demo").predict("Write a Python function add(a, b).", api_name="/chat"))
+```
+
+For more visitors you need a server of your own, which costs money. Checked on 27 December 2026:
+
+| Where | What it offers |
+|---|---|
+| [YetiCloud.AI](https://yeticloud.ai) by DataHub, Kathmandu | GPUs billed in rupees, paid with eSewa or Khalti. No foreign currency needed |
+| [CoreValley AI](https://corevalley.ai), Kathmandu | Your model behind a managed address, billed in rupees |
+| [Hugging Face](https://huggingface.co/docs/inference-endpoints) | A private address for your model, billed by the minute. It can stop when nobody uses it |
+
+We have not tried these three. The model needs about 4 GB of graphics memory. On any server with an NVIDIA card, vLLM gives it an address that apps can use, with a key you choose:
+
+```bash
+vllm serve trishan9/wag-kodr --api-key YOUR_KEY
+```
+
+HelloWorld connects to it with `HELLOWORLD_URL` and `HELLOWORLD_API_KEY`. The voting itself runs code in Docker, so keep it on each person's own computer. Do not offer it to strangers on a shared server.
+
 ## 6. Benchmark results
 
 Checked on 27 December 2026. Most public code leaderboards for small models no longer take entries:

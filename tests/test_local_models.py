@@ -20,6 +20,7 @@ def fake(names):
     class Handler(BaseHTTPRequestHandler):
         asked = []
         keys = []
+        seen = []
 
         def log_message(self, *args):
             pass
@@ -32,6 +33,7 @@ def fake(names):
 
         def do_GET(self):
             self.keys.append(self.headers["Authorization"])
+            self.seen.append((self.headers["X-Token"], self.path.partition("?")[2]))
             self.reply(json.dumps({"data": [{"id": name} for name in names]}).encode())
 
         def do_POST(self):
@@ -56,7 +58,13 @@ def places(monkeypatch):
     studio, second = fake(["org/big"])
     monkeypatch.setenv("HELLOWORLD_OLLAMA_URL", first)
     monkeypatch.setattr(models, "PORTS", {"LM Studio": second, "Nothing": "http://127.0.0.1:9"})
-    yield first, second, studio.RequestHandlerClass.asked, studio.RequestHandlerClass.keys
+    yield (
+        first,
+        second,
+        studio.RequestHandlerClass.asked,
+        studio.RequestHandlerClass.keys,
+        studio.RequestHandlerClass.seen,
+    )
     ollama.shutdown()
     studio.shutdown()
 
@@ -143,7 +151,7 @@ def test_a_failed_answer_is_not_remembered(places):
 
 @pytest.mark.parametrize("named", [False, True])
 def test_the_key_goes_only_to_an_address_the_user_gave(places, monkeypatch, named):
-    _, second, _, keys = places
+    _, second, _, keys, _ = places
     monkeypatch.setenv("HELLOWORLD_API_KEY", "secret")
     monkeypatch.setattr(cli, "Monitor", lambda: None)
     monkeypatch.setattr(cli, "talk", lambda chat, server: list(chat.ask("Hi")))
@@ -159,15 +167,18 @@ def test_the_key_goes_only_to_an_address_the_user_gave(places, monkeypatch, name
 
 @pytest.mark.parametrize("named", [False, True])
 def test_the_adapter_passes_keys_on_only_to_an_address_the_user_gave(places, named):
-    _, second, _, keys = places
+    _, second, _, keys, seen = places
     server = serve.build(Adapter(Library()), second, say=lambda line: None, named=named)
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    url = f"http://127.0.0.1:{server.server_port}/v1/models"
-    request = urllib.request.Request(url, headers={"Authorization": "Bearer secret"})
+    url = f"http://127.0.0.1:{server.server_port}/v1/models?key=hidden"
+    request = urllib.request.Request(
+        url, headers={"Authorization": "Bearer secret", "X-Token": "t"}
+    )
     urllib.request.urlopen(request, timeout=10).read()
     server.shutdown()
     server.server_close()
     assert keys == ["Bearer secret" if named else None]
+    assert seen == [("t", "key=hidden") if named else (None, "")]
 
 
 def test_a_model_cannot_control_the_terminal(monkeypatch):

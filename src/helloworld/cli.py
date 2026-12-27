@@ -453,9 +453,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         return args.func(args, Library())
     except KeyError as exc:
-        print(plain(f"error: {exc.args[0]}"), file=sys.stderr)
+        print(plain(f"error: {exc.args[0]}", sys.stderr), file=sys.stderr)
     except (CardError, ModelError, sandbox.SandboxError, ValueError, OSError) as exc:
-        print(plain(f"error: {exc}"), file=sys.stderr)
+        print(plain(f"error: {exc}", sys.stderr), file=sys.stderr)
     except KeyboardInterrupt:
         return 130
     return 2

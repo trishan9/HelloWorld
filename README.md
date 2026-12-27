@@ -168,6 +168,7 @@ Each cell is the model alone, then the same model with HelloWorld. MBPP uses 189
 | [Ollama](https://ollama.com/trishan9/wag-kodr) | `ollama run trishan9/wag-kodr` |
 | [Hugging Face](https://huggingface.co/trishan9/wag-kodr) | Full weights, a GGUF file, and the LoRA weights for Apple's MLX |
 | LM Studio | Search for `trishan9/wag-kodr` and download it (3.1 GB) |
+| In your browser | [Try the online demo](https://huggingface.co/spaces/trishan9/wag-kodr-demo). It gives one answer and does not vote |
 | With HelloWorld | `helloworld chat --model trishan9/wag-kodr` |
 
 For the most correct code, use HelloWorld with `qwen2.5-coder:3b`; voting helps our model less.

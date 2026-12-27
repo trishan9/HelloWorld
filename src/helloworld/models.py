@@ -11,6 +11,7 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+from typing import TextIO
 from urllib.parse import urlsplit
 
 
@@ -171,9 +172,9 @@ def root(url: str) -> str:
 CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]")
 
 
-def plain(text: str) -> str:
+def plain(text: str, stream: TextIO | None = None) -> str:
     """Text from a model or its code, without the characters that can control a terminal."""
-    return CONTROL.sub("", text) if sys.stdout.isatty() else text
+    return CONTROL.sub("", text) if (stream or sys.stdout).isatty() else text
 
 
 def api_key(named: bool) -> str | None:

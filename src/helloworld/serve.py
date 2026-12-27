@@ -19,7 +19,7 @@ from .vote import MOST, agree, functions
 
 LOCAL = {"localhost", "127.0.0.1", "::1"}
 HOP = {"connection", "keep-alive", "transfer-encoding", "content-length", "te", "upgrade", "host"}
-SECRET = {"authorization", "proxy-authorization", "x-api-key", "api-key", "cookie"}
+PLAIN = {"content-type", "accept", "user-agent"}  # headers that never hold a key
 MAX_BODY = 32 * 1024 * 1024
 ATTEMPTS = 4
 WARMTH = 0.2  # the temperature used in our benchmark
@@ -81,9 +81,11 @@ class Handler(BaseHTTPRequestHandler):
         connection = (kind or http.client.HTTPConnection)(target.netloc, timeout=900)
         headers = {k: v for k, v in self.headers.items() if k.lower() not in HOP}
         headers.pop("Accept-Encoding", None)
+        path = self.path
         if not self.named:  # any program could be behind an address we guessed
-            headers = {k: v for k, v in headers.items() if k.lower() not in SECRET}
-        connection.request(self.command, target.path.rstrip("/") + self.path, body, headers)
+            headers = {k: v for k, v in headers.items() if k.lower() in PLAIN}
+            path = path.split("?")[0]
+        connection.request(self.command, target.path.rstrip("/") + path, body, headers)
         return connection.getresponse()
 
     def reply(self, status: int, data: bytes, kind: str, cards: str = "") -> None:
