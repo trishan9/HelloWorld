@@ -10,10 +10,11 @@ For the project owner, in this order. Each step needs an account that only the o
 | 4. MCP server | [MCP registry](https://modelcontextprotocol.io/registry/quickstart) | Step 3 |
 | 5. Our model, wag-kodr | Hugging Face, Ollama | An account on each |
 | 6. Benchmark results | This repository, and the places below | Step 1 |
+| 7. Being found | Trendshift, GitHub Trending, lists, forums | Steps 1 to 4 |
 
 The Claude Code plugin and skill need no step: they work once the code is on `main`.
 
-**Published so far:** the website, `helloworld-ai` on PyPI, `io.github.trishan9/helloworld` in the MCP registry, and wag-kodr on [Hugging Face](https://huggingface.co/trishan9/wag-kodr) and [Ollama](https://ollama.com/trishan9/wag-kodr). For a new version, repeat steps 3 and 4 with a new number, because PyPI never accepts the same one twice.
+**Published so far:** the website, `helloworld-ai` on PyPI, `io.github.trishan9/helloworld` in the MCP registry, and wag-kodr on [Hugging Face](https://huggingface.co/trishan9/wag-kodr) and [Ollama](https://ollama.com/trishan9/wag-kodr). For a new version, repeat steps 3 and 4 with a new number, because PyPI never accepts the same one twice. The same tag also makes a [release page](https://github.com/trishan9/HelloWorld/releases) that names everyone who helped.
 
 ## 1. Code
 
@@ -163,3 +164,41 @@ For wag-kodr alone, [the EvalPlus request is written and ready to copy](../model
 EvalPlus counts one answer per problem. Never send a HelloWorld score there as if it were the model alone: name it "model + HelloWorld, up to 48 tries". MBPP questions there also include tests, and HelloWorld runs them.
 
 The most useful next step is a short technical report on arXiv with the method and results. People can then cite and repeat the work.
+
+## 7. Help people find it
+
+Checked on 27 December 2026. No site ranks a project because its page looks good. [GitHub Trending](https://github.com/trending) and [Trendshift](https://trendshift.io/) both look at how fast people take notice, so what counts is many people trying it in the same few days. GitHub does not publish its exact formula.
+
+**Prepare, once**
+
+1. In the repository's **Settings**, under **Social preview**, upload [site/media/share.png](../site/media/share.png). Links to the repository then show our picture.
+2. On [Trendshift](https://trendshift.io/), choose **Submit repository** and enter `trishan9/HelloWorld`. It then follows our stars. Its badge shows a rank a project has reached, so add one to the README only when there is one.
+3. Pin the repository on your GitHub profile.
+
+**Launch, in one week**
+
+Post when you have a few hours to answer. The replies matter more than the post.
+
+| Where | What to know |
+|---|---|
+| [Show HN](https://news.ycombinator.com/showhn.html) | Link to the repository, not to the video or the website: it must be something people can try. Say how and why you made it. Asking friends to upvote or comment is not allowed. A small new version is not enough for a second post |
+| [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/) | The people who run small models. Read its current rules on promotion and account age first. Lead with the result, its cost and the method |
+| [Hugging Face posts](https://huggingface.co/posts) | Link the model and the demo |
+| LinkedIn, X, and developer groups in Nepal | The demo video fits here |
+
+**Lists, afterwards**
+
+| List | What it asks for |
+|---|---|
+| [awesome-local-llm](https://github.com/rafska/awesome-local-llm) | A pull request that says what you add. The closest fit |
+| [Ollama's community integrations](https://github.com/ollama/ollama#community-integrations) | A small pull request to its README |
+| [awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) | A listing on [Glama](https://glama.ai/mcp/servers) first, and a link to it from our README or website |
+| [awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | Only its web form, one project at a time, at least 14 days old or 100 stars. It says to find users first |
+
+**Every week**
+
+- Answer new issues and pull requests within a day or two. A first-time contributor who is thanked comes back.
+- Release small versions often. People who watch the repository see each one.
+- Keep a few open issues labelled `good first issue`.
+
+**Never** buy stars, trade them, or ask for them in bulk. It is against [GitHub's rules](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies), and people check.

@@ -1,0 +1,64 @@
+WEBVTT
+
+00:01.550 --> 00:03.100
+This is HelloWorld.
+
+00:03.200 --> 00:05.600
+It makes small models code better.
+
+00:09.300 --> 00:12.850
+Can a small AI model beat one three times its size?
+
+00:12.950 --> 00:15.450
+On this coding test? Yes.
+
+00:16.200 --> 00:19.550
+Ask one question, and the model writes several answers.
+
+00:19.700 --> 00:23.350
+HelloWorld runs them all, and keeps the one most agree on.
+
+00:23.600 --> 00:27.000
+Here, the first answer was wrong. The vote caught it.
+
+00:27.550 --> 00:31.200
+Install it from PyPI. It finds the models you already have.
+
+00:31.400 --> 00:35.200
+Then just chat. Twelve answers get tested, and you see one.
+
+00:36.600 --> 00:39.980
+Prefer your own editor? Change one digit in the model address.
+
+00:39.990 --> 00:42.750
+And watch every request, on your own computer.
+
+00:45.800 --> 00:50.350
+Using an agent? Add the MCP server, the Claude Code plugin, or the skill.
+
+00:50.600 --> 00:54.650
+Your agent can look things up, run code, and see exactly what failed.
+
+00:57.050 --> 00:58.700
+We trained our own model too.
+
+00:58.800 --> 01:03.150
+wag-kodr gives shorter answers, and it's free on Ollama and Hugging Face.
+
+01:06.050 --> 01:09.420
+We measured five small models on strict hidden tests.
+
+01:09.500 --> 01:10.800
+All five got better.
+
+01:11.100 --> 01:13.900
+It costs more tokens, and every answer is public.
+
+01:15.000 --> 01:18.400
+The goal? Small models doing frontier-level work.
+
+01:18.650 --> 01:21.350
+We're not there yet. So we're building it in the open.
+
+01:24.250 --> 01:27.800
+HelloWorld. Free, open source, and yours to improve.

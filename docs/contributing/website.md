@@ -4,7 +4,7 @@
 
 The [roadmap](https://github.com/trishan9/HelloWorld/issues/365) shows what is needed most. Open issues for this part: [website](https://github.com/trishan9/HelloWorld/issues?q=is%3Aissue+is%3Aopen+label%3Awebsite).
 
-You need only [uv](https://docs.astral.sh/uv/) and a browser. The [website](https://trishan9.github.io/HelloWorld/) is plain HTML, CSS and JavaScript, put together by one Python script. Its numbers, cards and photos come from this repository, so nothing is updated by hand.
+You need only [uv](https://docs.astral.sh/uv/) and a browser. The [website](https://helloworld.innoxlabs.ai/) is plain HTML, CSS and JavaScript, put together by one Python script. Its numbers, cards and photos come from this repository, so nothing is updated by hand.
 
 ```bash
 uv run python site/build.py && open _site/index.html
@@ -20,6 +20,7 @@ On Linux, use `xdg-open` instead of `open`.
 | The editor and other moving parts | [site/app.js](../../site/app.js), [shared.js](../../site/shared.js) |
 | The menu and the footer | [site/build.py](../../site/build.py) |
 | Pictures in the README | [site/images.py](../../site/images.py) draws them; screenshots are in [docs/images/screens/](../images/screens) |
+| The demo video, its captions and the picture shown when someone shares a link | [site/media/](../../site/media) |
 | How points and trees work | [community/README.md](../../community/README.md) |
 
 ## Good first tasks

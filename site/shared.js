@@ -53,7 +53,7 @@ const icon = name => { const s = document.createElementNS('http://www.w3.org/200
 
 // Parts of a section arrive in reading order, once.
 if (!calm && 'IntersectionObserver' in window) {
-  const parts = $$('.wide > *, .crew > h2, .crew > .lead, .crew > .acts, .score h3, .score p, .leap, .note p, .choose button, .does, .browser, .join form, .offers li, .places li, .rank, .prizes li, .grow > *, .terms li');
+  const parts = $$('.wide > *, .demo > *, .crew > h2, .crew > .lead, .crew > .acts, .score h3, .score p, .leap, .note p, .choose button, .does, .browser, .join form, .offers li, .places li, .rank, .prizes li, .grow > *, .terms li');
   const seen = new IntersectionObserver(entries => {
     entries.filter(e => e.isIntersecting).forEach((e, n) => {
       const el = e.target;

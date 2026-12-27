@@ -15,7 +15,11 @@ helloworld = "helloworld.cli:main"
 helloworld-ai = "helloworld.cli:main" # so that `uvx helloworld-ai` works
 
 [project.urls]
+Homepage = "https://helloworld.innoxlabs.ai/"
+Documentation = "https://github.com/trishan9/HelloWorld/blob/main/docs/integrations.md"
 Repository = "https://github.com/trishan9/HelloWorld"
+Issues = "https://github.com/trishan9/HelloWorld/issues"
+Changelog = "https://github.com/trishan9/HelloWorld/releases"
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.12", "mcp>=2,<3"]

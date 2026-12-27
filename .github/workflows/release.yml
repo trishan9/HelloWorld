@@ -22,3 +22,17 @@ jobs:
       - run: uv run pytest -q
       - run: uv build
       - run: uv publish
+  page:
+    # A release page tells people who watch the repository what is new, and names who did it.
+    needs: pypi
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - run: |
+          case "$TAG" in *a*|*b*|*rc*) early=--prerelease ;; *) early= ;; esac
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes $early
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}

@@ -28,6 +28,8 @@ PYPI = "https://pypi.org/project/helloworld-ai/"
 HUB = "https://huggingface.co/trishan9/wag-kodr"
 OLLAMA = "https://ollama.com/trishan9/wag-kodr"
 REPO = "https://github.com/trishan9/HelloWorld"
+SITE = "https://helloworld.innoxlabs.ai/"
+PAGES = {"index": "", "leaderboard": "leaderboard.html"}
 esc = html.escape
 
 
@@ -363,6 +365,40 @@ def frame(people: list[dict], stars: int, here: str) -> dict[str, str]:
     }
 
 
+def share(page: str, here: str) -> str:
+    """What search engines and chat apps show for a link. Uses the page's own title and words."""
+    title = re.search(r"<title>(.*?)</title>", page)[1]
+    words = re.search(r'<meta name="description" content="(.*?)">', page)[1]
+    picture = f"{SITE}media/share.png"
+    tags = {
+        "og:type": "website",
+        "og:site_name": "HelloWorld",
+        "og:url": SITE + PAGES[here],
+        "og:title": title,
+        "og:description": words,
+        "og:image": picture,
+        "og:image:width": "1280",
+        "og:image:height": "640",
+        "og:image:alt": "HelloWorld: make small models code better",
+    }
+    lines = [f'<link rel="canonical" href="{SITE}{PAGES[here]}">']
+    lines += [f'<meta property="{name}" content="{value}">' for name, value in tags.items()]
+    lines.append('<meta name="twitter:card" content="summary_large_image">')
+    if here == "index":
+        video = {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "name": "HelloWorld demo",
+            "description": html.unescape(words),
+            "thumbnailUrl": picture,
+            "contentUrl": f"{SITE}media/demo.mp4",
+            "uploadDate": "2026-12-27",
+            "duration": "PT1M31S",
+        }
+        lines.append(f'<script type="application/ld+json">{json.dumps(video)}</script>')
+    return "\n".join(lines)
+
+
 KINDS = {  # as in tree.js
     "cherry": ("Himalayan cherry", "#f7a8c4"),
     "chilaune": ("Chilaune", "#35c573"),
@@ -459,6 +495,7 @@ def main() -> None:
     rows = readme.scores()
     board = json.loads((HERE / "leaderboard.json").read_text(encoding="utf-8"))
     page = Template((HERE / "template.html").read_text(encoding="utf-8")).substitute(
+        share="$share",
         **frame(people, board["stars"], "index"),
         wall=wall(people),
         programs=programs(people),
@@ -472,12 +509,14 @@ def main() -> None:
         terms=terms(),
         **demo(library),
     )
+    page = page.replace("$share", share(page, "index"), 1)
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
     (OUT / "index.html").write_text(stamp(page), encoding="utf-8")
     second = Template((HERE / "leaderboard.html").read_text(encoding="utf-8")).substitute(
-        **frame(people, board["stars"], "leaderboard"), **leaderboard(board)
+        share="$share", **frame(people, board["stars"], "leaderboard"), **leaderboard(board)
     )
+    second = second.replace("$share", share(second, "leaderboard"), 1)
     (OUT / "leaderboard.html").write_text(stamp(second), encoding="utf-8")
     for name in (
         "style.css",
@@ -488,7 +527,14 @@ def main() -> None:
         "leaderboard.js",
     ):
         shutil.copy(HERE / name, OUT / name)
-    shutil.copytree(HERE / "fonts", OUT / "fonts")
+    for name in ("fonts", "media"):
+        shutil.copytree(HERE / name, OUT / name)
+    urls = "".join(f"<url><loc>{SITE}{path}</loc></url>" for path in PAGES.values())
+    (OUT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n'
+    )
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
     print(f"Built _site/index.html ({len(page) // 1024} KB)")
 
 

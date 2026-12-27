@@ -28,3 +28,17 @@ def test_leaderboard_never_shows_a_tree_that_is_not_planted(pages):
     assert "Preview" in (ROOT / "site/leaderboard.js").read_text(encoding="utf-8")
     trees = re.search(r'"trees": (\[.*?\]), "plots"', pages["leaderboard.html"])[1]
     assert '"planted": null' not in trees
+
+
+def test_shared_links_show_a_title_and_a_picture(pages):
+    for page in pages.values():
+        assert "$share" not in page
+        assert page.count('property="og:title"') == 1
+        picture = re.search(r'og:image" content="https://[^/]+/([^"]+)"', page)[1]
+        assert (ROOT / "_site" / picture).is_file()
+
+
+def test_the_demo_video_is_there_with_captions(pages):
+    files = re.findall(r'"(media/[^"]+)"', pages["index.html"])
+    assert {Path(f).suffix for f in files} == {".mp4", ".vtt", ".webp"}
+    assert all((ROOT / "_site" / f).is_file() for f in files)
