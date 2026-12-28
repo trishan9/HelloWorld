@@ -42,7 +42,7 @@ It lets the model on your own machine try several answers, runs them all, and ke
 
 ## Why HelloWorld
 
-- **Small models often know the answer but do not give it first.** Wrong programs fail in different ways, so the behaviour most answers share is usually right.
+- **Small models often know the answer but do not give it first.** So HelloWorld asks for several, runs them, and drops those that fail your examples.
 - **It fits what you already use.** Point your app at HelloWorld instead of Ollama, LM Studio, llama.cpp or vLLM. Nothing else changes.
 - **It stays quiet when it cannot help.** Notes are added only when they fit the question. Most questions need none.
 - **Code stays in a sandbox.** It runs in a container with no network and strict limits, never directly on your computer.
@@ -150,7 +150,7 @@ Each cell is the model alone, then the same model with HelloWorld. MBPP uses 189
 <summary><b>What these numbers do and do not show</b></summary>
 
 - **Why there are two MBPP scores.** Each question includes its tests. The model alone can read them; HelloWorld also runs them, as you would in a project. The strict score uses many more inputs that nothing sees before grading, so it is the harder proof.
-- **It is more than trying again.** Simple new tries explain part of the gain. On the strict tests, voting beats them by 5 to 13 points on MBPP+ and 2 to 13 on HumanEval+.
+- **More answers help. The vote itself may not.** Voting beats up to three simple new tries by 5 to 13 points on MBPP+ and 2 to 13 on HumanEval+, but it also writes more answers. On MBPP+, the vote did no better than a random pick among the answers that pass the examples. [How we checked](https://github.com/trishan9/HelloWorld/blob/main/docs/benchmark.md#does-the-vote-itself-help).
 - **A stronger model has less to gain.** On HumanEval+, `qwen2.5-coder:3b` went from 128 to 138 of 164. On the half we did not tune on, it went from 69 to 75 of 82.
 - **It cannot add skill the model does not have.** On our own exam, which is much harder, the 3B model solved 1 of 20 tasks with or without HelloWorld. It passed 39% of hidden tests with voting and 32% alone, a gap that could be luck.
 - **A stronger model gained more there.** With cards, new tries and its errors shown, `qwen3.5:9b` passed 65% of hidden tests instead of 44%. We have not measured voting on it yet.
@@ -158,7 +158,7 @@ Each cell is the model alone, then the same model with HelloWorld. MBPP uses 189
 
 </details>
 
-[Method, limits and what went wrong on the way](https://github.com/trishan9/HelloWorld/blob/main/docs/benchmark.md) · [Every answer the models gave](https://github.com/trishan9/HelloWorld/tree/main/benchmarks/results)
+[Method, limits and what went wrong on the way](https://github.com/trishan9/HelloWorld/blob/main/docs/benchmark.md) · [Every final answer](https://github.com/trishan9/HelloWorld/tree/main/benchmarks/results)
 
 ## Our own model: wag-kodr
 
@@ -178,7 +178,7 @@ For the most correct code, use HelloWorld with `qwen2.5-coder:3b`; voting helps 
 |---|---|---|---|---|
 | wag-kodr, 1.5B | 69.5% | 62.2% | 70.4% | 60.8% |
 
-The training data, the script and every answer are in this repository, so you can train your own or [help make it better](https://github.com/trishan9/HelloWorld/blob/main/docs/contributing/model.md).
+The training data, the script and the test results are in this repository, so you can train your own or [help make it better](https://github.com/trishan9/HelloWorld/blob/main/docs/contributing/model.md).
 
 ## How it works
 

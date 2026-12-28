@@ -220,7 +220,7 @@ def chart(rows: list[dict]) -> str:
         '<div class="note"><p>Extra answers cost time and tokens, not money: they run on your own '
         "machine. If an interval includes zero, the change could be luck.</p>"
         f'<p><a href="{REPO}/blob/main/docs/benchmark.md">Read the method and its limits</a>, or '
-        f'<a href="{REPO}/tree/main/benchmarks/results">every answer the models gave</a>.</p></div>'
+        f'<a href="{REPO}/tree/main/benchmarks/results">every final answer</a>.</p></div>'
     )
     key = '<p class="legend"><span>Model alone</span><span>Added by HelloWorld</span></p>'
     return (

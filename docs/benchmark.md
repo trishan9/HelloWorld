@@ -2,7 +2,7 @@
 
 It answers one question: **does HelloWorld help a small model solve more programming tasks, and which part of it helps?**
 
-Results are in the [README](../README.md#results) and, with every answer the models gave, in [benchmarks/results/](../benchmarks/results).
+Results are in the [README](../README.md#results) and, with the final answer to every problem, in [benchmarks/results/](../benchmarks/results).
 
 ## All results
 
@@ -61,11 +61,32 @@ Every task is attempted under five conditions:
 4. If the answers already behave the same, it stops. Otherwise the model writes eight more, and the vote is repeated. If no answer passed the examples, half of the new ones are repairs that see the error.
 5. With `--tries 48`, it keeps going while no answer passes the examples, up to 48. Questions that already have a passing answer stop at 12.
 
-The idea is published research, not ours: [MBR-Exec](https://arxiv.org/abs/2204.11454) and [CodeT](https://arxiv.org/abs/2207.10397). It works because wrong programs tend to be wrong in different ways. It fails when most answers share the same mistake. The vote never sees the hidden tests.
+The idea is published research, not ours: [MBR-Exec](https://arxiv.org/abs/2204.11454) and [CodeT](https://arxiv.org/abs/2207.10397). The hope is that wrong programs are wrong in different ways, so the shared behaviour is right. It fails when most answers share the same mistake. The vote never sees the hidden tests. [Does the vote itself help?](#does-the-vote-itself-help) shows how much of the gain it explains.
 
 A task counts as **solved** only if every hidden test passes. **Hidden tests passed** gives partial credit, which shows progress on tasks that are too hard to solve completely. The model never sees the hidden tests, and neither does the repair loop.
 
 Intervals are 95% bootstrap intervals that resample whole tasks, because repeats of one task are not independent. Bold means the interval excludes zero. With several comparisons per table, expect an occasional bold result by chance.
+
+## Does the vote itself help?
+
+Not measurably, on MBPP+. Most of the gain comes from writing several answers and dropping those that fail the examples.
+
+Voting writes more answers than a simple retry, so we checked what the vote adds. We graded every answer voting wrote for the 189 exam problems of MBPP+, with at most 12 answers for each. Then we compared the answer it picked with a random one among those that pass the most examples. Both choose from the same answers.
+
+| Model | Random answer | Random, passes the examples | Vote | Best possible | Vote minus random pass |
+|---|---|---|---|---|---|
+| `gemma3:1b` | 42.4% | 57.9% | 59.8% | 62.4% | +1.9 (-0.2 to +3.9) |
+| `llama3.2:1b` | 34.7% | 58.3% | 56.6% | 64.0% | -1.7 (-3.9 to +0.4) |
+| `qwen2.5-coder:1.5b` | 47.8% | 68.1% | 68.8% | 74.6% | +0.7 (-1.1 to +2.4) |
+| `llama3.2:3b` | 48.1% | 67.9% | 69.8% | 73.0% | +2.0 (-0.0 to +3.9) |
+| `qwen2.5-coder:3b` | 52.6% | 68.9% | 68.3% | 76.7% | -0.6 (-2.8 to +1.5) |
+
+- No difference between the vote and a random pass is larger than chance could explain.
+- The answers that passed the examples were a mix of right and wrong on only 19 to 31 of the 189 problems, so the vote had little to decide.
+- Stopping at the first answer that passes would have solved about as many problems (one more to five fewer for each model) with 2.6 to 4.5 answers instead of 8.1 to 9.8. We worked this out afterwards from the same answers and have not run it on its own.
+- This covers questions that contain tests. With few examples or none, the vote may matter more. We have not measured that.
+
+The comparison and its test were fixed in [selection.py](../benchmarks/selection.py) before the first run. A trial on 10 problems came before it and changed nothing. Every answer is in [benchmarks/results/selection/](../benchmarks/results/selection).
 
 ## Add a new model to the comparison
 
@@ -177,7 +198,7 @@ Print a report from saved results:
 uv run helloworld bench report benchmarks/results/qwen2.5-coder-3b.jsonl
 ```
 
-Each results file records the model digest, settings, sandbox image, and fingerprints of the tasks and cards, followed by every answer the model gave. Runs with different fingerprints are not comparable. Exact token-for-token repeats are not guaranteed across hardware or with parallel requests.
+Each results file records the model digest, settings, sandbox image, and fingerprints of the tasks and cards, followed by the final answer to every problem. The other answers that voting compared are kept only for the runs in `selection/`. Runs with different fingerprints are not comparable. Exact token-for-token repeats are not guaranteed across hardware or with parallel requests.
 
 ## Share your results
 
